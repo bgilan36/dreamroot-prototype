@@ -3813,7 +3813,7 @@ class Component extends DCLogic {
       readyTitle: seedOn ? 'Planted for ' + fmt(s.bedtime) : 'Night 1 begins at ' + fmt(s.bedtime),
       readyLead: seedOn ? 'At bedtime your words appear on your Lock Screen. Tap play and let them be the last thing you hear.' : 'Your statement appears on your Lock Screen. Read it slowly three times as you fall asleep, or tap play and let it be read to you.',
       previewLabel: 'Preview tonight',
-      readyMorning: seedOn ? 'At ' + fmt(s.wake) + ', two quick questions about your night.' : 'At ' + fmt(s.wake) + ', we’ll check in.',
+      readyMorning: 'At ' + fmt(s.wake) + ', we’ll check in.',
       previewTonight: go('lock', { lockPhase: 'bed' }),
       toHome: go('home'),
 
