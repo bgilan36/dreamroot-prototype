@@ -754,7 +754,7 @@ input.dr-range-day::-moz-range-thumb{background:#FBF8F3}
 <span style="margin-top: 6px; font-family: 'Fraunces', 'New York', ui-serif, Georgia, serif; font-style: italic; font-size: 18px; font-weight: 400; letter-spacing: 0; color: #8E806B;">{{ g.title }}</span>
 <div role="group" aria-label="{{ g.title }}" style="border-radius: 24px 20px 24px 20px / 20px 24px 20px 24px; background: rgba(232,206,168,0.045); border: 1px solid rgba(232,206,168,0.12); overflow: hidden;">
 <sc-for list="{{ g.items }}" as="o" hint-placeholder-count="4">
-<button type="button" onClick="{{ o.pick }}" style="width: 100%; min-height: 52px; padding: 0 16px 0 18px; box-sizing: border-box; display: flex; align-items: center; gap: 12px; border: none; border-top: {{ o.rule }}; background: transparent; color: #DCC9A6; font-size: 17px; text-align: left; cursor: pointer;"><span style="flex: 1; display: flex; flex-direction: column; gap: 2px; padding: 8px 0;"><span>{{ o.label }}</span><sc-if value="{{ o.start }}" hint-placeholder-val="{{ false }}"><span style="font-family: 'Fraunces', 'New York', ui-serif, Georgia, serif; font-style: italic; font-size: 15px; color: #E0B878;">Not sure? Start here</span></sc-if></span><svg class="dr-ink" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#8E806B" style="flex: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+<button type="button" onClick="{{ o.pick }}" style="width: 100%; min-height: 52px; padding: 0 16px 0 18px; box-sizing: border-box; display: flex; align-items: center; gap: 12px; border: none; border-top: {{ o.rule }}; background: transparent; color: #DCC9A6; font-size: 17px; text-align: left; cursor: pointer;"><span style="flex: 1; display: flex; flex-direction: column; gap: 2px; padding: 8px 0;"><span>{{ o.label }}</span></span><svg class="dr-ink" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#8E806B" style="flex: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
 </sc-for>
 </div>
 </div>
@@ -774,8 +774,8 @@ input.dr-range-day::-moz-range-thumb{background:#FBF8F3}
 </sc-if>
 <sc-if value="{{ askFeel }}" hint-placeholder-val="{{ false }}">
 <div class="dr-enter" style="margin-top: 8px; display: flex; flex-direction: column; gap: 10px;">
-<label for="dr-feel" style="font-family: 'Fraunces', 'New York', ui-serif, Georgia, serif; font-size: 21px; color: #E0B878;">My feelings of…</label>
-<input id="dr-feel" type="text" value="{{ feel }}" onChange="{{ onFeel }}" placeholder="a feeling, in a word or two" autocomplete="off" style="width: 100%; box-sizing: border-box; height: 54px; padding: 0 16px; border-radius: 19px 16px 20px 17px / 16px 19px 17px 20px; border: 1px solid rgba(232,206,168,0.18); background: rgba(232,206,168,0.05); color: #DCC9A6; font-size: 17px;" />
+<label for="dr-feel" style="font-family: 'Fraunces', 'New York', ui-serif, Georgia, serif; font-size: 21px; color: #E0B878;">Tonight in my dreams, I will…</label>
+<input id="dr-feel" type="text" value="{{ feel }}" onChange="{{ onFeel }}" placeholder="e.g. find a way into my novel" autocomplete="off" style="width: 100%; box-sizing: border-box; height: 54px; padding: 0 16px; border-radius: 19px 16px 20px 17px / 16px 19px 17px 20px; border: 1px solid rgba(232,206,168,0.18); background: rgba(232,206,168,0.05); color: #DCC9A6; font-size: 17px;" />
 </div>
 </sc-if>
 <sc-if value="{{ showStatement }}" hint-placeholder-val="{{ true }}">
@@ -2352,7 +2352,7 @@ class Component extends DCLogic {
       confidence: { label: 'Confidence', verb: 'resolve', feel: 'self-doubt', goal: 'my natural confidence' },
       block: { label: 'A creative block', verb: 'resolve', feel: 'creative frustration', goal: 'my natural creativity' },
       problem: { label: 'A problem to solve', verb: 'resolve', feel: 'concern about', who: true, goal: 'my natural clarity' },
-      other: { label: 'Write my own', verb: 'express', feel: '', goal: 'my natural vitality', own: true }
+      other: { label: 'Write my own', verb: 'express', feel: '', goal: '', own: true }
     };
   }
 
@@ -2441,6 +2441,7 @@ class Component extends DCLogic {
     const shapeGoal = (t) => lowerFirst(cleanEnd(t).replace(/^so\s+that\s+/i, '').replace(/^i\s+(?:can\s+)?/i, '').replace(/^regain\s+/i, ''));
     const th = this.themes()[st.theme] || null;
     if (th && st.mid !== null && st.mid !== undefined) return this.ownParts(st, th, cleanEnd, lowerFirst);
+    if (th && th.own) return this.ownParts(Object.assign({}, st, { mid: cleanEnd(st.feel).replace(/^tonight in my dreams,?\s*/i, '').replace(/^i\s+will\s+/i, '') }), th, cleanEnd, lowerFirst);
     const verb = st.verb === 'resolve' ? 'resolve' : 'express';
     const feel = shapeFeel(st.feel);
     const who = cleanEnd(st.who);
@@ -2976,7 +2977,7 @@ class Component extends DCLogic {
 
     // Themes
     const TH = this.themes();
-    const ORDER = [['Reconnect with your dreams', ['recall']], ['Something to heal', ['all', 'grief', 'depression', 'anxiety', 'stress', 'anger', 'relationship', 'physical']], ['Something to build or work out', ['confidence', 'esteem', 'block', 'problem']], ['In your own words', ['other']]];
+    const ORDER = [['Reconnect with your dreams', ['recall']], ['Something to heal', ['grief', 'depression', 'anxiety', 'stress', 'anger', 'relationship', 'physical']], ['Something to build or work out', ['confidence', 'esteem', 'block', 'problem']], ['In your own words', ['other']]];
     const toBottom = () => { setTimeout(() => { const el = self._scrollEl; if (el) { try { el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' }); } catch (e) { el.scrollTop = el.scrollHeight; } } }, 80); };
     const chipLook = (sel) => ({ selected: sel, bg: sel ? 'rgba(192,138,62,0.20)' : N.glass, border: sel ? '1.5px solid ' + N.accent : '1px solid ' + N.line, color: sel ? '#F0D3A0' : '#BDAE95' });
     const quiet = { tts: false, ttsSpan: null, ttsWait: false };
@@ -2984,7 +2985,7 @@ class Component extends DCLogic {
     const recTheme = TH[s.theme];
     const recommended = recTheme ? self.composeParts({ theme: s.theme, verb: recTheme.verb, feel: recTheme.feel, who: s.who, goal: recTheme.goal }).statement : '';
     const startHere = !s.saved.length && !s.program;
-    const themeGroups = ORDER.map((g) => ({ title: g[0], items: g[1].map((k, n) => ({ label: k === 'all' ? 'Not sure? Start here' : TH[k].label, pick: pickTheme(k), start: false, rule: n ? '1px solid rgba(232,206,168,0.09)' : 'none' })) }));
+    const themeGroups = ORDER.map((g) => ({ title: g[0], items: g[1].map((k, n) => ({ label: TH[k].label, pick: pickTheme(k), start: false, rule: n ? '1px solid rgba(232,206,168,0.09)' : 'none' })) }));
     // Leaving the editor: if nothing really changed, go back to the recommended parts.
     const closeEdit = () => {
       const same = self.composeParts(Object.assign({}, s, { mid: null })).preview === cp.preview;
@@ -3672,7 +3673,7 @@ class Component extends DCLogic {
       resetLabel: s.theme === 'other' ? 'Start again' : 'Use the recommended words',
       resetMid: () => { const t = recTheme || {}; self.setState({ mid: null, adjust: false, verb: t.verb, feel: t.feel, goal: t.goal, goalOwn: '' }); },
       composeTitle: s.theme && TH[s.theme] ? TH[s.theme].label : 'What would you like to work on?',
-      recLead: s.theme === 'other' ? 'Name the feeling, then shape the rest to fit you.' : s.theme === 'relationship' ? 'Add who it’s with.' : s.theme === 'problem' ? 'Add what it’s about.' : s.theme === 'physical' ? 'This works with how you feel about your health. It goes alongside medical care and never replaces it.' : '',
+      recLead: s.theme === 'other' ? 'Write what you’d like your dreams to work on. It can be anything.' : s.theme === 'relationship' ? 'Add who it’s with.' : s.theme === 'problem' ? 'Add what it’s about.' : s.theme === 'physical' ? 'This works with how you feel about your health. It goes alongside medical care and never replaces it.' : '',
       hasRecLead: s.theme === 'other' || s.theme === 'relationship' || s.theme === 'problem' || s.theme === 'physical',
       stmtKicker: (s.theme === 'other' || cp.statement !== recommended) ? 'Your statement' : 'Recommended',
       composeKicker: cp.started ? 'Craft your nightly intention' : (!s.saved.length && !s.program ? 'Your first dream program' : '30-day program'),
