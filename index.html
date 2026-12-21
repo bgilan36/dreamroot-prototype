@@ -2340,6 +2340,7 @@ class Component extends DCLogic {
   themes() {
     return {
       all: { label: 'All my feelings', verb: 'express', feel: '', goal: '' },
+      recall: { label: 'Remembering my dreams', verb: 'resolve', feel: 'disconnection from my dream life', goal: 'my natural dream recall' },
       grief: { label: 'Grief', verb: 'express', feel: 'grief', goal: 'my natural vitality' },
       depression: { label: 'Depression', verb: 'resolve', feel: 'depression', goal: 'my natural vitality' },
       anxiety: { label: 'Anxiety', verb: 'resolve', feel: 'anxiety', goal: 'my natural vitality' },
@@ -2975,7 +2976,7 @@ class Component extends DCLogic {
 
     // Themes
     const TH = this.themes();
-    const ORDER = [['Something to heal', ['all', 'grief', 'depression', 'anxiety', 'stress', 'anger', 'relationship', 'physical']], ['Something to build or work out', ['confidence', 'esteem', 'block', 'problem']], ['In your own words', ['other']]];
+    const ORDER = [['Reconnect with your dreams', ['recall']], ['Something to heal', ['all', 'grief', 'depression', 'anxiety', 'stress', 'anger', 'relationship', 'physical']], ['Something to build or work out', ['confidence', 'esteem', 'block', 'problem']], ['In your own words', ['other']]];
     const toBottom = () => { setTimeout(() => { const el = self._scrollEl; if (el) { try { el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' }); } catch (e) { el.scrollTop = el.scrollHeight; } } }, 80); };
     const chipLook = (sel) => ({ selected: sel, bg: sel ? 'rgba(192,138,62,0.20)' : N.glass, border: sel ? '1.5px solid ' + N.accent : '1px solid ' + N.line, color: sel ? '#F0D3A0' : '#BDAE95' });
     const quiet = { tts: false, ttsSpan: null, ttsWait: false };
