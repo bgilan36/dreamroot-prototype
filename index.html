@@ -645,7 +645,7 @@ input.dr-range-day::-moz-range-thumb{background:#FBF8F3}
 <button type="button" onClick="{{ seedClear }}" style="align-self: flex-start; min-height: 44px; margin: -8px 0 -6px -4px; padding: 0 4px; display: flex; align-items: center; gap: 6px; border: none; background: transparent; color: #E0B878; font-size: 16px; font-weight: 600; cursor: pointer;"><svg class="dr-ink" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" style="stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg><span>All seeds</span></button>
 <sc-if value="{{ seedAskShow }}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-direction: column; gap: 10px;">
-<label for="dr-seed-ask" style="display: flex; align-items: baseline; gap: 8px; font-family: 'Fraunces', 'New York', ui-serif, Georgia, serif; font-size: 21px; color: #E0B878;">{{ seedAskLabel }}<span style="font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size: 15px; color: #8E806B;">optional</span></label>
+<label for="dr-seed-ask" style="display: flex; align-items: baseline; gap: 8px; font-family: 'Fraunces', 'New York', ui-serif, Georgia, serif; font-size: 21px; color: #E0B878;">{{ seedAskLabel }}<sc-if value="{{ seedAskOptional }}" hint-placeholder-val="{{ true }}"><span style="font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif; font-size: 15px; color: #8E806B;">optional</span></sc-if></label>
 <input id="dr-seed-ask" type="text" value="{{ seedAsk }}" onChange="{{ onSeedAsk }}" placeholder="{{ seedAskPh }}" autocomplete="off" style="width: 100%; box-sizing: border-box; height: 54px; padding: 0 16px; border-radius: 19px 16px 20px 17px / 16px 19px 17px 20px; border: 1px solid rgba(232,206,168,0.18); background: rgba(232,206,168,0.05); color: #DCC9A6; font-size: 17px;" />
 </div>
 </sc-if>
@@ -2346,17 +2346,17 @@ class Component extends DCLogic {
       stress: { label: 'Stress', verb: 'express', feel: 'stress', goal: 'my natural vitality', noAnd: true },
       anger: { label: 'Anger', verb: 'express', feel: 'anger', goal: 'my constructive demeanor', noAnd: true },
       relationship: { label: 'A relationship', verb: 'express', feel: 'concern about my relationship with', who: true, goal: '' },
-      physical: { label: 'Physical healing', verb: 'resolve', feel: 'concern about my health', goal: 'my natural vitality' },
+      physical: { label: 'Physical healing', verb: 'resolve', feel: 'concern about my health', goal: 'my natural vitality', fixed: ['I will heal my physical condition', 'so that I regain my natural vitality', 'and in such a way that no one is harmed', 'and in everyone’s best interest.'] },
       confidence: { label: 'Confidence', verb: 'resolve', feel: 'self-doubt', goal: 'my natural confidence' },
-      block: { label: 'A creative block', verb: 'resolve', feel: 'creative frustration', goal: 'my natural creativity' },
-      problem: { label: 'A problem to solve', verb: 'resolve', feel: 'concern about', who: true, goal: 'my natural clarity' },
+      block: { label: 'Creative block', verb: 'resolve', feel: 'creative frustration', goal: 'my natural creativity' },
+      problem: { label: 'Problem to solve', verb: 'resolve', feel: 'the problem of', who: true, goal: '', fixed: ['I will resolve the problem of {who}', 'in such a way that no one is harmed', 'and in everyone’s best interest.'] },
       other: { label: 'Write my own', verb: 'express', feel: '', goal: '', own: true }
     };
   }
 
   // One-night seeds: what a person can plant for a single night.
   seeds() {
-    if (!this._seeds) this._seeds = [{"k": "question", "g": "Ask", "label": "An answer to a question", "b": "I will explore the question I’m holding.", "c": "", "ask": "What’s your question?", "ph": "e.g. what wants to change this year", "t": "I will explore my question: {x}.", "end": ""}, {"k": "idea", "g": "Ask", "label": "A creative idea", "b": "I will discover fresh ideas for my work.", "c": "", "ask": "What are you making?", "ph": "e.g. my picture book", "t": "I will discover fresh ideas for {x}.", "end": ""}, {"k": "decision", "g": "Ask", "label": "A decision I’m facing", "b": "I will see my decision clearly.", "c": "", "ask": "What’s the decision about?", "ph": "e.g. moving to a new city", "t": "I will see my decision about {x} clearly.", "end": ""}, {"k": "loved", "g": "Meet", "label": "Someone I miss", "b": "I will spend time with someone I love.", "c": "", "ask": "Who would you like to see?", "ph": "e.g. my grandmother", "t": "I will spend time with {x}.", "end": ""}, {"k": "guide", "g": "Meet", "label": "A wise guide", "b": "I will meet a wise guide.", "c": "", "end": ""}, {"k": "younger", "g": "Meet", "label": "My younger self", "b": "I will meet my younger self with kindness.", "c": "", "end": ""}, {"k": "flying", "g": "Explore", "label": "Flying", "b": "I will fly freely.", "c": "", "end": ""}, {"k": "lucid", "g": "Explore", "label": "Becoming lucid", "b": "I will realize that I am dreaming.", "c": "", "end": ""}, {"k": "place", "g": "Explore", "label": "A place I love", "b": "I will return to a place I love.", "c": "", "ask": "Where would you like to go?", "ph": "e.g. the lake house", "t": "I will return to {x}.", "end": ""}, {"k": "teachings", "g": "Spiritual", "label": "Seek teachings", "b": "I will seek spiritual teachings from great masters.", "c": "", "end": ""}, {"k": "reality", "g": "Spiritual", "label": "Explore reality", "b": "I will experience the true nature of reality and my true nature.", "c": "", "end": ""}, {"k": "peace", "g": "Restore", "label": "Deep peace", "b": "I will rest in deep peace.", "c": "", "end": ""}, {"k": "courage", "g": "Restore", "label": "Courage", "b": "I will feel my own courage.", "c": "", "end": ""}, {"k": "joy", "g": "Restore", "label": "Joy and play", "b": "I will play and feel light.", "c": "", "end": ""}, {"k": "sleep", "g": "Restore", "label": "Restorative sleep", "b": "Tonight, please allow me to sleep deeply so that I wake up refreshed, restored, and ready to benefit all beings that I meet.", "c": "", "end": "", "whole": true}];
+    if (!this._seeds) this._seeds = [{"k": "question", "g": "Ask", "label": "An answer to a question", "b": "I seek to answer this question: _______.", "c": "", "ask": "What’s your question?", "ph": "e.g. what wants to change this year", "t": "I seek to answer this question: {x}.", "end": "", "need": true}, {"k": "idea", "g": "Ask", "label": "A creative idea", "b": "I will discover fresh and beneficial ideas.", "c": "", "ask": "What are you making?", "ph": "e.g. my picture book", "t": "I will discover fresh and beneficial ideas for {x}.", "end": ""}, {"k": "decision", "g": "Ask", "label": "A decision I’m facing", "b": "I will clarify my decision to _______.", "c": "", "ask": "What are you deciding?", "ph": "e.g. move to a new city", "t": "I will clarify my decision to {x}.", "end": "", "need": true}, {"k": "sleep", "g": "Restore", "label": "Restorative sleep", "b": "Tonight in my dreams, allow me to sleep deeply so that I wake up refreshed, restored, and ready to benefit all beings that I meet.", "c": "", "end": "", "whole": true}, {"k": "peace", "g": "Restore", "label": "Deep peace", "b": "I will rest in deep peace.", "c": "", "end": ""}, {"k": "joy", "g": "Restore", "label": "Joy and play", "b": "I will play and feel light and wake up revitalized.", "c": "", "end": ""}, {"k": "lucid", "g": "Explore", "label": "Lucid dreaming", "b": "I will realize that I am dreaming.", "c": "", "end": ""}, {"k": "younger", "g": "Explore", "label": "My younger self", "b": "I will meet my younger self with loving kindness.", "c": "", "end": ""}, {"k": "guide", "g": "Explore", "label": "Meet a wise guide", "b": "I will meet a wise guide and receive knowledge.", "c": "", "end": ""}, {"k": "loved", "g": "Explore", "label": "Reconnect with someone I miss", "b": "I will spend time with _______.", "c": "", "ask": "Who would you like to see?", "ph": "e.g. my grandmother", "t": "I will spend time with {x}.", "end": "", "need": true}, {"k": "place", "g": "Explore", "label": "Visit a place I love", "b": "I will return to a place I love.", "c": "", "ask": "Where would you like to go?", "ph": "e.g. the lake house", "t": "I will return to {x}.", "end": ""}, {"k": "flying", "g": "Explore", "label": "Flying", "b": "I will fly freely.", "c": "", "end": ""}, {"k": "teachings", "g": "Spiritual", "label": "Seek teachings", "b": "I will seek spiritual teachings from great masters.", "c": "", "end": ""}, {"k": "reality", "g": "Spiritual", "label": "Explore reality", "b": "I will experience the true nature of reality and my true nature.", "c": "", "end": ""}, {"k": "departed", "g": "Spiritual", "label": "Deceased loved one", "b": "I will reconnect with _______.", "c": "", "ask": "Who would you like to reconnect with?", "ph": "e.g. my grandfather", "t": "I will reconnect with {x}.", "end": "", "need": true}];
     return this._seeds;
   }
 
@@ -2387,11 +2387,12 @@ class Component extends DCLogic {
     const edited = d && d.edit !== null && d.edit !== undefined;
     const started = !!(d && d.k);
     let mid = [];
-    let filled = started;
+    let filled = started && !(sd && sd.need && !ask);
     if (edited) {
-      const own = clean(d.edit).replace(/^tonight in my dreams,?\s*/i, '').replace(/^i\s+(will|want to|would like to)\s+/i, '');
+      const own0 = clean(d.edit).replace(/^tonight in my dreams,?\s*/i, '');
+      const own = own0.replace(/^i\s+(will|want to|would like to)\s+/i, '');
       filled = started && !!own;
-      mid = sd && sd.whole ? [{ t: (clean(d.edit) || '_______') + '.', slot: 'feel' }] : [{ t: 'I will ' + (own || '_______') + '.', slot: 'feel' }];
+      mid = sd && sd.whole ? [{ t: (clean(d.edit) || '_______') + '.', slot: 'feel' }] : [{ t: (own0 !== own || !/^i\s/i.test(own0) ? 'I will ' + (own || '_______') : own0) + '.', slot: 'feel' }];
       if (sd && sd.whole) filled = started && !!clean(d.edit);
     } else if (sd) {
       mid = [{ t: ask && sd.t ? sd.t.replace('{x}', ask) : sd.b, slot: 'feel' }, { t: sd.c, slot: 'feel' }].filter((m) => m.t);
@@ -2443,11 +2444,13 @@ class Component extends DCLogic {
     if (th && st.mid !== null && st.mid !== undefined) return this.ownParts(st, th, cleanEnd, lowerFirst);
     if (th && th.own) return this.ownParts(Object.assign({}, st, { mid: cleanEnd(st.feel).replace(/^tonight in my dreams,?\s*/i, '').replace(/^i\s+will\s+/i, '') }), th, cleanEnd, lowerFirst);
     if (th && th.fixed) {
-      const fl = [{ t: 'Tonight in my dreams,' }, { t: th.fixed, slot: 'feel' }].map((g) => Object.assign({}, g, { text: g.t }));
+      const fW = String(st.who || '').replace(/\s+/g, ' ').trim().replace(/[\s.!?;,:]+$/, '');
+      const fx = (Array.isArray(th.fixed) ? th.fixed : [th.fixed]).map((t) => t.replace('{who}', fW || '_______'));
+      const fl = [{ t: 'Tonight in my dreams,' }].concat(fx.map((t) => ({ t: t, slot: 'feel' }))).map((g) => Object.assign({}, g, { text: g.t }));
       let fp = 0;
       fl.forEach((ln) => { ln.start = fp; fp += ln.text.length + 1; });
       const fs = fl.map((l) => l.text).join(' ');
-      return { twoPart: false, hasGoal: !!th.goal, isAll: false, verb: th.verb, feel: th.feel, who: '', goal: th.goal, objText: th.feel, p1: th.feel, p2: th.goal, pi: th.feel, started: true, filled: true, lines: fl, statement: fs, preview: fs, chunks: fl.map((l, i) => ({ text: l.text, from: i, to: i })), groups: [[0], [1]] };
+      return { twoPart: false, hasGoal: !!th.goal, isAll: false, verb: th.verb, feel: th.feel, who: fW, goal: th.goal, objText: th.who ? th.feel + ' ' + (fW || '_______') : th.feel, p1: th.who ? th.feel + ' ' + (fW || '_______') : th.feel, p2: th.goal, pi: th.feel, started: true, filled: !th.who || !!fW, lines: fl, statement: (!th.who || fW) ? fs : '', preview: fs, chunks: fl.map((l, i) => ({ text: l.text, from: i, to: i })), groups: fl.map((x, k) => [k]) };
     }
     const verb = st.verb === 'resolve' ? 'resolve' : 'express';
     const feel = shapeFeel(st.feel);
@@ -2493,14 +2496,15 @@ class Component extends DCLogic {
     if (hasGoal && regain) segs.push({ t: 'so that I regain' }, { t: regain[1], slot: 'goal' });
     else if (hasGoal) segs.push({ t: 'so that ' + b, slot: 'goal' });
     const mid2 = segs.length;
-    if (th.fixed) segs[segs.length - 1].t += '.';
+    const fixedNoEnd = !!th.fixed && (Array.isArray(th.fixed) ? th.fixed.join(' ') : th.fixed).indexOf('in such a way') < 0;
+    if (fixedNoEnd) segs[segs.length - 1].t += '.';
     else segs.push({ t: (hasGoal && !th.noAnd ? 'and ' : '') + 'in such a way that no one is harmed' }, { t: 'and in everyone’s best interest.' });
     const lines = segs.map((g) => Object.assign({}, g, { text: g.t }));
     let pos = 0;
     lines.forEach((ln) => { ln.start = pos; pos += ln.text.length + 1; });
     const filled = !!obj && !/\b(of|about|with|express|resolve)$/i.test(a) && !/\b(regain|I)$/i.test(b || 'x') && a.indexOf('___') < 0;
     const range = (x, y) => { const r = []; for (let i = x; i < y; i++) r.push(i); return r; };
-    const groups = [[0], range(1, mid1)].concat(hasGoal ? [range(mid1, mid2)] : [], th.fixed ? [] : [[mid2], [mid2 + 1]]);
+    const groups = [[0], range(1, mid1)].concat(hasGoal ? [range(mid1, mid2)] : [], fixedNoEnd ? [] : [[mid2], [mid2 + 1]]);
     const preview = lines.map((l) => l.text).join(' ');
     const chunks = filled ? groups.map((g) => ({ text: g.map((i) => lines[i].text).join(' '), from: g[0], to: g[g.length - 1] })) : [];
     return {
@@ -2756,7 +2760,7 @@ class Component extends DCLogic {
     const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
     const who = String(st.who || '').trim();
     if (st.theme === 'relationship') return who ? 'My relationship with ' + who : th.label;
-    if (st.theme === 'problem') return who ? 'My concern about ' + who : th.label;
+    if (st.theme === 'problem') return who ? 'The problem of ' + who : th.label;
     if (st.theme === 'other') { const own = this.composeParts(st).feel; return own && own.length < 40 ? cap(own) : 'My own words'; }
     return th.label;
   }
@@ -2880,7 +2884,7 @@ class Component extends DCLogic {
     else if (v === 'paused') extra = Object.assign({}, onlySeeds, { screen: 'home', saved: [was('grief', 'paused', 3, sixteen)] });
     else if (v === 'autopaused') extra = Object.assign({}, onlySeeds, { screen: 'home', saved: [was('grief', 'paused', 0, { night: 14, practiced: fill(13), log: logOfNights(13, [9]).concat([0, 0, 0, 0, 0, 0, 0]), autoPaused: true })] });
     else if (v === 'stale') extra = Object.assign({}, onlySeeds, { screen: 'home', saved: [was('grief', 'paused', 61, sixteen), was('confidence', 'done', 4, full)] });
-    else if (v === 'home2') extra = Object.assign({}, words('confidence'), { screen: 'home', night: 4, practiced: fill(3), notes: [], rate1: 6, rate2: 4, saved: [was('grief', 'paused', 12, sixteen)], nextId: 200 });
+    else if (v === 'home2') extra = Object.assign({}, words('block'), { screen: 'home', night: 4, practiced: fill(3), notes: [], rate1: 6, rate2: 4, saved: [was('grief', 'paused', 12, sixteen)], nextId: 200 });
     else if (v === 'seedPick') extra = Object.assign({}, onlySeeds, { screen: 'seedPick' });
     else if (v === 'seedOwn') extra = Object.assign({}, onlySeeds, { screen: 'seedPick', draft: { k: 'own', ask: '', edit: '' } });
     else if (v === 'seedReady') extra = Object.assign({}, onlySeeds, { screen: 'ready', planted: flying });
@@ -2992,7 +2996,7 @@ class Component extends DCLogic {
 
     // Themes
     const TH = this.themes();
-    const ORDER = [['Reconnect with your dreams', ['recall']], ['Something to heal', ['grief', 'depression', 'anxiety', 'stress', 'anger', 'relationship', 'physical', 'all']], ['Something to build or work out', ['confidence', 'esteem', 'block', 'problem']], ['In your own words', ['other']]];
+    const ORDER = [['Reconnect with your dreams', ['recall']], ['Healing', ['grief', 'depression', 'anxiety', 'stress', 'anger', 'relationship', 'physical', 'all']], ['Work on something', ['esteem', 'block', 'problem']], ['In your own words', ['other']]];
     const toBottom = () => { setTimeout(() => { const el = self._scrollEl; if (el) { try { el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' }); } catch (e) { el.scrollTop = el.scrollHeight; } } }, 80); };
     const chipLook = (sel) => ({ selected: sel, bg: sel ? 'rgba(192,138,62,0.20)' : N.glass, border: sel ? '1.5px solid ' + N.accent : '1px solid ' + N.line, color: sel ? '#F0D3A0' : '#BDAE95' });
     const quiet = { tts: false, ttsSpan: null, ttsWait: false };
@@ -3661,7 +3665,7 @@ class Component extends DCLogic {
       notIntro: !(!s.theme && !s.saved.length && !s.program),
       tipOpen: !!s.tip && !s.theme,
       toggleTip: () => self.setState({ tip: !s.tip }),
-      whoLabel: s.theme === 'problem' ? 'My concern about…' : 'My relationship with…',
+      whoLabel: s.theme === 'problem' ? 'The problem of…' : 'My relationship with…',
       whoPh: s.theme === 'problem' ? 'e.g. my work schedule' : 'a name, or “my father”',
       showList: !s.theme,
       changeStatement: () => { self.stopSpeech(); self.setState({ theme: '', who: '', mid: null, adjust: false, tts: false, ttsSpan: null, ttsWait: false }); },
@@ -4239,11 +4243,12 @@ class Component extends DCLogic {
       seedChosen: !!s.draft.k,
       seedOwn: set({ draft: { k: 'own', ask: '', edit: '' } }),
       seedClear: () => { self.stopSpeech(); self.setState(Object.assign({ draft: { k: '', ask: '', edit: null } }, quiet)); },
-      seedGroups: ['Ask', 'Meet', 'Explore', 'Spiritual', 'Restore'].map((g) => ({
+      seedGroups: ['Ask', 'Restore', 'Explore', 'Spiritual'].map((g) => ({
         title: g,
         items: self.seeds().filter((x) => x.g === g).map((x, i) => ({ label: x.label, rule: i ? '1px solid rgba(232,206,168,0.09)' : 'none', pick: () => { self.setState({ draft: { k: x.k, ask: '', edit: null } }); if (self._scrollEl) self._scrollEl.scrollTop = 0; } }))
       })),
       seedAskShow: !!s.draft.k && s.draft.edit === null && !!(self.seedByKey(s.draft.k) || {}).ask,
+      seedAskOptional: !(self.seedByKey(s.draft.k) || {}).need,
       seedAskLabel: (self.seedByKey(s.draft.k) || {}).ask || '',
       seedAskPh: (self.seedByKey(s.draft.k) || {}).ph || '',
       seedAsk: s.draft.ask,
