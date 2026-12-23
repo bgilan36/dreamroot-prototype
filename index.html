@@ -763,7 +763,6 @@ input.dr-range-day::-moz-range-thumb{background:#FBF8F3}
 <div style="height: 34px; flex: none;"></div>
 </sc-if>
 <sc-if value="{{ showStatement }}" hint-placeholder-val="{{ false }}">
-<button type="button" onClick="{{ changeStatement }}" style="align-self: flex-start; min-height: 44px; margin: -6px 0 -4px -4px; padding: 0 4px; display: flex; align-items: center; gap: 6px; border: none; background: transparent; color: #E0B878; font-size: 16px; font-weight: 600; cursor: pointer;"><svg class="dr-ink" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" style="stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg><span>All themes</span></button>
 <sc-if value="{{ hasRecLead }}" hint-placeholder-val="{{ false }}"><p style="margin: -4px 0 0; font-size: 17px; line-height: 1.55; color: #A3937B;">{{ recLead }}</p></sc-if>
 </sc-if>
 <sc-if value="{{ askWho }}" hint-placeholder-val="{{ false }}">
@@ -3723,7 +3722,7 @@ class Component extends DCLogic {
       onR2: num(afterMode ? 'rate2After' : 'rate2'),
       rateContinue: afterMode ? go('reveal', { after: { done: 1 } }) : go('seal', { sealed: false, reh: 0, holding: false }),
 
-      composeBack: s.renew ? go('renew') : (s.setupDone ? go('home') : go('welcome')),
+      composeBack: s.theme ? () => { self.stopSpeech(); self.setState({ theme: '', who: '', mid: null, adjust: false, tts: false, ttsSpan: null, ttsWait: false }); } : s.renew ? go('renew') : (s.setupDone ? go('home') : go('welcome')),
       formTwo: twoPart,
       formSingle: !twoPart,
       segTwo: { bg: twoPart ? '#C08A3E' : 'transparent', color: twoPart ? '#1A140C' : '#B3A48C' },
