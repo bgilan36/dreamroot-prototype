@@ -598,7 +598,7 @@ input.dr-range-day::-moz-range-thumb{background:#FBF8F3}
 <span style="font-size: 15px; font-weight: 600; color: #E0B878;">Share app data to improve Dreamroot</span>
 <span style="font-size: 16px; line-height: 1.45; color: #DCC9A6;">Using real-time data from people interacting with our app is helpful source of information to make improvements that aim to increase the ease of use and the benefits received by all using the app in the future.</span>
 <span style="font-size: 16px; line-height: 1.45; color: #DCC9A6;">Data is collected anonymously and includes details like: which screens you open, where you stop and/or get stuck, which nights you practice, the focus and seeds you choose.</span>
-<span style="font-size: 16px; line-height: 1.45; color: #DCC9A6;">What you write in the check ins and your dream entries stay private on your phone. You can turn it off any time in Settings, under “What leaves your phone.”</span>
+<span style="font-size: 16px; line-height: 1.45; color: #DCC9A6;">What you write in the check-ins and your dream entries stays private on your phone. Without sharing, the app sends only crash reports and counts with no ID. You can turn sharing off any time in Settings, under “What leaves your phone.”</span>
 <span aria-hidden="true" style="position: absolute; bottom: -7px; left: 228px; width: 12px; height: 12px; transform: rotate(45deg); background: #2B231A; border-right: 1px solid rgba(212,154,99,0.42); border-bottom: 1px solid rgba(212,154,99,0.42);"></span>
 </div>
 </sc-if>
@@ -607,7 +607,7 @@ input.dr-range-day::-moz-range-thumb{background:#FBF8F3}
 <span style="font-size: 15px; font-weight: 600; color: #E0B878;">Your data can progress research.</span>
 <span style="font-size: 16px; line-height: 1.45; color: #DCC9A6;">If you want to help advance research for dreamwork, we will share a subset of your data while keeping your identity anonymous, including the focus you choose (e.g., grief, stress, etc.), whether you use the recommended statement or make revisions, your ratings, and which nights you practice or miss.</span>
 <span style="font-size: 16px; line-height: 1.45; color: #DCC9A6;">The study looks at how well this technique works and who it can best help.</span>
-<span style="font-size: 16px; line-height: 1.45; color: #DCC9A6;">What you write in the check ins and your dream entries stay private on your phone. You can turn it off any time in Settings, under “What leaves your phone.”</span>
+<span style="font-size: 16px; line-height: 1.45; color: #DCC9A6;">What you write in the check-ins and your dream entries stays private on your phone. You can turn sharing off any time in Settings, under “What leaves your phone.”</span>
 <span aria-hidden="true" style="position: absolute; bottom: -7px; left: 209px; width: 12px; height: 12px; transform: rotate(45deg); background: #2B231A; border-right: 1px solid rgba(212,154,99,0.42); border-bottom: 1px solid rgba(212,154,99,0.42);"></span>
 </div>
 </sc-if>
@@ -695,15 +695,15 @@ input.dr-range-day::-moz-range-thumb{background:#FBF8F3}
 <sc-if value="{{ hasRateLead }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 17px; line-height: 1.55; color: {{ qp.text2 }};">{{ rateLead }}</p></sc-if>
 <div style="padding: 18px; border-radius: 26px 23px 25px 23px / 23px 25px 22px 25px; background: {{ qp.glass }}; border: 1px solid {{ qp.line }}; display: flex; flex-direction: column; gap: 6px;">
 <label for="dr-r1" style="font-size: 17px; font-weight: 600; color: {{ qp.title }};">{{ rPrompt1 }}</label>
-<span style="font-family: 'Fraunces', 'New York', ui-serif, Georgia, serif; font-size: 18px; line-height: 1.4; color: {{ qp.text2 }};">{{ rQuote1 }}</span>
+<sc-if value="{{ hasRQuote }}" hint-placeholder-val="{{ true }}"><span style="font-family: 'Fraunces', 'New York', ui-serif, Georgia, serif; font-size: 18px; line-height: 1.4; color: {{ qp.text2 }};">{{ rQuote1 }}</span></sc-if>
 <input id="dr-r1" class="{{ rangeClass }}" type="range" min="0" max="10" step="1" value="{{ r1 }}" onChange="{{ onR1 }}" style="background: linear-gradient(to right, {{ qp.accent }} 0%, {{ qp.accent }} {{ r1pct }}%, {{ qp.track }} {{ r1pct }}%, {{ qp.track }} 100%);" />
-<div style="display: flex; justify-content: space-between; align-items: baseline; font-size: 15px; color: {{ qp.text2 }};"><span>Not at all</span><span style="font-family: 'Fraunces', 'New York', ui-serif, Georgia, serif; font-size: 26px; color: {{ qp.title }};">{{ r1 }}</span><span>Extremely</span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; font-size: 15px; color: {{ qp.text2 }};"><span>{{ rMin1 }}</span><span style="font-family: 'Fraunces', 'New York', ui-serif, Georgia, serif; font-size: 26px; color: {{ qp.title }};">{{ r1 }}</span><span>{{ rMax1 }}</span></div>
 </div>
 <div style="padding: 18px; border-radius: 26px 22px 25px 21px / 22px 27px 22px 25px; background: {{ qp.glass }}; border: 1px solid {{ qp.line }}; display: flex; flex-direction: column; gap: 6px;">
 <label for="dr-r2" style="font-size: 17px; font-weight: 600; color: {{ qp.title }};">{{ rPrompt2 }}</label>
-<span style="font-family: 'Fraunces', 'New York', ui-serif, Georgia, serif; font-size: 18px; line-height: 1.4; color: {{ qp.text2 }};">{{ rQuote2 }}</span>
+<sc-if value="{{ hasRQuote }}" hint-placeholder-val="{{ true }}"><span style="font-family: 'Fraunces', 'New York', ui-serif, Georgia, serif; font-size: 18px; line-height: 1.4; color: {{ qp.text2 }};">{{ rQuote2 }}</span></sc-if>
 <input id="dr-r2" class="{{ rangeClass }}" type="range" min="0" max="10" step="1" value="{{ r2 }}" onChange="{{ onR2 }}" style="background: linear-gradient(to right, {{ qp.accent }} 0%, {{ qp.accent }} {{ r2pct }}%, {{ qp.track }} {{ r2pct }}%, {{ qp.track }} 100%);" />
-<div style="display: flex; justify-content: space-between; align-items: baseline; font-size: 15px; color: {{ qp.text2 }};"><span>Not at all</span><span style="font-family: 'Fraunces', 'New York', ui-serif, Georgia, serif; font-size: 26px; color: {{ qp.title }};">{{ r2 }}</span><span>Completely</span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; font-size: 15px; color: {{ qp.text2 }};"><span>{{ rMin2 }}</span><span style="font-family: 'Fraunces', 'New York', ui-serif, Georgia, serif; font-size: 26px; color: {{ qp.title }};">{{ r2 }}</span><span>{{ rMax2 }}</span></div>
 </div>
 </div>
 <div style="position: sticky; bottom: 0; margin-top: auto; padding: 28px 24px 40px; display: flex; flex-direction: column; background: {{ qp.fade }};">
@@ -1921,7 +1921,7 @@ input.dr-range-day::-moz-range-thumb{background:#FBF8F3}
 </div>
 <span style="margin-top: 10px; font-family: 'Fraunces', 'New York', ui-serif, Georgia, serif; font-style: italic; font-size: 18px; font-weight: 400; letter-spacing: 0; color: #8E806B;">Only if you turn it on</span>
 <div style="border-radius: 24px 20px 24px 20px / 20px 24px 20px 24px; background: rgba(232,206,168,0.045); border: 1px solid rgba(232,206,168,0.10); display: flex; flex-direction: column; overflow: hidden;">
-<div style="padding: 14px 16px; display: flex; align-items: center; gap: 12px;"><div style="flex: 1; display: flex; flex-direction: column; gap: 3px;"><span style="font-size: 17px; font-weight: 600; color: #DCC9A6;">Help improve Dreamroot</span><span style="font-size: 15px; line-height: 1.4; color: #958772;">How you use the app, with your focus and seeds, under a random ID. Screen recordings hide every word.</span></div><button type="button" role="switch" aria-checked="{{ improve }}" aria-label="Help improve Dreamroot" onClick="{{ toggleImprove }}" style="width: 51px; height: 31px; flex: none; box-sizing: border-box; padding: 2px; border-radius: 16px; border: none; display: flex; justify-content: {{ improveSw.justify }}; background: {{ improveSw.bg }}; cursor: pointer; transition: background 200ms;"><span style="width: 27px; height: 27px; border-radius: 14px; background: {{ improveSw.knob }}; box-shadow: 0 1px 3px rgba(0,0,0,0.35);"></span></button></div>
+<div style="padding: 14px 16px; display: flex; align-items: center; gap: 12px;"><div style="flex: 1; display: flex; flex-direction: column; gap: 3px;"><span style="font-size: 17px; font-weight: 600; color: #DCC9A6;">Help improve Dreamroot</span><span style="font-size: 15px; line-height: 1.4; color: #958772;">How you use the app, with your focus and seeds, under a random ID.</span></div><button type="button" role="switch" aria-checked="{{ improve }}" aria-label="Help improve Dreamroot" onClick="{{ toggleImprove }}" style="width: 51px; height: 31px; flex: none; box-sizing: border-box; padding: 2px; border-radius: 16px; border: none; display: flex; justify-content: {{ improveSw.justify }}; background: {{ improveSw.bg }}; cursor: pointer; transition: background 200ms;"><span style="width: 27px; height: 27px; border-radius: 14px; background: {{ improveSw.knob }}; box-shadow: 0 1px 3px rgba(0,0,0,0.35);"></span></button></div>
 <div style="margin: 0 16px; height: 1px; background: rgba(232,206,168,0.08);"></div>
 <div style="padding: 14px 16px; display: flex; align-items: center; gap: 12px;"><div style="flex: 1; display: flex; flex-direction: column; gap: 3px;"><span style="font-size: 17px; font-weight: 600; color: #DCC9A6;">Research study</span><span style="font-size: 15px; line-height: 1.4; color: #958772;">Your focus, the kind of statement, your ratings, and which nights you practiced, under a random ID.</span></div><button type="button" role="switch" aria-checked="{{ research }}" aria-label="Research study" onClick="{{ toggleResearch }}" style="width: 51px; height: 31px; flex: none; box-sizing: border-box; padding: 2px; border-radius: 16px; border: none; display: flex; justify-content: {{ researchSw.justify }}; background: {{ researchSw.bg }}; cursor: pointer; transition: background 200ms;"><span style="width: 27px; height: 27px; border-radius: 14px; background: {{ researchSw.knob }}; box-shadow: 0 1px 3px rgba(0,0,0,0.35);"></span></button></div>
 <sc-if value="{{ showShared }}" hint-placeholder-val="{{ false }}"><div class="dr-enter" style="padding: 0 16px 14px; font-size: 15px; line-height: 1.5; color: #958772;">From your latest program: {{ sharedLine }}</div></sc-if>
@@ -2340,7 +2340,7 @@ class Component extends DCLogic {
   themes() {
     return {
       all: { label: 'All of my feelings', verb: 'express', feel: '', goal: '' },
-      recall: { label: 'Remembering my dreams', verb: 'resolve', feel: 'disconnection from my dream life', goal: 'my natural dream recall', fixed: 'I will remember my dreams and reconnect with my dreaming mind.' },
+      recall: { label: 'Remembering my dreams', verb: 'resolve', feel: 'disconnection from my dream life', goal: 'my natural dream recall', rates: { p1: 'Right now, how connected do you feel to your dreams?', min1: 'Not at all', max1: 'Deeply', t1: 'How connected you feel to your dreams', c1: 'Connection ', g1: 1, p2: 'How often do you remember your dreams?', min2: 'Never', max2: 'Every morning', t2: 'How often you remember your dreams', c2: 'Recall ' }, fixed: 'I will remember my dreams and reconnect with my dreaming mind.' },
       grief: { label: 'Grief', verb: 'express', feel: 'grief', goal: 'my natural vitality' },
       depression: { label: 'Depression', verb: 'resolve', feel: 'depression', goal: 'my natural vitality' },
       anxiety: { label: 'Anxiety', verb: 'resolve', feel: 'anxiety', goal: 'my natural vitality' },
@@ -2510,6 +2510,11 @@ class Component extends DCLogic {
       feel: named ? named[1] : obj, who: '', goal: regain ? regain[1] : b, goalQuote: hasGoal && !regain ? b : '', objText: obj, p1: obj, p2: regain ? regain[1] : b, pi: obj,
       started: true, filled: filled, lines: lines, statement: filled ? preview : '', preview: preview, chunks: chunks, groups: groups
     };
+  }
+
+  rateSpec(theme) {
+    const th = this.themes()[theme];
+    return th && th.rates ? th.rates : null;
   }
 
   // What someone sees when they tap the statement: everything between the fixed opening and ending.
@@ -3398,6 +3403,8 @@ class Component extends DCLogic {
     const whoA = whoScore(s.after);
     const GLOBAL = ['Much worse', 'Worse', 'A little worse', 'About the same', 'A little better', 'Better', 'Much better'];
     const noticed = s.notes.filter((n) => n.answer !== 'Not really').slice(-1)[0];
+    const RS = this.rateSpec(s.theme);
+    const G1 = RS ? RS.g1 : -1;
     const rQuote1 = cp.objText;
     const rQuote2 = cp.goalQuote || (cp.hasGoal ? 'regaining ' + cp.goal : 'at ease inside');
     const phaseRow = [0.06, 0.22, 0.5, 1, 0.5, 0.22, 0.06].map((f, i) => ({ d: this.moonD(f, i < 3), fill: i === 3 ? '#DCBF90' : 'rgba(220,191,144,0.55)' }));
@@ -3452,7 +3459,8 @@ class Component extends DCLogic {
       return out;
     };
     const lastRec = s.saved.filter((x) => x.id === s.renewFrom)[0] || s.saved[s.saved.length - 1] || this.programRecord(s, 'done');
-    const eased = lastRec.r1a != null && lastRec.r1a <= 3 && (lastRec.r2a == null || lastRec.r2a >= 7);
+    const RSL = this.rateSpec(lastRec.theme);
+    const eased = lastRec.r1a != null && (RSL ? lastRec.r1a >= 7 : lastRec.r1a <= 3) && (lastRec.r2a == null || lastRec.r2a >= 7);
     const suggested = eased ? 'new' : 'keep';
     const renewPick = s.renewPick || suggested;
     const renewOpts = [
@@ -3463,7 +3471,7 @@ class Component extends DCLogic {
     const strip = (lits) => lits.map((v) => ({ bg: v ? '#E2B26E' : 'rgba(232,206,168,0.16)', glow: v ? '0 0 5px rgba(226,178,110,0.55)' : 'none' }));
     // Saved programs, newest first
     const ago = (n) => n === 0 ? 'today' : n === 1 ? 'yesterday' : n < 14 ? n + ' days ago' : n < 60 ? Math.round(n / 7) + ' weeks ago' : Math.round(n / 30) + ' months ago';
-    const strengthWord = () => 'Feelings ';
+    const strengthWord = (t) => (self.rateSpec(t) ? self.rateSpec(t).c1 : 'Feelings ');
     const newest = s.saved[s.saved.length - 1];
     const pausedRec = !programOn && newest && self.canContinue(newest) ? newest : null;
     const historyCards = s.saved.filter((r) => r !== pausedRec).reverse().map((r) => {
@@ -3479,7 +3487,7 @@ class Component extends DCLogic {
         statement: r.statement,
         hasChips: r.r1a != null,
         chip1: strengthWord(r.theme) + r.r1b + ' → ' + r.r1a,
-        chip2: 'Closeness ' + r.r2b + ' → ' + r.r2a,
+        chip2: (self.rateSpec(r.theme) ? self.rateSpec(r.theme).c2 : 'Closeness ') + r.r2b + ' → ' + r.r2a,
         moons: strip(r.lits || []),
         hasAction: !programOn && !s.planted && !newer,
         action: label,
@@ -3513,8 +3521,9 @@ class Component extends DCLogic {
       })
     }));
     // ---- night 30: what to do next, from how things moved ----
-    const ch1 = s.rate1 - s.rate1After, ch2 = s.rate2After - s.rate2, gc = s.globalChange;
-    const outcome = (gc >= 0 && gc <= 2) || ch1 <= -2 || ch2 <= -2 ? 'harder' : (s.rate1After <= 2 && s.rate2After >= 7) ? 'eased' : (ch1 >= 2 || ch2 >= 2 || gc >= 4) ? 'moving' : 'same';
+    const RS0 = this.rateSpec(s.theme);
+    const ch1 = (s.rate1After - s.rate1) * (RS0 ? RS0.g1 : -1), ch2 = s.rate2After - s.rate2, gc = s.globalChange;
+    const outcome = (gc >= 0 && gc <= 2) || ch1 <= -2 || ch2 <= -2 ? 'harder' : ((RS0 ? s.rate1After >= 8 : s.rate1After <= 2) && s.rate2After >= 7) ? 'eased' : (ch1 >= 2 || ch2 >= 2 || gc >= 4) ? 'moving' : 'same';
     const endTo = (extra) => () => self.leaveProgram('done', extra);
     const NEXT = {
       rest: { title: 'Rest for now', sub: 'Your nights are saved. Come back whenever you like.', act: endTo() },
@@ -3702,8 +3711,9 @@ class Component extends DCLogic {
       rateTitle: afterMode ? 'Where are you with this now?' : 'Check in with yourself.',
       rateLead: afterMode ? 'Answer as you feel today.' : '',
       hasRateLead: afterMode,
-      rPrompt1: cp.isAll ? 'Right now, how much are you holding your feelings in?' : themeObj ? 'Right now, how much is this weighing on you?' : 'Right now, how strong are these feelings?',
-      rPrompt2: cp.hasGoal ? 'How close do you feel to this?' : 'Overall, how at ease do you feel?',
+      hasRQuote: !RS, rMin1: RS ? RS.min1 : 'Not at all', rMax1: RS ? RS.max1 : 'Extremely', rMin2: RS ? RS.min2 : 'Not at all', rMax2: RS ? RS.max2 : 'Completely',
+      rPrompt1: RS ? RS.p1 : cp.isAll ? 'Right now, how much are you holding your feelings in?' : themeObj ? 'Right now, how much is this weighing on you?' : 'Right now, how strong are these feelings?',
+      rPrompt2: RS ? RS.p2 : cp.hasGoal ? 'How close do you feel to this?' : 'Overall, how at ease do you feel?',
       rQuote1: '“' + rQuote1 + '”',
       rQuote2: '“' + rQuote2 + '”',
       r1: afterMode ? s.rate1After : s.rate1,
@@ -4071,7 +4081,7 @@ class Component extends DCLogic {
       renewStrip: strip(lastRec.lits || s.practiced),
       renewHasChange: lastRec.r1a != null,
       renewChange: lastRec.r1a != null ? lastRec.r1b + ' → ' + lastRec.r1a : '',
-      renewChangeLabel: 'How strong it felt',
+      renewChangeLabel: RSL ? RSL.t1 : 'How strong it felt',
       renewHint: lastRec.r1a == null ? 'Keeping the same words is a natural next step, or choose whatever feels right.' : (eased ? 'This has eased a lot, so a new focus may be a natural next step.' : 'This is still with you, so keeping the same words is a natural next step.'),
       renewOpts: renewOpts,
       renewNote: 'If you keep the same focus, your latest ratings become your new starting point, so there’s nothing to answer again.',
@@ -4118,8 +4128,8 @@ class Component extends DCLogic {
       toReveal: () => { if (s.globalChange >= 0) self.setState({ screen: 'reveal' }); },
 
       revealRows: [
-        { title: cp.isAll ? 'Holding feelings in' : themeObj ? 'How much it weighs on you' : 'Strength of the feelings', quote: '“' + rQuote1 + '”', b: s.rate1, a: s.rate1After, good: -1, minLabel: 'Not at all', maxLabel: 'Extremely' },
-        { title: cp.hasGoal ? 'Closeness to what you hope to regain' : 'At ease inside', quote: '“' + rQuote2 + '”', b: s.rate2, a: s.rate2After, good: 1, minLabel: 'Not at all', maxLabel: 'Completely' }
+        { title: RS ? RS.t1 : cp.isAll ? 'Holding feelings in' : themeObj ? 'How much it weighs on you' : 'Strength of the feelings', quote: RS ? '' : '“' + rQuote1 + '”', b: s.rate1, a: s.rate1After, good: G1, minLabel: RS ? RS.min1 : 'Not at all', maxLabel: RS ? RS.max1 : 'Extremely' },
+        { title: RS ? RS.t2 : cp.hasGoal ? 'Closeness to what you hope to regain' : 'At ease inside', quote: RS ? '' : '“' + rQuote2 + '”', b: s.rate2, a: s.rate2After, good: 1, minLabel: RS ? RS.min2 : 'Not at all', maxLabel: RS ? RS.max2 : 'Completely' }
       ].map((r) => {
         const d = r.a - r.b;
         const better = d * r.good > 0;
@@ -4130,12 +4140,12 @@ class Component extends DCLogic {
           chipBg: better ? 'rgba(140,94,36,0.14)' : 'rgba(110,84,50,0.08)', chipColor: better ? '#7A4F1A' : '#6B6155'
         };
       }),
-      revealLead: (s.rate1After < s.rate1 || s.rate2After > s.rate2) ? 'Night 1 and night 30, side by side.' : 'Night 1 and night 30, side by side. Change isn’t always visible in a number.',
+      revealLead: ((s.rate1After - s.rate1) * G1 > 0 || s.rate2After > s.rate2) ? 'Night 1 and night 30, side by side.' : 'Night 1 and night 30, side by side. Change isn’t always visible in a number.',
       practicedLine: String(count),
       noticedCount: String(s.notes.filter((n) => n.answer !== 'Not really').length),
       noticedHead: noticed ? 'Something you noticed, morning ' + noticed.day : 'Your mornings',
       noticedQuote: noticed ? '“' + noticed.text + '”' : 'You didn’t write notes this month, and that’s fine.',
-      revealNext: (s.rate1After < s.rate1 || s.rate2After > s.rate2) ? go('support') : go('next', { gave: false }),
+      revealNext: ((s.rate1After - s.rate1) * G1 > 0 || s.rate2After > s.rate2) ? go('support') : go('next', { gave: false }),
 
       amounts: [3, 8, 12, 25, 50].map((v) => Object.assign({ label: '$' + v, selected: s.amount === v, pick: set({ amount: v }) }, opt(s.amount === v, D))),
       giveLabel: 'Give $' + s.amount,
