@@ -91,11 +91,13 @@ html.tiny .dr-s-welcome>div:last-child,html.tiny .dr-s-seal>div:last-child{posit
 .dr-art.xs{--a:166px}
 html.short .dr-art{--a:calc(226px + 104px*var(--dr-u,0));width:var(--a) !important;height:var(--a) !important}
 html.short .dr-art.hm{--a:calc(234px + 26px*var(--dr-u,0));margin:-24px 0 -22px !important}
+html.short .dr-art.nt{--a:calc(180px + 110px*var(--dr-u,0))}
 html.short .dr-art.st{--a:calc(166px + 78px*var(--dr-u,0))}
 html.short .dr-art.sm,html.short .dr-art.sm.st{--a:calc(172px + 46px*var(--dr-u,0))}
 html.short .dr-art.xs{--a:calc(130px + 36px*var(--dr-u,0))}
 html.tiny .dr-art{--a:178px}
 html.tiny .dr-art.hm{--a:190px}
+html.tiny .dr-art.nt{--a:126px}
 html.tiny .dr-art.sm,html.tiny .dr-art.st,html.tiny .dr-art.sm.st{--a:126px}
 html.tiny .dr-art.xs{--a:106px}
 </style>
@@ -1028,7 +1030,7 @@ input.dr-range-day::-moz-range-thumb{background:#FFF8F2}
 
 <sc-if value="{{ on.ready }}" hint-placeholder-val="{{ false }}">
 <div class="dr-enter" style="min-height: var(--dr-s, 852px); box-sizing: border-box; padding-top: 72px; display: flex; flex-direction: column;">
-<img class="dr-art" src="{{ readyArt }}" alt="" width="300" height="300" style="display: block; flex: none; width: 300px; height: 300px; align-self: center; margin: 0 0 -14px;">
+<div class="dr-art nt" style="position: relative; flex: none; width: 300px; height: 300px; align-self: center; margin: 0 0 -14px;"><img src="{{ readyArt }}" alt="" width="300" height="300" style="display: block; width: 100%; height: 100%;"><canvas class="dr-live" data-art="{{ readyArtName }}" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none;"></canvas></div>
 <div style="padding: 30px 28px 0; display: flex; flex-direction: column; gap: 14px; text-align: center;">
 <span style="font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 15px; font-weight: 500; line-height: 1.4; color: #BBA791;">{{ readyKicker }}</span>
 <h1 style="margin: 0; font-family: Outfit, system-ui, sans-serif; font-size: 34px; font-weight: 400; line-height: 1.14; letter-spacing: -0.4px; color: #F1E3B6;">{{ readyTitle }}</h1>
@@ -1351,7 +1353,7 @@ input.dr-range-day::-moz-range-thumb{background:#FFF8F2}
 
 <sc-if value="{{ on.seedAfter }}" hint-placeholder-val="{{ false }}">
 <div class="dr-enter" style="min-height: var(--dr-s, 852px); box-sizing: border-box; padding-top: 92px; display: flex; flex-direction: column; color: #E6D6BC;">
-<img class="dr-art" src="{{ afterArt }}" alt="" width="270" height="270" style="display: block; flex: none; width: 270px; height: 270px; align-self: center; margin: -6px 0 -10px;">
+<div class="dr-art nt" style="position: relative; flex: none; width: 270px; height: 270px; align-self: center; margin: -6px 0 -10px;"><img src="{{ afterArt }}" alt="" width="270" height="270" style="display: block; width: 100%; height: 100%;"><canvas class="dr-live" data-art="{{ afterArtName }}" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none;"></canvas></div>
 <div style="padding: 22px 28px 0; display: flex; flex-direction: column; gap: 12px; text-align: center;">
 <span style="font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 15px; font-weight: 500; line-height: 1.4; color: #BBA791;">{{ afterKicker }}</span>
 <h1 style="margin: 0; font-family: Outfit, system-ui, sans-serif; font-size: 34px; font-weight: 400; line-height: 1.14; letter-spacing: -0.4px; color: #F1E3B6;">{{ afterTitle }}</h1>
@@ -4007,6 +4009,7 @@ class Component extends DCLogic {
 
       readyFoot: '',
       readyArt: seedOn ? artOf('s', s.planted.k, false) : artOf('r', s.theme, false),
+      readyArtName: seedOn ? artName('s', s.planted.k) : artName('r', s.theme),
       readyTitle: seedOn ? 'Planted for ' + fmt(s.bedtime) : 'Night 1 begins at ' + fmt(s.bedtime),
       readyLead: seedOn ? 'At bedtime your words appear on your Lock Screen. Tap play and let them be the last thing you hear.' : 'Your statement appears on your Lock Screen. Read it slowly three times as you fall asleep, or tap play and let it be read to you.',
       previewLabel: 'Preview tonight',
@@ -4453,6 +4456,7 @@ class Component extends DCLogic {
       seedHard: go('hard', { returnTo: 'seedNote', breathing: false }),
       afterKicker: s.lastSeed ? s.lastSeed.label : '',
       afterArt: artOf('s', (s.lastSeed || {}).k, false),
+      afterArtName: artName('s', (s.lastSeed || {}).k),
       afterTitle: { yes: 'It took root', some: 'Something stirred', no: 'Give it time' }[(s.lastSeed || {}).result] || 'Saved',
       afterBody: { yes: 'Stay with it for a moment before the day begins.', some: 'Dreams rarely answer directly. What you noticed may make more sense as the day goes on.', no: 'Planting the same seed again gives it another chance.' }[(s.lastSeed || {}).result] || '',
       afterPrimaryLabel: 'Plant it again tonight',
