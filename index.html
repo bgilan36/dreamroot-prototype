@@ -529,7 +529,7 @@ input.dr-range-day::-moz-range-thumb{background:#FFF8F2}
 @keyframes dr-sprout{from{opacity:0;transform:scale(0.94)}to{opacity:1;transform:none}}
 .dr-sprout{transform-origin:50% 34%;animation:dr-sprout 1.1s 0ms cubic-bezier(0.2,0.7,0.2,1) both}
 @media (prefers-reduced-motion: reduce){.dr-anim,.dr-enter,.dr-pop,.dr-twinkle,.dr-pulse,.dr-float,.dr-rise,.dr-orbit,.dr-halo,.dr-mk,.dr-grow,.dr-sprout{animation:none !important}.dr-shoot{display:none}}
-.dr-mid{field-sizing:content}
+.dr-mid{field-sizing:content}.dr-mid::selection{background:rgba(208,138,120,0.5);color:#F1E3B6}
 .dr-phone{text-wrap:pretty;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 .dr-phone h1,.dr-phone h2,.dr-phone .dr-line{text-wrap:balance}
 .dr-phone button,.dr-phone a{touch-action:manipulation}
@@ -736,32 +736,31 @@ input.dr-range-day::-moz-range-thumb{background:#FFF8F2}
 <input id="dr-seed-ask" type="text" value="{{ seedAsk }}" onChange="{{ onSeedAsk }}" placeholder="{{ seedAskPh }}" autocomplete="off" style="width: 100%; box-sizing: border-box; height: 54px; padding: 0 16px; border-radius: 19px 16px 20px 17px / 16px 19px 17px 20px; border: 1px solid rgba(241,227,182,0.18); background: rgba(241,227,182,0.05); color: #E6D6BC; font-size: 17px;" />
 </div>
 </sc-if>
-<sc-if value="{{ seedEditShow }}" hint-placeholder-val="{{ false }}">
-<div style="display: flex; flex-direction: column; gap: 10px;">
-<label for="dr-seed-edit" style="font-family: Outfit, system-ui, sans-serif; font-size: 21px; color: #F1E3B6;">{{ seedEditLabel }}</label>
-<textarea id="dr-seed-edit" rows="{{ seedEditRows }}" value="{{ seedEdit }}" onChange="{{ onSeedEdit }}" placeholder="e.g. walk through my childhood garden" style="width: 100%; box-sizing: border-box; padding: 14px 16px; border-radius: 20px 17px 19px 17px / 17px 19px 16px 19px; border: 1px solid rgba(241,227,182,0.18); background: rgba(241,227,182,0.05); color: #E6D6BC; font-size: 17px; line-height: 1.45; resize: none;"></textarea>
-</div>
-</sc-if>
 <div style="margin-top: 8px; padding: 18px 20px 20px; border-radius: 29px 27px 30px 27px / 27px 29px 27px 30px; background: #261A21; border: 1px solid #3B2934; display: flex; flex-direction: column; gap: 3px;">
 <div style="margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; gap: 12px;">
-<span style="font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 15px; font-weight: 500; line-height: 1.4; color: #BBA791;">Tonight’s words</span>
-<button type="button" onClick="{{ hearIt }}" disabled="{{ notFilled }}" style="flex: none; white-space: nowrap; height: 44px; padding: 0 16px 0 12px; display: flex; align-items: center; gap: 6px; border-radius: 24px 20px 24px 20px / 20px 24px 20px 24px; border: 1px solid #6B4F45; background: {{ ttsBg }}; color: #EBD79E; font-size: 15px; font-weight: 600; cursor: pointer; opacity: {{ sealOpacity }}; transition: background 200ms;"><svg class="dr-ink" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" style="flex: none;" aria-hidden="true"><path d="{{ ttsIcon }}"></path></svg><span>{{ ttsLabel }}</span></button>
+<sc-if value="{{ canSwap }}" hint-placeholder-val="{{ false }}"><button type="button" class="dr-swap" onClick="{{ swapWords }}" aria-label="{{ swapAria }}" style="flex: 1; min-width: 0; min-height: 44px; margin: 0; padding: 0; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; border: none; background: transparent; text-align: left; cursor: pointer;"><span style="font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 15px; font-weight: 500; line-height: 1.4; color: #BBA791;">{{ seedWordsKicker }}</span><span style="font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 15px; font-weight: 600; line-height: 1.4; color: #EBD79E;">{{ swapLabel }}</span></button></sc-if><sc-if value="{{ noSwap }}" hint-placeholder-val="{{ true }}"><span style="font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 15px; font-weight: 500; line-height: 1.4; color: #BBA791;">{{ seedWordsKicker }}</span></sc-if>
+<sc-if value="{{ notEditing }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ hearIt }}" disabled="{{ notFilled }}" style="flex: none; white-space: nowrap; height: 44px; padding: 0 16px 0 12px; display: flex; align-items: center; gap: 6px; border-radius: 24px 20px 24px 20px / 20px 24px 20px 24px; border: 1px solid #6B4F45; background: {{ ttsBg }}; color: #EBD79E; font-size: 15px; font-weight: 600; cursor: pointer; opacity: {{ sealOpacity }}; transition: background 200ms;"><svg class="dr-ink" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" style="flex: none;" aria-hidden="true"><path d="{{ ttsIcon }}"></path></svg><span>{{ ttsLabel }}</span></button></sc-if><sc-if value="{{ editing }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ doneEdit }}" style="flex: none; height: 44px; padding: 0 24px; border-radius: 23px 20px 24px 21px / 20px 23px 21px 24px; border: none; background: #EBD79E; color: #1B1218; font-size: 16px; font-weight: 600; cursor: pointer;">Done</button></sc-if>
 </div>
-<button type="button" onClick="{{ seedTapEdit }}" aria-label="{{ seedTapAria }}" style="display: block; width: 100%; margin: 0; padding: 0; border: none; background: transparent; text-align: left; cursor: text; font: inherit; color: inherit;">
+<sc-if value="{{ notEditing }}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{ startEdit }}" aria-label="{{ editAria }}" style="display: block; width: 100%; margin: 0; padding: 0; border: none; background: transparent; text-align: left; cursor: text; font: inherit; color: inherit;">
 <span class="dr-flow">
 <sc-for list="{{ composeRows }}" as="row" hint-placeholder-count="4">
 <span class="dr-line" style="display: inline; font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 20px; line-height: 1.5;"><sc-for list="{{ row.parts }}" as="pt" hint-placeholder-count="2"><span style="color: {{ pt.color }}; transition: color 300ms;">{{ pt.text }}</span></sc-for></span>
 </sc-for>
 </span>
-<sc-if value="{{ seedCanEdit }}" hint-placeholder-val="{{ true }}"><span style="margin-top: 12px; display: flex; align-items: center; gap: 7px; color: #EBD79E; font-size: 15px; font-weight: 600;"><svg class="dr-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" stroke="none" style="flex: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round;" aria-hidden="true"><path fill-rule="evenodd" d="M6.84 12.44Q6.43 12.88 5.87 13.56Q5.30 14.24 5.08 14.52Q4.86 14.80 4.65 15.09Q4.44 15.37 3.98 16.21Q3.52 17.04 3.48 17.13Q3.45 17.22 3.40 17.45Q3.35 17.68 3.30 18.04Q3.25 18.40 3.27 18.67Q3.28 18.95 3.32 19.13Q3.36 19.32 3.41 19.65Q3.46 19.99 3.48 20.07Q3.50 20.15 3.55 20.22Q3.59 20.29 3.64 20.35Q3.70 20.41 3.81 20.46Q3.92 20.52 4.20 20.55Q4.47 20.57 4.82 20.64Q5.17 20.70 5.39 20.72Q5.61 20.75 6.17 20.66Q6.74 20.58 6.84 20.55Q6.93 20.53 6.97 20.51Q7.02 20.48 7.79 20.06Q8.56 19.63 8.89 19.39Q9.22 19.15 9.96 18.55Q10.69 17.95 11.34 17.35Q11.99 16.75 12.50 16.26Q13.01 15.77 15.38 13.38Q17.75 10.98 18.37 10.35Q18.99 9.71 19.40 9.27Q19.81 8.83 20.26 8.29Q20.70 7.74 20.82 7.58Q20.93 7.43 20.98 7.30Q21.04 7.17 21.05 7.10Q21.07 7.03 21.07 6.96Q21.08 6.88 21.06 6.74Q21.04 6.60 20.98 6.47Q20.93 6.34 20.89 6.28Q20.85 6.22 20.79 6.16Q20.73 6.09 20.70 5.90Q20.67 5.70 20.59 5.48Q20.51 5.26 20.32 4.90Q20.13 4.53 20.05 4.42Q19.96 4.31 19.91 4.27Q19.86 4.22 19.45 3.92Q19.04 3.61 18.92 3.54Q18.80 3.48 18.48 3.36Q18.15 3.25 18.07 3.14Q17.98 3.02 17.87 2.94Q17.77 2.86 17.64 2.81Q17.52 2.75 17.38 2.74Q17.25 2.72 17.12 2.74Q16.98 2.75 16.86 2.81Q16.74 2.86 16.60 2.95Q16.47 3.04 15.92 3.48Q15.38 3.92 14.82 4.45Q14.26 4.98 12.63 6.61Q11.01 8.25 9.74 9.49Q8.48 10.73 7.86 11.37Q7.24 12.00 6.84 12.44ZM14.14 7.79L14.19 7.75L14.64 8.15Q15.09 8.54 15.59 9.10L16.09 9.65L15.19 10.59Q14.29 11.53 12.18 13.68Q10.08 15.83 9.21 16.72Q8.34 17.60 7.99 17.93Q7.64 18.26 6.98 18.71Q6.33 19.16 5.92 19.27Q5.52 19.38 5.11 19.36L4.69 19.34L4.67 19.08Q4.64 18.82 4.64 18.70Q4.64 18.57 4.76 18.16Q4.87 17.74 5.32 17.07Q5.77 16.40 6.21 15.91Q6.66 15.43 7.41 14.67Q8.16 13.92 10.24 11.74Q12.33 9.57 13.21 8.70Q14.10 7.83 14.14 7.79ZM17.68 7.96L17.23 8.44L16.91 8.01Q16.59 7.58 16.40 7.42Q16.22 7.25 15.80 6.95L15.38 6.64L16.00 6.08Q16.62 5.52 16.89 5.30L17.17 5.09L17.26 5.13Q17.35 5.17 17.61 5.27Q17.87 5.37 18.12 5.57Q18.37 5.76 18.45 5.93Q18.53 6.09 18.55 6.15Q18.57 6.20 18.61 6.52L18.64 6.84L18.39 7.16Q18.13 7.47 17.68 7.96Z"></path></svg><span>Tap to edit</span></span></sc-if>
+<span style="margin-top: 12px; display: flex; align-items: center; gap: 7px; color: #EBD79E; font-size: 15px; font-weight: 600;"><svg class="dr-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" stroke="none" style="flex: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round;" aria-hidden="true"><path fill-rule="evenodd" d="M6.84 12.44Q6.43 12.88 5.87 13.56Q5.30 14.24 5.08 14.52Q4.86 14.80 4.65 15.09Q4.44 15.37 3.98 16.21Q3.52 17.04 3.48 17.13Q3.45 17.22 3.40 17.45Q3.35 17.68 3.30 18.04Q3.25 18.40 3.27 18.67Q3.28 18.95 3.32 19.13Q3.36 19.32 3.41 19.65Q3.46 19.99 3.48 20.07Q3.50 20.15 3.55 20.22Q3.59 20.29 3.64 20.35Q3.70 20.41 3.81 20.46Q3.92 20.52 4.20 20.55Q4.47 20.57 4.82 20.64Q5.17 20.70 5.39 20.72Q5.61 20.75 6.17 20.66Q6.74 20.58 6.84 20.55Q6.93 20.53 6.97 20.51Q7.02 20.48 7.79 20.06Q8.56 19.63 8.89 19.39Q9.22 19.15 9.96 18.55Q10.69 17.95 11.34 17.35Q11.99 16.75 12.50 16.26Q13.01 15.77 15.38 13.38Q17.75 10.98 18.37 10.35Q18.99 9.71 19.40 9.27Q19.81 8.83 20.26 8.29Q20.70 7.74 20.82 7.58Q20.93 7.43 20.98 7.30Q21.04 7.17 21.05 7.10Q21.07 7.03 21.07 6.96Q21.08 6.88 21.06 6.74Q21.04 6.60 20.98 6.47Q20.93 6.34 20.89 6.28Q20.85 6.22 20.79 6.16Q20.73 6.09 20.70 5.90Q20.67 5.70 20.59 5.48Q20.51 5.26 20.32 4.90Q20.13 4.53 20.05 4.42Q19.96 4.31 19.91 4.27Q19.86 4.22 19.45 3.92Q19.04 3.61 18.92 3.54Q18.80 3.48 18.48 3.36Q18.15 3.25 18.07 3.14Q17.98 3.02 17.87 2.94Q17.77 2.86 17.64 2.81Q17.52 2.75 17.38 2.74Q17.25 2.72 17.12 2.74Q16.98 2.75 16.86 2.81Q16.74 2.86 16.60 2.95Q16.47 3.04 15.92 3.48Q15.38 3.92 14.82 4.45Q14.26 4.98 12.63 6.61Q11.01 8.25 9.74 9.49Q8.48 10.73 7.86 11.37Q7.24 12.00 6.84 12.44ZM14.14 7.79L14.19 7.75L14.64 8.15Q15.09 8.54 15.59 9.10L16.09 9.65L15.19 10.59Q14.29 11.53 12.18 13.68Q10.08 15.83 9.21 16.72Q8.34 17.60 7.99 17.93Q7.64 18.26 6.98 18.71Q6.33 19.16 5.92 19.27Q5.52 19.38 5.11 19.36L4.69 19.34L4.67 19.08Q4.64 18.82 4.64 18.70Q4.64 18.57 4.76 18.16Q4.87 17.74 5.32 17.07Q5.77 16.40 6.21 15.91Q6.66 15.43 7.41 14.67Q8.16 13.92 10.24 11.74Q12.33 9.57 13.21 8.70Q14.10 7.83 14.14 7.79ZM17.68 7.96L17.23 8.44L16.91 8.01Q16.59 7.58 16.40 7.42Q16.22 7.25 15.80 6.95L15.38 6.64L16.00 6.08Q16.62 5.52 16.89 5.30L17.17 5.09L17.26 5.13Q17.35 5.17 17.61 5.27Q17.87 5.37 18.12 5.57Q18.37 5.76 18.45 5.93Q18.53 6.09 18.55 6.15Q18.57 6.20 18.61 6.52L18.64 6.84L18.39 7.16Q18.13 7.47 17.68 7.96Z"></path></svg><span>Tap to edit</span></span>
 </button>
+</sc-if>
+<sc-if value="{{ editing }}" hint-placeholder-val="{{ false }}">
+<textarea id="dr-words" class="dr-mid" rows="{{ wordsRows }}" value="{{ wordsValue }}" onChange="{{ onWords }}" onKeyDown="{{ wordsKey }}" enterkeyhint="done" aria-label="{{ wordsAria }}" style="display: block; width: calc(100% + 24px); margin: 0 -12px; box-sizing: border-box; padding: 9px 11px; border-radius: 16px; border: 1px solid rgba(208,138,120,0.5); background: rgba(235,215,158,0.10); color: #F1E3B6; font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 20px; line-height: 1.5; resize: none;"></textarea>
+</sc-if>
 </div>
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px;">
 <p aria-live="polite" style="margin: 0; flex: 1; font-size: 15px; line-height: 1.45; color: #A08D7E;">{{ voiceNote }}</p>
 </div>
 </sc-if>
 </div>
-<sc-if value="{{ seedChosen }}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{ seedPlantOn }}" hint-placeholder-val="{{ false }}">
 <div style="position: sticky; bottom: 0; margin-top: auto; padding: 24px 24px 40px; display: flex; flex-direction: column; gap: 12px; background: linear-gradient(to top, #1B1218 72%, rgba(27,18,24,0));">
 <button type="button" onClick="{{ plantSeed }}" disabled="{{ notFilled }}" style="height: 56px; flex: none; border-radius: 31px 26px 31px 25px / 26px 31px 25px 31px; opacity: {{ sealOpacity }}; transition: opacity 200ms; border: none; background: #EBD79E; color: #1B1218; font-size: 17px; font-weight: 600; cursor: pointer;">Plant it for tonight</button>
 
@@ -872,7 +871,7 @@ input.dr-range-day::-moz-range-thumb{background:#FFF8F2}
 <sc-if value="{{ showStatement }}" hint-placeholder-val="{{ true }}">
 <div class="dr-enter" style="margin-top: 6px; padding: 16px 20px 18px; border-radius: 30px 26px 31px 26px / 26px 30px 26px 31px; background: #261A21; border: 1px solid #3B2934; display: flex; flex-direction: column; gap: 3px;">
 <div style="margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; gap: 12px;">
-<span style="font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 15px; font-weight: 500; line-height: 1.4; color: #BBA791;">{{ stmtKicker }}</span>
+<sc-if value="{{ canSwap }}" hint-placeholder-val="{{ false }}"><button type="button" class="dr-swap" onClick="{{ swapWords }}" aria-label="{{ swapAria }}" style="flex: 1; min-width: 0; min-height: 44px; margin: 0; padding: 0; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; border: none; background: transparent; text-align: left; cursor: pointer;"><span style="font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 15px; font-weight: 500; line-height: 1.4; color: #BBA791;">{{ stmtKicker }}</span><span style="font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 15px; font-weight: 600; line-height: 1.4; color: #EBD79E;">{{ swapLabel }}</span></button></sc-if><sc-if value="{{ noSwap }}" hint-placeholder-val="{{ true }}"><span style="font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 15px; font-weight: 500; line-height: 1.4; color: #BBA791;">{{ stmtKicker }}</span></sc-if>
 <sc-if value="{{ notEditing }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ hearIt }}" disabled="{{ notFilled }}" style="flex: none; white-space: nowrap; height: 44px; padding: 0 16px 0 12px; display: flex; align-items: center; gap: 6px; border-radius: 23px 20px 23px 21px / 20px 23px 21px 23px; border: 1px solid #6B4F45; background: {{ ttsBg }}; color: #EBD79E; font-size: 15px; font-weight: 600; cursor: pointer; opacity: {{ sealOpacity }}; transition: background 200ms, opacity 200ms;"><svg class="dr-ink" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" style="flex: none;" aria-hidden="true"><path d="{{ ttsIcon }}"></path></svg><span>{{ ttsLabel }}</span></button></sc-if><sc-if value="{{ editing }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ doneEdit }}" style="flex: none; height: 44px; padding: 0 24px; border-radius: 23px 20px 24px 21px / 20px 23px 21px 24px; border: none; background: #EBD79E; color: #1B1218; font-size: 16px; font-weight: 600; cursor: pointer;">Done</button></sc-if>
 </div>
 <sc-if value="{{ notEditing }}" hint-placeholder-val="{{ true }}">
@@ -887,11 +886,8 @@ input.dr-range-day::-moz-range-thumb{background:#FFF8F2}
 </sc-if>
 <sc-if value="{{ editing }}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-direction: column; gap: 8px;">
-<span style="font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 20px; line-height: 1.5; color: #BBA791;">Tonight in my dreams,</span>
-<textarea id="dr-mid" class="dr-mid" rows="{{ midRows }}" value="{{ midValue }}" onChange="{{ onMid }}" onKeyDown="{{ midKey }}" aria-label="Your words. The opening and ending stay the same." style="width: calc(100% + 24px); margin: 0 -12px; box-sizing: border-box; padding: 10px 12px; border-radius: 16px; border: 1px solid rgba(208,138,120,0.5); background: rgba(235,215,158,0.10); color: #F1E3B6; font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 20px; line-height: 1.5; resize: none;"></textarea>
-<sc-if value="{{ hasMidEnding }}" hint-placeholder-val="{{ true }}"><span style="font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 20px; line-height: 1.5; color: #BBA791;">{{ midEnding }}</span></sc-if>
+<textarea id="dr-words" class="dr-mid" rows="{{ wordsRows }}" value="{{ wordsValue }}" onChange="{{ onWords }}" onKeyDown="{{ wordsKey }}" enterkeyhint="done" aria-label="{{ wordsAria }}" style="display: block; width: calc(100% + 24px); margin: 0 -12px; box-sizing: border-box; padding: 9px 11px; border-radius: 16px; border: 1px solid rgba(208,138,120,0.5); background: rgba(235,215,158,0.10); color: #F1E3B6; font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 20px; line-height: 1.5; resize: none;"></textarea>
 <sc-if value="{{ hasEditHint }}" hint-placeholder-val="{{ true }}"><span style="margin-top: 4px; font-size: 15px; line-height: 1.45; color: #A08D7E;">Naming what you hope to regain can help. For some people, simply expressing the feelings is enough.</span></sc-if>
-<button type="button" onClick="{{ resetMid }}" style="align-self: flex-start; min-height: 44px; padding: 0 4px; margin-left: -4px; border: none; background: transparent; color: #EBD79E; font-size: 16px; font-weight: 600; text-align: left; cursor: pointer;">{{ resetLabel }}</button>
 </div>
 </sc-if>
 </div>
@@ -2327,7 +2323,7 @@ class Component extends DCLogic {
       qMode: 'before', qIndex: 0, before: {}, after: {}, sleepTmp: 5,
       door: '', issue: '', cameUp: '',
       audioPlaying: false, audioPos: 0, audioDone: false,
-      f1: '', f2: '', intent: '', form: 'two', sheet: '', theme: '', verb: 'express', feel: '', who: '', goal: '', goalOwn: '', mid: null, tip: false, adjust: false,
+      f1: '', f2: '', intent: '', form: 'two', sheet: '', theme: '', verb: 'express', feel: '', who: '', goal: '', goalOwn: '', mid: null, kept: '', tip: false, adjust: false,
       rate1: 5, rate2: 5, rate1After: 5, rate2After: 5, lessonsRead: [], lessonOpen: 0, lessonLater: 0, daytime: false, voicesOpen: false,
       tts: false, ttsSpan: null, ttsWait: false, voiceMsg: '', previewing: '', nightSounds: true, vEngine: 'idle', vProg: 0,
       recState: 'none', recT: 0,
@@ -2495,44 +2491,26 @@ class Component extends DCLogic {
 
   freshPlant(d) { return { k: d.k, ask: d.ask, edit: d.edit, nights: 1 }; }
 
-  // What someone would see in the editor for a listed seed: everything after "I will".
-  seedBody(d) {
-    const sd = this.seedByKey(d && d.k);
-    if (!sd) return '';
-    const ask = String(d.ask || '').trim().replace(/[\s.!?;,:]+$/, '');
-    const b = ask && sd.t ? sd.t.replace('{x}', ask) : sd.b;
-    if (sd.whole) return b.replace(/[,.]\s*$/, '');
-    return (b + ' ' + sd.c).trim().replace(/^I will\s+/, '').replace(/[,.]\s*$/, '');
-  }
-
   seedParts(d) {
-    const sd = this.seedByKey(d && d.k);
-    const clean = (t) => String(t || '').replace(/\s+/g, ' ').trim().replace(/[\s.!?;,:]+$/, '');
-    const ask = clean(d && d.ask);
-    const edited = d && d.edit !== null && d.edit !== undefined;
+    const own = !!d && d.k === 'own';
+    const sd = own ? { b: 'I will _______.', t: 'I will {x}.', c: '', need: true } : this.seedByKey(d && d.k);
     const started = !!(d && d.k);
-    let mid = [];
-    let filled = started && !(sd && sd.need && !ask);
-    if (edited) {
-      const own0 = clean(d.edit).replace(/^tonight in my dreams,?\s*/i, '');
-      const own = own0.replace(/^i\s+(will|want to|would like to)\s+/i, '');
-      filled = started && !!own;
-      mid = sd && sd.whole ? [{ t: (clean(d.edit) || '_______') + '.', slot: 'feel' }] : [{ t: (own0 !== own || !/^i\s/i.test(own0) ? 'I will ' + (own || '_______') : own0) + '.', slot: 'feel' }];
-      if (sd && sd.whole) filled = started && !!clean(d.edit);
-    } else if (sd) {
-      mid = [{ t: ask && sd.t ? sd.t.replace('{x}', ask) : sd.b, slot: 'feel' }, { t: sd.c, slot: 'feel' }].filter((m) => m.t);
-    }
-    const tail = [];
-    const lines = (sd && sd.whole ? [] : [{ t: 'Tonight in my dreams,' }]).concat(mid, tail).map((g) => Object.assign({}, g, { text: g.t }));
+    const shape = { twoPart: false, hasGoal: false, isAll: false, verb: 'express', feel: '', who: '', goal: '', objText: '', p1: '', p2: '', pi: '', started: started };
+    if (started && d.edit !== null && d.edit !== undefined) return Object.assign(shape, this.wordParts(d.edit));
+    const clean = (x) => String(x || '').replace(/\s+/g, ' ').trim().replace(/[\s.!?;,:]+$/, '');
+    let ask = clean(d && d.ask), mid = [];
+    if (own) ask = ask.replace(/^tonight in my dreams,?\s*/i, '').replace(/^i\s+(will|want to|would like to)\s+/i, '');
+    if (own && /^i\s/i.test(ask)) mid = [{ t: ask + '.', slot: 'feel' }];
+    else if (sd) mid = [{ t: ask && sd.t ? sd.t.replace('{x}', ask) : sd.b, slot: 'feel' }, { t: sd.c, slot: 'feel' }].filter((m) => m.t);
+    const filled = started && !(sd && sd.need && !ask);
+    const lines = (sd && sd.whole ? [] : [{ t: 'Tonight in my dreams,' }]).concat(mid).map((g) => Object.assign({}, g, { text: g.t }));
     let pos = 0;
     lines.forEach((ln) => { ln.start = pos; pos += ln.text.length + 1; });
-    const groups = lines.map((g, i) => [i]);
     const preview = lines.map((l) => l.text).join(' ');
-    return {
-      twoPart: false, hasGoal: false, isAll: false, verb: 'express', feel: '', who: '', goal: '', objText: '', p1: '', p2: '', pi: '',
-      started: started, filled: filled, lines: lines, statement: filled ? preview : '', preview: preview,
-      chunks: filled ? lines.map((l, i) => ({ text: l.text, from: i, to: i })) : [], groups: groups
-    };
+    return Object.assign(shape, {
+      filled: filled, lines: lines, statement: filled ? preview : '', preview: preview,
+      chunks: filled ? lines.map((l, i) => ({ text: l.text, from: i, to: i })) : [], groups: lines.map((g, i) => [i])
+    });
   }
 
   // Is tonight a one-night seed on the screen being shown?
@@ -2566,7 +2544,7 @@ class Component extends DCLogic {
     const shapeFeel = (t) => lowerFirst(cleanEnd(t).replace(/^(?:all\s+of\s+)?my\s+feelings?\s+(?:of|about)\s+/i, '').replace(/^feelings?\s+(?:of|about)\s+/i, ''));
     const shapeGoal = (t) => lowerFirst(cleanEnd(t).replace(/^so\s+that\s+/i, '').replace(/^i\s+(?:can\s+)?/i, '').replace(/^regain\s+/i, ''));
     const th = this.themes()[st.theme] || null;
-    if (th && st.mid !== null && st.mid !== undefined) return this.ownParts(st, th, cleanEnd, lowerFirst);
+    if (th && st.mid !== null && st.mid !== undefined) return this.editedParts(st, th, cleanEnd, lowerFirst);
     if (th && th.own) return this.ownParts(Object.assign({}, st, { mid: cleanEnd(st.feel).replace(/^tonight in my dreams,?\s*/i, '').replace(/^i\s+will\s+/i, '') }), th, cleanEnd, lowerFirst);
     if (th && th.fixed) {
       const fW = String(st.who || '').replace(/\s+/g, ' ').trim().replace(/[\s.!?;,:]+$/, '');
@@ -2600,7 +2578,47 @@ class Component extends DCLogic {
     return { twoPart: hasGoal, hasGoal: hasGoal, isAll: isAll, verb: verb, feel: feel, who: who, goal: goal, objText: objText, p1: objText, p2: goal, pi: objText, started: !!th, filled: filled, lines: lines, statement: statement, preview: preview, chunks: chunks, groups: groups };
   }
 
-  // The same statement with the person's own words in the middle. The opening and ending never change.
+  // Words someone has written themselves, kept exactly as typed and only divided where the voice takes a breath.
+  wordParts(text) {
+    let w = String(text || '').replace(/\s+/g, ' ').trim();
+    if (w && !/[.!?…]["”’']?$/.test(w)) w = w.replace(/[\s,;:]+$/, '') + '.';
+    const open = w.match(/^tonight in my dreams,\s+/i);
+    const body = open ? w.slice(open[0].length) : w;
+    const M = '\u0001';
+    let bits = body.replace(/\s+(?=so that\b)/gi, M).replace(/\s+((?:and )?in such a way that\b)/gi, M + '$1').replace(/\s+(?=and in everyone[’']s best interest)/gi, M).replace(/([.!?…]["”’']?)\s+/g, '$1' + M).split(M);
+    bits = bits.reduce((a, b) => a.concat(b.length > 90 ? b.replace(/([,;:])\s+/g, '$1' + M).split(M).reduce((r, x) => { if (r.length && r[r.length - 1].length < 34) r[r.length - 1] += ' ' + x; else r.push(x); return r; }, []) : [b]), []).filter(Boolean);
+    const lines = (open ? [{ t: open[0].trim() }] : []).concat(bits.map((b, i) => ({ t: b, slot: 'feel', plain: !(open && i === 0) && /^I will (?!fully (express|resolve) )/.test(b) }))).map((g) => Object.assign({}, g, { text: g.t }));
+    let pos = 0;
+    lines.forEach((ln) => { ln.start = pos; pos += ln.text.length + 1; });
+    const preview = lines.map((l) => l.text).join(' ');
+    const filled = !this.wordless(w) && w.indexOf('___') < 0;
+    return { lines: lines, groups: lines.map((l, i) => [i]), preview: preview, statement: filled ? preview : '', filled: filled, chunks: filled ? lines.map((l, i) => ({ text: l.text, from: i, to: i })) : [] };
+  }
+
+  // Nothing written beyond the opening?
+  wordless(text) {
+    return !String(text || '').replace(/^\s*tonight in my dreams\b/i, '').replace(/^[\s,]*I will\b/i, '').replace(/[\s_.,;:!?…]+/g, '');
+  }
+
+  // For "how strong are these feelings?" and similar: a short piece of what someone wrote.
+  shortWords(text) {
+    let x = String(text || '').split(/[.;!?]\s/)[0];
+    if (x.length > 84) x = x.split(/,\s/)[0];
+    if (x.length > 84) x = x.slice(0, 80).replace(/\s+\S*$/, '') + '…';
+    return x;
+  }
+
+  // The person's own version of a statement. The words are theirs. The check-in still asks about the feeling they chose, so night 1 and night 30 compare.
+  editedParts(st, th, cleanEnd, lowerFirst) {
+    const at = st.mid.search(/\bI will\b/i);
+    const own = this.ownParts(at > 0 ? Object.assign({}, st, { mid: st.mid.slice(at) }) : st, th, cleanEnd, lowerFirst), w = this.wordParts(st.mid);
+    const rec = this.composeParts({ theme: st.theme, verb: th.verb, feel: th.feel, who: st.who, goal: th.goal }).objText;
+    const obj = th.own || /^I will fully (express|resolve)\b/i.test(st.mid.slice(Math.max(at, 0))) ? this.shortWords(own.objText) : rec.indexOf('___') < 0 ? rec : st.theme === 'problem' ? 'this problem' : 'my feelings about this relationship';
+    const goal = this.shortWords(own.goal);
+    return Object.assign({}, own, w, { objText: obj, p1: obj, pi: obj, p2: goal, goalQuote: own.goalQuote ? this.shortWords(own.goalQuote) : '' });
+  }
+
+  // The recommended frame around a few words of the person's own.
   ownParts(st, th, cleanEnd, lowerFirst) {
     let m = String(st.mid).replace(/\s+/g, ' ').trim();
     m = m.replace(/^tonight in my dreams,?\s*/i, '').replace(/,?\s*(and\s+)?in such a way that\b.*$/i, '').replace(/,?\s+and in everyone[’']s best interest.*$/i, '');
@@ -2642,17 +2660,6 @@ class Component extends DCLogic {
   rateSpec(theme) {
     const th = this.themes()[theme];
     return th && th.rates ? th.rates : null;
-  }
-
-  // What someone sees when they tap the statement: everything between the fixed opening and ending.
-  midText(st) {
-    const th0 = this.themes()[st.theme];
-    if (th0 && th0.fixed) {
-      const own = this.composeParts(st).lines.slice(1).map((x) => x.text), end = own.findIndex((x) => /in such a way that/.test(x));
-      return (end < 0 ? own : own.slice(0, end)).join(' ').replace(/_{3,}/g, '');
-    }
-    const l = this.composeParts(st).lines;
-    return l.slice(1, -2).map((x) => x.text).join(' ').replace(/\s*_{3,}/g, '') + (/_{3,}/.test(l.slice(1, -2).map((x) => x.text).join(' ')) ? ' ' : '');
   }
 
   // The calm voice: phrases from the suggestions are pre-rendered; anything typed is made in a background worker.
@@ -2959,7 +2966,7 @@ class Component extends DCLogic {
 
   newProgram() {
     this.stopSpeech();
-    return { screen: 'compose', qMode: 'before', returnTo: 'home', renew: '', renewFrom: 0, theme: '', verb: 'express', feel: '', who: '', goal: '', goalOwn: '', mid: null, tip: false, adjust: false, rate1: 5, rate2: 5, after: {}, sealed: false, reh: 0, holding: false };
+    return { screen: 'compose', qMode: 'before', returnTo: 'home', renew: '', renewFrom: 0, theme: '', verb: 'express', feel: '', who: '', goal: '', goalOwn: '', mid: null, kept: '', tip: false, adjust: false, rate1: 5, rate2: 5, after: {}, sealed: false, reh: 0, holding: false };
   }
 
   jumpTo(v) {
@@ -2981,7 +2988,7 @@ class Component extends DCLogic {
       { day: 27, answer: 'A little', text: 'Steadier. Thought of her and smiled.' }
     ];
     const st = this.state;
-    const base = { banner: '', unlocking: false, speaking: '', breathing: false, privacyMsg: '', sheet: '', alert: false, tts: false, ttsSpan: null, ttsWait: false, holding: false, island: 'compact', islandPhase: 'bed', lockPhase: 'bed', mPhase: 'ask', mAnswer: '', backfillDone: false, reads: 0, note: '', dream: '', showDream: false, reh: 0, aOn: false, aPaused: false, lockDim: false, selMoon: 0, laOpen: false, playedTonight: false, startedTonight: false, daytime: false, aSpan: null, aWait: false, aSrc: '', previewing: '', program: true, timesSet: true, draft: { k: '', ask: '', edit: null }, planted: null, seedDone: false, pendingSeed: false, lastSeed: null, seedLog: [], seedResult: '', am: null, dreams: [], nextDream: 50, dreamTab: 'all', dEdit: null, lastNight: null, run: 1, nextRun: 200, log: [], lessonsRead: [0, 1], saved: [], nextId: 1, today: 80, wrapUp: false, renew: '', renewFrom: 0, renewPick: '', endReason: '', after: {}, qMode: 'before' };
+    const base = { adjust: false, kept: '', banner: '', unlocking: false, speaking: '', breathing: false, privacyMsg: '', sheet: '', alert: false, tts: false, ttsSpan: null, ttsWait: false, holding: false, island: 'compact', islandPhase: 'bed', lockPhase: 'bed', mPhase: 'ask', mAnswer: '', backfillDone: false, reads: 0, note: '', dream: '', showDream: false, reh: 0, aOn: false, aPaused: false, lockDim: false, selMoon: 0, laOpen: false, playedTonight: false, startedTonight: false, daytime: false, aSpan: null, aWait: false, aSrc: '', previewing: '', program: true, timesSet: true, draft: { k: '', ask: '', edit: null }, planted: null, seedDone: false, pendingSeed: false, lastSeed: null, seedLog: [], seedResult: '', am: null, dreams: [], nextDream: 50, dreamTab: 'all', dEdit: null, lastNight: null, run: 1, nextRun: 200, log: [], lessonsRead: [0, 1], saved: [], nextId: 1, today: 80, wrapUp: false, renew: '', renewFrom: 0, renewPick: '', endReason: '', after: {}, qMode: 'before' };
     if (!st.setupDone) {
       Object.assign(base, { setupDone: true, adult: true, notifAllowed: true, liveOn: true, door: 'know', before: { w1: 2, w2: 2, w3: 1, w4: 1, w5: 2, sleep: 5, recall: 1 }, rate1: 7, rate2: 3 });
     }
@@ -3014,7 +3021,7 @@ class Component extends DCLogic {
     else if (v === 'stale') extra = Object.assign({}, onlySeeds, { screen: 'home', saved: [was('grief', 'paused', 61, sixteen), was('stress', 'done', 4, full)] });
     else if (v === 'home2') extra = Object.assign({}, words('block'), { screen: 'home', lessonsRead: [0, 1, 2, 3, 4, 5], night: 4, practiced: fill(3), notes: [], rate1: 6, rate2: 4, saved: [was('grief', 'paused', 12, sixteen)], nextId: 200 });
     else if (v === 'seedPick') extra = Object.assign({}, onlySeeds, { screen: 'seedPick' });
-    else if (v === 'seedOwn') extra = Object.assign({}, onlySeeds, { screen: 'seedPick', draft: { k: 'own', ask: '', edit: '' } });
+    else if (v === 'seedOwn') extra = Object.assign({}, onlySeeds, { screen: 'seedPick', draft: { k: 'own', ask: '', edit: null } });
     else if (v === 'seedReady') extra = Object.assign({}, onlySeeds, { screen: 'ready', planted: flying });
     else if (v === 'seedLock' || v === 'seedPlay') extra = Object.assign({}, onlySeeds, { screen: 'lock', planted: flying });
     else if (v === 'seedMorning') extra = Object.assign({}, onlySeeds, { screen: 'morningLock', planted: flying, seedDone: true });
@@ -3133,16 +3140,55 @@ class Component extends DCLogic {
     const toBottom = () => { setTimeout(() => { const el = self._scrollEl; if (el) { try { el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' }); } catch (e) { el.scrollTop = el.scrollHeight; } } }, 80); };
     const chipLook = (sel) => ({ selected: sel, bg: sel ? 'rgba(235,215,158,0.20)' : N.glass, border: sel ? '1.5px solid ' + N.accent : '1px solid ' + N.line, color: sel ? '#F1E3B6' : '#BBA791' });
     const quiet = { tts: false, ttsSpan: null, ttsWait: false };
-    const pickTheme = (k) => () => { self.stopSpeech(); const t = TH[k]; self.setState(Object.assign({ theme: k, verb: t.verb, feel: t.feel, who: '', goal: t.goal, goalOwn: '', mid: null, tip: false, adjust: false }, quiet)); if (self._scrollEl) self._scrollEl.scrollTop = 0; };
+    const pickTheme = (k) => () => { self.stopSpeech(); const t = TH[k]; self.setState(Object.assign({ theme: k, verb: t.verb, feel: t.feel, who: '', goal: t.goal, goalOwn: '', mid: null, kept: '', tip: false, adjust: false }, quiet)); if (self._scrollEl) self._scrollEl.scrollTop = 0; };
     const recTheme = TH[s.theme];
-    const recommended = recTheme ? self.composeParts({ theme: s.theme, verb: recTheme.verb, feel: recTheme.feel, who: s.who, goal: recTheme.goal }).statement : '';
     const startHere = !s.saved.length && !s.program;
     const themeGroups = ORDER.map((g) => ({ title: g[0], items: g[1].map((k, n) => ({ label: TH[k].label, art: artOf('r', k, true), pick: pickTheme(k), start: false, rule: n ? '1px solid #3B2934' : 'none' })) }));
-    // Leaving the editor: if nothing really changed, go back to the recommended parts.
+    // One editor for a program's statement and a seed's words. The whole text is open; the recommended version is always one tap away.
+    const forSeed = s.screen === 'seedPick';
+    const ownText = forSeed ? s.draft.edit : s.mid;
+    const recWith = (x) => {
+      if (forSeed) return self.seedParts({ k: s.draft.k, ask: x === undefined ? s.draft.ask : x, edit: null }).preview;
+      if (!recTheme) return '';
+      const own = !!recTheme.own;
+      return self.composeParts({ theme: s.theme, verb: recTheme.verb, feel: own ? (x === undefined ? s.feel : x) : recTheme.feel, who: own ? '' : (x === undefined ? s.who : x), goal: recTheme.goal }).preview;
+    };
+    const squeeze = (x) => String(x || '').replace(/\s+/g, ' ').trim();
+    const plain = (x) => squeeze(x).replace(/[‘’]/g, "'").replace(/[\s.]+$/, '');
+    const recWords = recWith();
+    const isMine = ownText !== null && !self.wordless(ownText) && plain(ownText) !== plain(recWords);
+    const setWords = (x, extra) => self.setState(Object.assign(forSeed ? { draft: Object.assign({}, s.draft, { edit: x }) } : { mid: x }, extra || {}));
+    const backToRec = (extra) => setWords(null, Object.assign({ adjust: false }, !forSeed && recTheme ? { verb: recTheme.verb, goal: recTheme.goal, goalOwn: '' } : {}, !forSeed && recTheme && !recTheme.own ? { feel: recTheme.feel } : {}, extra || {}));
+    // Someone who only filled in the blank is still using the recommended words.
+    const blankFill = (x) => {
+      const frame = plain(recWith('')).split('_______');
+      if (frame.length !== 2) return '';
+      const p = plain(x), a = frame[0], b = frame[1];
+      if (p.length <= a.length + b.length || p.slice(0, a.length) !== a || p.slice(p.length - b.length) !== b) return '';
+      const fill = squeeze(x).slice(a.length, p.length - b.length).trim();
+      return fill.indexOf('___') < 0 && plain(recWith(fill)) === p ? fill : '';
+    };
     const closeEdit = () => {
-      const same = self.composeParts(Object.assign({}, s, { mid: null })).preview === cp.preview;
-      const typed = String(s.mid || '').trim();
-      self.setState({ adjust: false, mid: same || !typed ? null : s.mid });
+      if (ownText === null || self.wordless(ownText) || !isMine) return backToRec();
+      const fill = blankFill(ownText);
+      if (!fill) return setWords(squeeze(ownText), { adjust: false, kept: '' });
+      if (forSeed) return self.setState({ adjust: false, kept: '', draft: Object.assign({}, s.draft, { ask: fill, edit: null }) });
+      return backToRec(recTheme.own ? { feel: fill, kept: '' } : { who: fill, kept: '' });
+    };
+    // Where in the words the person tapped, so the cursor lands there.
+    const tapAt = (e, el, root) => {
+      try {
+        const d = root.caretRangeFromPoint ? root : document;
+        let node, off;
+        if (d.caretRangeFromPoint) { const r = d.caretRangeFromPoint(e.clientX, e.clientY); node = r.startContainer; off = r.startOffset; }
+        else { const p = d.caretPositionFromPoint(e.clientX, e.clientY); node = p.offsetNode; off = p.offset; }
+        const flow = el.querySelector('.dr-flow');
+        if (!e.clientX || node.nodeType !== 3 || !flow || !flow.contains(node)) return -1;
+        const w = document.createTreeWalker(flow, 4);
+        let before = '', n = w.nextNode();
+        while (n && n !== node) { before += n.nodeValue; n = w.nextNode(); }
+        return (before + node.nodeValue.slice(0, off)).replace(/\s+/g, ' ').replace(/^ /, '').length;
+      } catch (x) { return -1; }
     };
     const segLook = (on) => ({ pressed: on, bg: on ? '#EBD79E' : 'transparent', color: on ? '#1B1218' : '#BBA791' });
     const chipList = (xs, key) => xs.map((label) => {
@@ -3199,8 +3245,9 @@ class Component extends DCLogic {
     // Composer
     // the wording that never changes stays quiet; the part that belongs to this person is gold
     const quietPart = (ln) => {
-      if (!ln.slot || /^(and )?in such a way that/.test(ln.text) || /^and in everyone/.test(ln.text)) return ln.text.length;
-      const m = ln.text.match(/^(Tonight in my dreams, |I seek to answer this question: |I will (?:fully )?(?:heal|resolve|express) |I will |so that I regain |so that )/);
+      if (ln.plain) return 0;
+      if (!ln.slot || /^(and )?in such a way that no one is harmed,?$/.test(ln.text) || /^and in everyone[’']s best interest\.?$/.test(ln.text)) return ln.text.length;
+      const m = ln.text.match(/^(Tonight in my dreams, |I seek to answer this question: |I will (?:fully )?(?:heal|resolve|express) |I will |so that I regain )/);
       return m ? m[0].length : 0;
     };
     const rowsOf = (list) => cp.groups.map((g) => ({ parts: g.reduce((a, i) => {
@@ -3239,7 +3286,7 @@ class Component extends DCLogic {
       { label: 'One focus', ok: (feelLow.match(/\band\b/g) || []).length < 2 && feelLow.indexOf(';') < 0, hint: 'Try one feeling for these 30 nights. You can begin another program later.' },
       { label: 'Said as what you hope for', ok: !negRe.test(goalLow), hint: 'Name what you hope to regain, like “my natural vitality” rather than “not feeling drained.”' },
       { label: 'Only what you hope to regain', ok: !echoRe.test(goalLow), hint: 'Keep the difficulty out of the “so that I regain” line, so it holds only what you hope for.' },
-      { label: 'Easy to repeat', ok: low.split(/\s+/).filter(Boolean).length <= 16, hint: 'Trim a few words so it’s easy to read three times.' }
+      { label: 'Easy to repeat', ok: s.mid !== null ? cp.preview.split(' ').length <= 42 : low.split(/\s+/).filter(Boolean).length <= 16, hint: 'Trim a few words so it’s easy to read three times.' }
     ];
     const allOk = CHECKS.every((c) => c.ok);
     const checks = CHECKS.map((c) => {
@@ -3839,28 +3886,40 @@ class Component extends DCLogic {
       showContinue: cp.started && !s.adjust,
       notEditing: !s.adjust,
       editAria: 'Edit your statement. ' + cp.preview,
-      midValue: s.mid === null ? self.midText(s) : s.mid,
-      midRows: Math.max(2, Math.ceil((s.mid === null ? self.midText(s) : s.mid).length / 25)),
-      midEnding: cp.lines.filter((l) => /in such a way that|^and in everyone/.test(l.text)).map((l) => l.text).join(' '),
-      hasMidEnding: cp.lines.some((l) => /in such a way that/.test(l.text)),
+      wordsValue: ownText === null ? recWords : ownText,
+      wordsRows: Math.max(3, Math.ceil((ownText === null ? recWords : ownText).length / 28)),
+      wordsAria: forSeed ? 'Tonight’s words. Change anything you like.' : 'Your statement. Change anything you like.',
+      onWords: (e) => setWords(e.target.value.replace(/\s*\n\s*/g, ' ').slice(0, 320)),
+      wordsKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); e.target.blur(); closeEdit(); } },
+      canSwap: isMine || (!!s.kept && !s.adjust),
+      noSwap: !(isMine || (!!s.kept && !s.adjust)),
+      swapLabel: !isMine ? 'Use my version' : (s.theme === 'other' && !forSeed && !s.feel.trim()) || (forSeed && s.draft.k === 'own' && !s.draft.ask.trim()) ? 'Start again' : 'Use recommended words',
+      swapAria: !isMine ? 'Use my version. Go back to the words you wrote' : 'Use recommended words. Your own version is kept.',
+      swapWords: () => { self.stopSpeech(); if (isMine) backToRec(Object.assign({ kept: squeeze(ownText) }, quiet)); else setWords(s.kept, Object.assign({ kept: '', adjust: false }, quiet)); },
+      seedWordsKicker: isMine ? 'Your words' : 'Tonight’s words',
+      seedPlantOn: !!s.draft.k && !s.adjust,
       hasEditHint: !!recTheme && !recTheme.fixed && !recTheme.own,
       startEdit: (e) => {
         const el = e && e.currentTarget;
         const root = (el && el.getRootNode && el.getRootNode()) || document;
+        const at = el ? tapAt(e, el, root) : -1;
+        const text = ownText === null ? recWords : ownText;
         self.stopSpeech();
-        self.setState(Object.assign({ adjust: true, mid: s.mid === null ? self.midText(s) : s.mid }, quiet));
-        setTimeout(() => { try { const t = root.querySelector('#dr-mid'); t.focus({ preventScroll: true }); t.setSelectionRange(t.value.length, t.value.length); } catch (x) {} }, 80);
+        setWords(text, Object.assign({ adjust: true }, quiet));
+        setTimeout(() => {
+          try {
+            const box = root.querySelector('#dr-words'), gap = box.value.indexOf('_______'), end = box.value.length;
+            box.focus({ preventScroll: true });
+            if (gap >= 0) box.setSelectionRange(gap, gap + 7); else box.setSelectionRange(at < 0 ? end : Math.min(at, end), at < 0 ? end : Math.min(at, end));
+          } catch (x) {}
+        }, 80);
       },
-      onMid: (e) => self.setState({ mid: e.target.value }),
-      midKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); e.target.blur(); closeEdit(); } },
       doneEdit: () => closeEdit(),
-      resetLabel: s.theme === 'other' ? 'Start again' : 'Use the recommended words',
-      resetMid: () => { const t = recTheme || {}; self.setState({ mid: null, adjust: false, verb: t.verb, feel: t.feel, goal: t.goal, goalOwn: '' }); },
       themeArtOn: !!(s.theme && cp.started && !s.adjust), themeArt: artOf('r', s.theme, false), themeArtAlt: artAlt('r', s.theme), themeArtName: artName('r', s.theme), themeArtCls: s.theme === 'other' || s.theme === 'relationship' || s.theme === 'problem' ? 'xs' : s.theme === 'physical' ? 'sm st' : 'st',
       composeTitle: s.theme && TH[s.theme] ? TH[s.theme].label : 'What would you like to work on?',
       recLead: s.theme === 'other' ? 'Write what you’d like your dreams to work on. It can be anything.' : s.theme === 'relationship' ? 'Add who it’s with.' : s.theme === 'problem' ? 'Add what it’s about.' : s.theme === 'physical' ? 'This goes alongside medical care and never replaces it.' : '',
-      hasRecLead: s.theme === 'other' || s.theme === 'relationship' || s.theme === 'problem' || s.theme === 'physical',
-      stmtKicker: (s.theme === 'other' || cp.statement !== recommended) ? 'Your statement' : 'Recommended',
+      hasRecLead: s.theme === 'physical' || (s.mid === null && (s.theme === 'other' || s.theme === 'relationship' || s.theme === 'problem')),
+      stmtKicker: (s.theme === 'other' || isMine) ? 'Your statement' : 'Recommended',
       composeKicker: cp.started ? 'Craft your nightly intention' : (!s.saved.length && !s.program ? 'Your first dream program' : '30-day program'),
       composeHint: composeHint,
       hasComposeHint: !!composeHint,
@@ -3936,7 +3995,7 @@ class Component extends DCLogic {
       ring: { offset: (s.holding || s.sealed) ? 0 : 314.2, t: s.holding ? 'stroke-dashoffset 3s linear' : 'stroke-dashoffset 250ms ease-out' },
       holdLabel: s.sealed ? '' : s.holding ? 'Keep holding…' : 'Press and hold the moon',
       holdHint: s.holding || s.sealed ? 0 : 1,
-      sealSize: statement.length > 215 ? '18px' : statement.length > 185 ? '19.5px' : '21px',
+      sealSize: statement.length > 275 ? '16px' : statement.length > 215 ? '18px' : statement.length > 185 ? '19.5px' : '21px',
       rootsClass: 'dr-roots' + (s.sealed ? ' on set' : ''),
       holdMoonClass: 'dr-hm' + (s.holding ? ' on' : ''),
       holdStart: (e) => {
@@ -4265,7 +4324,7 @@ class Component extends DCLogic {
         self.stopSpeech();
         const from = Object.assign(self.wordsOf(lastRec.snap), { rate1: lastRec.r1a != null ? lastRec.r1a : lastRec.r1b, rate2: lastRec.r2a != null ? lastRec.r2a : lastRec.r2b, sealed: false, reh: 0, holding: false, adjust: false });
         if (renewPick === 'keep') self.setState(Object.assign(from, { renew: 'keep', screen: 'seal' }));
-        else if (renewPick === 'refine') self.setState(Object.assign(from, { renew: 'refine', screen: 'compose', adjust: true }));
+        else if (renewPick === 'refine') self.setState(Object.assign(from, { renew: 'refine', screen: 'compose', adjust: true, kept: '' }));
         else self.setState(Object.assign(self.newProgram(), { renew: 'new', renewFrom: lastRec.id }));
       },
 
@@ -4411,33 +4470,24 @@ class Component extends DCLogic {
       programOn: programOn,
       toSeedPick: () => { self.unlockAudio(); self.setState({ screen: 'seedPick', draft: { k: '', ask: '', edit: null } }); },
       toProgram: () => { if (newest && newest.status === 'done') openRenew(newest); else self.setState(self.newProgram()); },
-      seedPickBack: () => { if (s.draft.k) { self.stopSpeech(); self.setState(Object.assign({ draft: { k: '', ask: '', edit: null } }, quiet)); } else self.setState({ screen: 'home' }); },
+      seedPickBack: () => { if (s.draft.k) { self.stopSpeech(); self.setState(Object.assign({ adjust: false, kept: '', draft: { k: '', ask: '', edit: null } }, quiet)); } else self.setState({ screen: 'home' }); },
       seedKicker: 'Dream Incubation',
       seedTitle: s.draft.k ? (s.draft.k === 'own' ? 'Write my own' : self.seedLabel(s.draft)) : 'What would you like to dream about?',
       seedLead: 'Choose a seed for tonight.',
       seedList: !s.draft.k,
-      seedChosen: !!s.draft.k, seedArtOn: !!s.draft.k && (s.draft.edit === null || s.draft.k === 'own'), seedArt: artOf('s', s.draft.k, false), seedArtAlt: artAlt('s', s.draft.k), seedArtName: artName('s', s.draft.k), seedArtCls: s.draft.k === 'own' || (self.seedByKey(s.draft.k) || {}).ask ? 'sm' : '',
-      seedOwn: set({ draft: { k: 'own', ask: '', edit: '' } }),
-      seedEditLabel: (self.seedByKey(s.draft.k) || {}).whole ? 'In your own words' : 'Tonight in my dreams, I will…',
-      seedEditRows: Math.max(3, Math.min(6, Math.ceil(String(s.draft.edit || '').length / 30))),
-      seedClear: () => { self.stopSpeech(); self.setState(Object.assign({ draft: { k: '', ask: '', edit: null } }, quiet)); },
+      seedChosen: !!s.draft.k, seedArtOn: !!s.draft.k && !s.adjust, seedArt: artOf('s', s.draft.k, false), seedArtAlt: artAlt('s', s.draft.k), seedArtName: artName('s', s.draft.k), seedArtCls: s.draft.k === 'own' || (self.seedByKey(s.draft.k) || {}).ask ? 'sm' : '',
+      seedOwn: () => { self.setState({ adjust: false, kept: '', draft: { k: 'own', ask: '', edit: null } }); if (self._scrollEl) self._scrollEl.scrollTop = 0; },
+      seedClear: () => { self.stopSpeech(); self.setState(Object.assign({ adjust: false, kept: '', draft: { k: '', ask: '', edit: null } }, quiet)); },
       seedGroups: ['Ask', 'Restore', 'Explore', 'Spiritual'].map((g) => ({
         title: g,
-        items: self.seeds().filter((x) => x.g === g).map((x, i) => ({ label: x.label, art: artOf('s', x.k, true), rule: i ? '1px solid #3B2934' : 'none', pick: () => { self.setState({ draft: { k: x.k, ask: '', edit: null } }); if (self._scrollEl) self._scrollEl.scrollTop = 0; } }))
+        items: self.seeds().filter((x) => x.g === g).map((x, i) => ({ label: x.label, art: artOf('s', x.k, true), rule: i ? '1px solid #3B2934' : 'none', pick: () => { self.setState({ adjust: false, kept: '', draft: { k: x.k, ask: '', edit: null } }); if (self._scrollEl) self._scrollEl.scrollTop = 0; } }))
       })),
-      seedAskShow: !!s.draft.k && s.draft.edit === null && !!(self.seedByKey(s.draft.k) || {}).ask,
-      seedAskOptional: !(self.seedByKey(s.draft.k) || {}).need,
-      seedAskLabel: (self.seedByKey(s.draft.k) || {}).ask || '',
-      seedAskPh: (self.seedByKey(s.draft.k) || {}).ph || '',
+      seedAskShow: !!s.draft.k && s.draft.edit === null && (s.draft.k === 'own' || !!(self.seedByKey(s.draft.k) || {}).ask),
+      seedAskOptional: s.draft.k !== 'own' && !(self.seedByKey(s.draft.k) || {}).need,
+      seedAskLabel: s.draft.k === 'own' ? 'Tonight in my dreams, I will…' : (self.seedByKey(s.draft.k) || {}).ask || '',
+      seedAskPh: s.draft.k === 'own' ? 'e.g. walk through my childhood garden' : (self.seedByKey(s.draft.k) || {}).ph || '',
       seedAsk: s.draft.ask,
       onSeedAsk: (e) => { self.stopSpeech(); self.setState(Object.assign({ draft: Object.assign({}, s.draft, { ask: e.target.value }) }, quiet)); },
-      seedEditShow: !!s.draft.k && s.draft.edit !== null,
-      seedEdit: s.draft.edit || '',
-      onSeedEdit: (e) => { self.stopSpeech(); self.setState(Object.assign({ draft: Object.assign({}, s.draft, { edit: e.target.value }) }, quiet)); },
-      seedCanEdit: !!s.draft.k && s.draft.edit === null,
-      seedStartEdit: () => { self.stopSpeech(); self.setState(Object.assign({ draft: Object.assign({}, s.draft, { edit: self.seedBody(s.draft) }) }, quiet)); setTimeout(() => { const t = document.getElementById('dr-seed-edit'); if (t) { t.focus(); try { t.setSelectionRange(t.value.length, t.value.length); } catch (x) {} } }, 60); },
-      seedTapEdit: () => { if (!!s.draft.k && s.draft.edit === null) { self.stopSpeech(); self.setState(Object.assign({ draft: Object.assign({}, s.draft, { edit: self.seedBody(s.draft) }) }, quiet)); setTimeout(() => { const t = document.getElementById('dr-seed-edit'); if (t) t.focus(); }, 60); } },
-      seedTapAria: !!s.draft.k && s.draft.edit === null ? 'Tonight’s words. Tap to edit' : 'Tonight’s words',
       plantSeed: () => {
         if (!cp.filled) return;
         self.stopSpeech();
