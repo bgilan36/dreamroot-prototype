@@ -84,15 +84,20 @@ html.tiny .dr-s-welcome>div:last-child,html.tiny .dr-s-seal>div:last-child{posit
 .dr-flow{display:block;text-wrap:pretty}
 .dr-flow .dr-line{text-wrap:inherit}
 .dr-flow .dr-line::after{content:" "}
-.dr-art.sm{width:208px !important;height:208px !important}
-.dr-art.xs{width:158px !important;height:158px !important}
-html.short .dr-art{width:184px !important;height:184px !important}
-html.short .dr-art.sm{width:140px !important;height:140px !important}
-html.short .dr-art.st{width:132px !important;height:132px !important}
-html.short .dr-art.xs{width:104px !important;height:104px !important}
-html.tiny .dr-art{width:148px !important;height:148px !important}
-html.tiny .dr-art.sm,html.tiny .dr-art.st{width:104px !important;height:104px !important}
-html.tiny .dr-art.xs{width:88px !important;height:88px !important}
+.dr-art.st,.dr-art.sm,.dr-art.xs{width:var(--a) !important;height:var(--a) !important}
+.dr-art.st{--a:244px}
+.dr-art.sm{--a:222px}
+.dr-art.sm.st{--a:214px}
+.dr-art.xs{--a:166px}
+html.short .dr-art{--a:calc(226px + 104px*var(--dr-u,0));width:var(--a) !important;height:var(--a) !important}
+html.short .dr-art.hm{--a:calc(234px + 26px*var(--dr-u,0));margin:-24px 0 -22px !important}
+html.short .dr-art.st{--a:calc(166px + 78px*var(--dr-u,0))}
+html.short .dr-art.sm,html.short .dr-art.sm.st{--a:calc(172px + 46px*var(--dr-u,0))}
+html.short .dr-art.xs{--a:calc(130px + 36px*var(--dr-u,0))}
+html.tiny .dr-art{--a:178px}
+html.tiny .dr-art.hm{--a:190px}
+html.tiny .dr-art.sm,html.tiny .dr-art.st,html.tiny .dr-art.sm.st{--a:126px}
+html.tiny .dr-art.xs{--a:106px}
 </style>
 <script>
 (function(){
@@ -105,7 +110,7 @@ html.tiny .dr-art.xs{width:88px !important;height:88px !important}
   function fit(){
     var r=document.getElementById('dc-root'); if(!r) return;
     var vw=window.innerWidth,vh=window.innerHeight,phone=vw<520,s;
-    d.classList.toggle('real',phone); d.classList.toggle('desk',!phone); d.classList.toggle('short',phone&&vh/(vw/393)<800); d.classList.toggle('tiny',phone&&vh/(vw/393)<610);
+    d.classList.toggle('real',phone); d.classList.toggle('desk',!phone); d.classList.toggle('short',phone&&vh/(vw/393)<800); d.classList.toggle('tiny',phone&&vh/(vw/393)<610); d.style.setProperty('--dr-u',Math.max(0,Math.min(1,(vh/(vw/393)-675)/177)).toFixed(3));
     if(phone){
       s=vw/393;
       var h=Math.max(480,Math.floor(vh/s)-52);
@@ -1468,7 +1473,7 @@ input.dr-range-day::-moz-range-thumb{background:#FFF8F2}
 
 <sc-if value="{{ heroSeed }}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 0 24px;">
-<img class="dr-art" src="{{ homeArt }}" alt="" width="250" height="250" style="display: block; flex: none; width: 250px; height: 250px; margin: -16px 0 -14px;">
+<div class="dr-art hm" style="position: relative; flex: none; width: 272px; height: 272px; margin: -22px 0 -20px;"><img src="{{ homeArt }}" alt="" width="272" height="272" style="display: block; width: 100%; height: 100%;"><canvas class="dr-live" data-art="{{ homeArtName }}" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none;"></canvas></div>
 <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center;">
 <sc-if value="{{ timeTap }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ openTimes }}" aria-label="{{ timeAria }}" aria-haspopup="dialog" style="min-height: 44px; margin: -11px 0 -9px; padding: 0 12px; display: flex; align-items: center; gap: 8px; border: none; background: transparent; font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 15px; font-weight: 500; line-height: 1.4; color: #BBA791; cursor: pointer;"><span>Tonight at <span style="padding-bottom: 1px; border-bottom: 1px solid rgba(235,215,158,0.6); color: #EBD79E; font-weight: 600;">{{ bedLabel }}</span></span></button></sc-if>
 <sc-if value="{{ timePlain }}" hint-placeholder-val="{{ false }}"><span style="display: flex; align-items: center; gap: 8px;"><span style="font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 15px; font-weight: 500; line-height: 1.4; color: #BBA791;">{{ tonightAt }}</span></span></sc-if>
@@ -1519,7 +1524,7 @@ input.dr-range-day::-moz-range-thumb{background:#FFF8F2}
 </sc-if>
 <sc-if value="{{ heroProgram }}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 6px 24px 0;">
-<img class="dr-art" src="{{ homeArt }}" alt="" width="236" height="236" style="display: block; flex: none; width: 236px; height: 236px; margin: -20px 0 -20px;">
+<div class="dr-art hm" style="position: relative; flex: none; width: 260px; height: 260px; margin: -26px 0 -24px;"><img src="{{ homeArt }}" alt="" width="260" height="260" style="display: block; width: 100%; height: 100%;"><canvas class="dr-live" data-art="{{ homeArtName }}" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none;"></canvas></div>
 <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center;">
 <sc-if value="{{ hasCycleChip }}" hint-placeholder-val="{{ false }}">
 <span style="margin-bottom: 4px; padding: 4px 12px; border-radius: 13px; background: rgba(235,215,158,0.14); border: 1px solid rgba(208,138,120,0.3); font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 15px; font-weight: 500; line-height: 1.4; color: #EBD79E;">{{ cycleChip }}</span>
@@ -4263,6 +4268,7 @@ class Component extends DCLogic {
 
       readyKicker: seedOn ? this.seedLabel(s.planted) : 'The first of 30 nights',
       homeArt: s.planted ? artOf('s', s.planted.k, false) : artOf('r', s.theme, false),
+      homeArtName: s.planted ? artName('s', s.planted.k) : artName('r', s.theme),
       homeSub: count === 0 && day === 1 ? 'Your first night · 30 to go' : calCount,
       moonsCount: calShort,
       calCount: calCount,

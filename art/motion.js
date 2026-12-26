@@ -123,14 +123,16 @@
       gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.activeTexture(gl.TEXTURE0); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, small);
       gl.activeTexture(gl.TEXTURE1); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, r[0]);
       function draw(s) { var e = Math.min(1, s/3.5); e = e*e*(3 - 2*e); gl.uniform1f(U.t, s); gl.uniform1f(U.e, e); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawElements(gl.TRIANGLES, c.n, gl.UNSIGNED_SHORT, 0); }
-      var t0 = 0, last = -1e9, run = cv.run = (cv.run || 0) + 1, free = gl.getExtension('WEBGL_lose_context');
+      var t0 = 0, last = -1e9, n = 0, away = false, run = cv.run = (cv.run || 0) + 1, free = gl.getExtension('WEBGL_lose_context');
       cv.drawAt = draw;                                                            // for stepping through it frame by frame
       cv.addEventListener('webglcontextlost', function () { cv.run++; cv.style.opacity = 0; im.style.opacity = ''; }, { once: true });
       function tick(now) {
         if (!cv.isConnected) { cv.run++; if (free) free.loseContext(); return; }   // the screen has moved on
         if (cv.run !== run) return;
         requestAnimationFrame(tick);
-        if (cv.held || now - last < 1000/FPS - 3) return; if (last > 0 && now - last > 400) t0 += now - last - 33; last = now; if (!t0) t0 = now;
+        if (cv.held || now - last < 1000/FPS - 3) return;
+        if (++n % 12 === 0) { var r = cv.getBoundingClientRect(); away = r.bottom < 0 || r.top > window.innerHeight; } if (away) return;                               // scrolled out of sight: rest
+        if (last > 0 && now - last > 400) t0 += now - last - 33; last = now; if (!t0) t0 = now;
         draw((now - t0)/1000);
       }
       draw(0); cv.style.opacity = 1; im.style.opacity = 0; requestAnimationFrame(tick);
