@@ -1,4 +1,4 @@
-/* Dreamroot opening screen: the painted sky moves.
+/* Dreamfern opening screen: the painted sky moves.
    The brushstrokes turn slowly around the fern's curl, warm and cool light wanders through them,
    the stars twinkle and the grass leans. Everything is sampled from the painting itself.
    Without WebGL, or with reduced motion, the still painting underneath simply stays. */
