@@ -1,4 +1,4 @@
-/* DreamResolution calm voice — playback, pre-rendered phrases and on-device synthesis (Kokoro-82M in a worker). */
+/* DreamResolution calm voice — playback, recorded phrases (ElevenLabs) and, for words someone changes, on-device synthesis (Kokoro-82M in a worker). */
 (function () {
   'use strict';
   if (typeof window === 'undefined' || window.DRVoice) return;
@@ -56,7 +56,9 @@
     var wet = ctx.createGain(); wet.gain.value = 0.2;
     bus.connect(dry); dry.connect(master);
     bus.connect(conv); conv.connect(wet); wet.connect(master);
-    S.ctx = ctx; S.out = master; S.bus = bus;
+    // The recorded voices already have their own sound, so they skip the shaping above.
+    var asis = ctx.createGain(); asis.gain.value = 0.9; asis.connect(ctx.destination);
+    S.ctx = ctx; S.out = master; S.bus = bus; S.asis = asis;
     return ctx;
   }
 
@@ -236,14 +238,14 @@
   // ---------- playback ----------
   var current = null;
   function wait(ms, h) { return new Promise(function (r) { var t = setTimeout(r, ms); h.timers.push(t); }); }
-  function playBuffer(buf, gain, h) {
+  function playBuffer(buf, gain, h, asRecorded) {
     var ctx = ensureCtx();
     return new Promise(function (res) {
       var src = ctx.createBufferSource(); src.buffer = buf;
       var g = ctx.createGain();
       var t = ctx.currentTime + 0.04;
       g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(Math.max(0.001, gain), t + 0.06);
-      src.connect(g); g.connect(S.bus);
+      src.connect(g); g.connect(asRecorded ? S.asis : S.bus);
       src.start(t);
       h.sources.push(src);
       var tm = setTimeout(res, (buf.duration + 0.04) * 1000);
@@ -269,6 +271,13 @@
     (async function run() {
       // Make sure the whole reading can be voiced the same way before it starts.
       var bufs = [];
+      // The recorded voice reads the whole statement or none of it, so two voices never mix.
+      var better = !useDevice && S.cfg && S.cfg.recorded && S.cfg.recorded[voice], recorded = false;
+      if (better) {
+        await loadClips(better);
+        if (h.stopped) return;
+        if (texts.every(function (t) { return isInstant(t, better); })) { voice = better; recorded = true; }
+      }
       if (!useDevice) {
         var instant = texts.every(function (t) { return isInstant(t, voice); });
         if (!instant) notify(o.onWait, true);
@@ -285,9 +294,10 @@
         if (h.stopped) return;
         notify(o.onLine, i);
         if (useDevice) await speakDevice(texts[i], gain, male);
-        else await playBuffer(bufs[i], gain, h);
+        else await playBuffer(bufs[i], gain, h, recorded);
         if (h.stopped) return;
         var gap = gaps[i] != null ? gaps[i] : (i < texts.length - 1 ? 650 : 0);
+        if (recorded && gap) gap = Math.max(100, gap - 1000); // each recording ends with a second of quiet
         if (gap) await wait(gap, h);
       }
       if (h.stopped) return;
@@ -310,7 +320,7 @@
   var api = {
     version: 1,
     norm: norm,
-    configure: function (cfg) { S.cfg = cfg || null; if (cfg && cfg.clips && cfg.clips.af_heart) loadClips('af_heart'); },
+    configure: function (cfg) { S.cfg = cfg || null; if (cfg && cfg.recorded) loadClips(cfg.recorded.af_heart); },
     unlock: function () {
       var ctx = ensureCtx(); if (!ctx) return;
       try { if (ctx.state === 'suspended') ctx.resume(); } catch (e) {}
@@ -318,10 +328,17 @@
     },
     status: function () { return { engine: S.engine, progress: S.progress, error: S.error, neural: canNeural() }; },
     subscribe: function (fn) { S.subs.push(fn); return function () { S.subs = S.subs.filter(function (f) { return f !== fn; }); }; },
-    isInstant: function (texts, voice) { return (texts || []).every(function (t) { return isInstant(t, voice); }); },
+    isInstant: function (texts, voice) {
+      var better = S.cfg && S.cfg.recorded && S.cfg.recorded[voice];
+      return [better, voice].some(function (v) { return v && (texts || []).every(function (t) { return isInstant(t, v); }); });
+    },
     prepare: function (texts, voice) {
       var v = voice || 'af_heart';
-      return loadClips(v).then(function () {
+      var better = S.cfg && S.cfg.recorded && S.cfg.recorded[v];
+      return (better ? loadClips(better) : Promise.resolve()).then(function () {
+        if (better && (texts || []).filter(Boolean).every(function (t) { return isInstant(t, better); })) v = better;
+        return loadClips(v);
+      }).then(function () {
         var need = (texts || []).filter(function (t) { return t && !isInstant(t, v); });
         if (need.length && S.worker) S.worker.postMessage({ type: 'retain', keys: need.map(norm) });
         return Promise.all((texts || []).filter(Boolean).map(function (t) { return getBuffer(t, v, false).catch(function () {}); }));

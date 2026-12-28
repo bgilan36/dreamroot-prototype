@@ -2601,7 +2601,8 @@ class Component extends DCLogic {
           workerUrl: 'dr-voice-worker.js',
           wasmUrl: 'dr-voice-rt.js',
           modelUrls: ['dr-voice-m0.js', 'dr-voice-m1.js', 'dr-voice-m2.js', 'dr-voice-m3.js', 'dr-voice-m4.js', 'dr-voice-m5.js', 'dr-voice-m6.js', 'dr-voice-m7.js', 'dr-voice-m8.js'],
-          clips: { af_heart: 'clips-af_heart.json', am_michael: 'clips-am_michael.json' },
+          clips: { af_heart: 'clips-af_heart.json', am_michael: 'clips-am_michael.json', soft: 'voice-soft.json', low: 'voice-low.json' },
+          recorded: { af_heart: 'soft', am_michael: 'low' },
           speed: { af_heart: 0.82, am_michael: 0.86 }
         });
         this._unsub = V.subscribe((st) => {
@@ -3325,8 +3326,8 @@ class Component extends DCLogic {
       ['hidden', 'Nothing until I unlock', 'Best if others see your phone']
     ].map((x) => Object.assign({ title: x[1], sub: x[2], selected: s.privacy === x[0], pick: set({ privacy: x[0] }) }, opt(s.privacy === x[0], N)));
     const voiceOpts = [
-      ['calm', 'Soft voice', 'Warm and unhurried'],
-      ['low', 'Low voice', 'Deeper and steady']
+      ['calm', 'Soft voice', 'Slow and velvety'],
+      ['low', 'Low voice', 'Deep and steady']
     ].map((x) => Object.assign({
       title: x[1], sub: x[2], selected: s.voicePref === x[0],
       playing: s.previewing === x[0], notPlaying: s.previewing !== x[0], canHear: x[0] !== 'mine',
