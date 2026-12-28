@@ -12,10 +12,11 @@
   function under(cv, v) { var im = cv.previousElementSibling, sky = cv.getAttribute('data-sky') || 'night', n = stillFor(v); if (sky === 'dawn' && n < 3) n = 2; var src = at('still-' + sky + '-' + n + '.webp'); if (im && im.getAttribute('src') !== src) im.setAttribute('src', src); }
   function start(cv) {
     var gl = cv.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: true, powerPreference: 'low-power' }); if (!gl) return;
-    Promise.all([pic('bed-' + (cv.getAttribute('data-sky') || 'night')), pic('bits')]).then(function (r) {
+    var hour = cv.getAttribute('data-sky') === 'dawn' ? 'dawn' : 'night';
+    Promise.all([pic('bed-' + hour), pic('bits'), pic('sky-' + hour)]).then(function (r) {
       if (!cv.isConnected) return;
       var box = cv.getBoundingClientRect(), k = Math.min(2.5, Math.max(1.5, window.devicePixelRatio || 1)); cv.width = Math.round(box.width*k); cv.height = Math.round(box.height*k); gl.viewport(0, 0, cv.width, cv.height);
-      var draw = Fern.fernScene(gl, { bed: r[0], bits: r[1] }), t0 = 0, free = gl.getExtension('WEBGL_lose_context');
+      var draw = Fern.fernScene(gl, { bed: r[0], bits: r[1], sky: r[2] }, hour), t0 = 0, free = gl.getExtension('WEBGL_lose_context');
       function tick(now) {
         if (!cv.isConnected) { if (free) free.loseContext(); return; }
         requestAnimationFrame(tick); if (!t0) t0 = now;
@@ -31,7 +32,7 @@
       var to = num(cv, 'to', 0), ms = num(cv, 'ms', 1200), now = performance.now();
       if (!cv.g) { var from = num(cv, 'from', to); cv.g = { a: from, b: to, t0: now, ms: ms }; if (!still) start(cv); }
       else if (cv.g.b !== to) { var at = level(cv, now); cv.g = { a: at, b: to, t0: now, ms: ms, steady: cv.hasAttribute('data-hold') && to > at && to < 1 }; }
-      if (cv.hasAttribute('data-hold') && to > 0 && to < 1 && now - (cv.beat || 0) > 1000) cv.beat = now;
+      if (cv.hasAttribute('data-hold') && to > 0 && to < 1 && now - (cv.beat || 0) > 60000/65) cv.beat = now;
       if (still || cv.style.opacity !== '1') under(cv, still ? to : level(cv, now));
     });
   }, 60);
