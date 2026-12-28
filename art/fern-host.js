@@ -3,11 +3,13 @@
    A still picture sits beneath each one, for Reduce Motion and browsers without WebGL. */
 (function () {
   var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, pics = {};
-  function pic(n) { return pics[n] || (pics[n] = new Promise(function (ok, no) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = no; i.src = 'fern/' + n + '.jpg'; })); }
+  var FILES = {};                                                                  // names to addresses, where files can't sit in a folder
+  function at(f) { return FILES[f] || 'fern/' + f; }
+  function pic(n) { return pics[n] || (pics[n] = new Promise(function (ok, no) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = no; i.src = at(n + '.jpg'); })); }
   function num(cv, k, d) { var v = parseFloat(cv.getAttribute('data-' + k)); return isNaN(v) ? d : v; }
   function stillFor(v) { return v > .93 ? 3 : v > .55 ? 2 : v > .2 ? 1 : 0; }
   function level(cv, now) { var g = cv.g, k = Math.max(0, Math.min(1, (now - g.t0)/g.ms)); return g.a + (g.b - g.a)*(g.steady ? k : k*k*(3 - 2*k)); }
-  function under(cv, v) { var im = cv.previousElementSibling, sky = cv.getAttribute('data-sky') || 'night', n = stillFor(v); if (sky === 'dawn' && n < 3) n = 2; var src = 'fern/still-' + sky + '-' + n + '.webp'; if (im && im.getAttribute('src') !== src) im.setAttribute('src', src); }
+  function under(cv, v) { var im = cv.previousElementSibling, sky = cv.getAttribute('data-sky') || 'night', n = stillFor(v); if (sky === 'dawn' && n < 3) n = 2; var src = at('still-' + sky + '-' + n + '.webp'); if (im && im.getAttribute('src') !== src) im.setAttribute('src', src); }
   function start(cv) {
     var gl = cv.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: true, powerPreference: 'low-power' }); if (!gl) return;
     Promise.all([pic('bed-' + (cv.getAttribute('data-sky') || 'night')), pic('bits')]).then(function (r) {
