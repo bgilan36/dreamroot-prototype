@@ -1,9 +1,9 @@
 /* Moves the small paintings in a list (art/paintings.js, the same engine the phone app uses) in any
    <canvas class="dr-thumb" data-art="name"> laid over its still picture. One hidden drawing makes all the program and seed
-   pictures, another makes all the lessons, and each canvas takes its own copy. Reduce Motion, or no WebGL, leaves the still pictures. */
+   pictures, another makes each course's lessons, and each canvas takes its own copy. Reduce Motion, or no WebGL, leaves the still pictures. */
 (function () {
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var FILES = {}, S = 60, last = 0, sheets = { themes: { file: 'thumbs' }, lessons: { file: 'thumbs-lessons' } };   // FILES: names to addresses, where files can't sit in a folder
+  var FILES = {}, S = 60, last = 0, sheets = { themes: { file: 'thumbs' }, lessons: { file: 'thumbs-lessons' }, remember: { file: 'thumbs-remember' } };   // FILES: names to addresses, where files can't sit in a folder
   function pic(n) { return new Promise(function (ok, no) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = no; i.src = FILES[n] || 'art/thumbs/' + n; }); }
   function open(g) {
     if (g.big) return;
@@ -29,7 +29,7 @@
   function tick(now) {
     requestAnimationFrame(tick);
     if (now - last < 40) return; last = now;
-    paint(sheets.themes, now); paint(sheets.lessons, now);
+    for (var n in sheets) paint(sheets[n], now);
   }
   setInterval(function () {
     var all = [].filter.call(document.querySelectorAll('canvas.dr-thumb'), function (c) {
