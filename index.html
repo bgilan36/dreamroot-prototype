@@ -65,7 +65,7 @@ html.tiny .dr-s-welcome>div:last-child,html.tiny .dr-s-seal>div:last-child{posit
 @keyframes op-aura{0%,100%{opacity:.18}50%{opacity:1}}
 @keyframes op-gleam{0%{transform:translateX(-190px) rotate(17deg)}42%,100%{transform:translateX(430px) rotate(17deg)}}
 .op-glint{position:absolute;width:18px;height:18px;pointer-events:none;opacity:0;animation:op-glint 6.9s ease-in-out infinite}
-@keyframes op-glint{0%,16%,100%{opacity:0;transform:scale(.3) rotate(-14deg)}7%{opacity:.95;transform:scale(1) rotate(8deg)}}
+@keyframes op-glint{0%,16%,100%{opacity:0;transform:scale(.3)}7%{opacity:.95;transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.op-begin::before,.op-gleam::before,.op-gleam::after,.op-glint{animation:none !important}.op-begin::before{opacity:.5}}
 
 /* Dreamfern brand: opening screen, paintings, running statement */
@@ -621,7 +621,7 @@ input.dr-range-day::-moz-range-thumb{background:#FFF8F2}
 <sc-if value="{{ shell.stars }}" hint-placeholder-val="{{ true }}">
 <div ref="{{ skyRef }}" style="position: absolute; inset: 0; mask-image: {{ shell.sky }}; -webkit-mask-image: {{ shell.sky }};">
 <sc-for list="{{ stars }}" as="st" hint-placeholder-count="40">
-<svg class="dr-twinkle" viewBox="-5 -5 10 10" style="position: absolute; left: {{ st.x }}%; top: {{ st.y }}%; width: {{ st.w }}px; height: {{ st.w }}px; overflow: visible; animation-delay: {{ st.delay }}s; animation-duration: {{ st.dur }}s;"><path d="{{ st.d }}" fill="rgba(241,227,182,{{ st.a }})"></path></svg>
+<svg class="dr-twinkle" viewBox="-5 -5 10 10" style="position: absolute; left: {{ st.left }}; top: {{ st.y }}%; width: {{ st.w }}px; height: {{ st.w }}px; overflow: visible; animation-delay: {{ st.delay }}s; animation-duration: {{ st.dur }}s;"><path d="{{ st.d }}" fill="rgba(241,227,182,{{ st.a }})"></path></svg>
 </sc-for>
 </div>
 </sc-if>
@@ -2208,8 +2208,11 @@ class Component extends DCLogic {
       });
       const st = this._stars[i], big = i % 8 === 3;
       st.d = big ? SPK[i % SPK.length] : DOTS[i % DOTS.length];
-      st.w = big ? (st.size * 4.6).toFixed(1) : (st.size * 1.15).toFixed(1);
-      if (big) st.a = Math.min(0.85, +st.a + 0.25).toFixed(2);
+      // behind words a star is only a faint speck; the bigger ones stand in the margins, where there are never words
+      st.w = big ? (st.size * 4.6).toFixed(1) : Math.min(2.4, st.size * 1.05).toFixed(1);
+      st.a = (big ? Math.min(0.85, +st.a + 0.25) : Math.min(0.42, +st.a)).toFixed(2);
+      const from = (2 + ((st.x * 7) % 1) * (20 - st.w)).toFixed(1);
+      st.left = !big ? st.x + '%' : st.x < 50 ? from + 'px' : 'calc(100% - ' + (+from + +st.w).toFixed(1) + 'px)';
     }
   }
 
