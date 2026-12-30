@@ -1885,6 +1885,18 @@ input.dr-range-day::-moz-range-thumb{background:#FFF8F2}
 <div style="margin: 0 16px; height: 1px; background: rgba(241,227,182,0.08);"></div>
 <div style="padding: 14px 16px; display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 17px; font-weight: 600; color: #E6D6BC;">On your Lock Screen</span><span style="font-size: 15px; color: #A08D7E;">{{ privacyChoice }}</span></div>
 </div>
+<div style="margin-top: 10px; display: flex; align-items: center; gap: 8px;"><span style="flex: 1; font-size: 15px; line-height: 1.5; color: #A08D7E;">You control your data, including the ability to export it or delete it.</span><button type="button" onClick="{{ toggleExpTip }}" aria-label="What’s in the export" aria-expanded="{{ expTip }}" aria-controls="dr-exp-tip" style="position: relative; z-index: 7; width: 44px; height: 44px; flex: none; padding: 0; border: none; border-radius: 24px 21px 24px 21px / 21px 23px 20px 24px; background: transparent; color: #EBD79E; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg class="dr-icon" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" stroke="none" style="stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round;" aria-hidden="true"><path fill-rule="evenodd" d="M13.24 7.80Q13.24 7.68 13.22 7.56Q13.20 7.44 13.15 7.32Q13.10 7.21 13.03 7.11Q12.97 7.01 12.88 6.92Q12.79 6.83 12.69 6.77Q12.59 6.70 12.48 6.65Q12.36 6.60 12.24 6.58Q12.12 6.56 12.00 6.56Q11.88 6.56 11.76 6.58Q11.64 6.60 11.52 6.65Q11.41 6.70 11.31 6.77Q11.21 6.83 11.12 6.92Q11.03 7.01 10.97 7.11Q10.90 7.21 10.85 7.32Q10.80 7.44 10.78 7.56Q10.76 7.68 10.76 7.80Q10.76 7.92 10.78 8.04Q10.80 8.16 10.85 8.28Q10.90 8.39 10.97 8.49Q11.03 8.59 11.12 8.68Q11.21 8.77 11.31 8.83Q11.41 8.90 11.52 8.95Q11.64 9.00 11.76 9.02Q11.88 9.04 12.00 9.04Q12.12 9.04 12.24 9.02Q12.36 9.00 12.48 8.95Q12.59 8.90 12.69 8.83Q12.79 8.77 12.88 8.68Q12.97 8.59 13.03 8.49Q13.10 8.39 13.15 8.28Q13.20 8.16 13.22 8.04Q13.24 7.92 13.24 7.80ZM3.72 6.73Q3.54 7.03 3.43 7.25Q3.32 7.46 3.09 8.01Q2.86 8.55 2.70 9.06Q2.55 9.56 2.43 10.14Q2.32 10.73 2.28 11.25Q2.23 11.78 2.22 12.02Q2.22 12.26 2.25 12.86Q2.28 13.45 2.39 14.04Q2.50 14.63 2.68 15.20Q2.86 15.77 3.08 16.25Q3.30 16.74 3.41 16.95Q3.53 17.17 3.86 17.67Q4.19 18.18 4.58 18.64Q4.97 19.09 5.10 19.21Q5.23 19.33 5.55 19.61Q5.86 19.90 6.36 20.24Q6.86 20.57 7.32 20.82Q7.79 21.07 8.02 21.17Q8.24 21.27 8.81 21.47Q9.37 21.66 9.96 21.78Q10.54 21.90 11.14 21.95Q11.74 21.99 11.91 21.99Q12.09 21.98 12.51 21.96Q12.93 21.93 13.10 21.90Q13.27 21.88 13.69 21.80Q14.10 21.72 14.27 21.67Q14.44 21.63 15.00 21.43Q15.56 21.24 16.09 20.99Q16.63 20.73 17.12 20.41Q17.62 20.09 18.08 19.71Q18.53 19.33 18.89 18.95Q19.26 18.57 19.41 18.39Q19.56 18.21 19.90 17.72Q20.23 17.23 20.51 16.71Q20.79 16.19 20.99 15.71Q21.18 15.22 21.25 14.99Q21.32 14.76 21.41 14.42Q21.50 14.08 21.55 13.85Q21.60 13.61 21.66 13.09Q21.73 12.56 21.74 11.97Q21.75 11.38 21.66 10.73Q21.58 10.08 21.41 9.51Q21.25 8.94 21.19 8.78Q21.13 8.61 20.99 8.29Q20.85 7.96 20.74 7.75Q20.64 7.54 20.34 7.04Q20.03 6.54 19.67 6.09Q19.30 5.63 18.92 5.26Q18.54 4.89 18.36 4.75Q18.19 4.61 17.70 4.29Q17.22 3.98 16.25 3.47Q15.29 2.97 14.75 2.76Q14.21 2.55 14.04 2.50Q13.87 2.45 13.48 2.37Q13.08 2.30 12.90 2.27Q12.73 2.25 12.15 2.21Q11.56 2.18 10.98 2.22Q10.39 2.26 9.81 2.38Q9.24 2.49 9.01 2.56Q8.78 2.63 8.45 2.76Q8.12 2.88 7.90 2.98Q7.68 3.08 7.22 3.34Q6.75 3.59 6.27 3.94Q5.79 4.29 5.36 4.69Q4.92 5.10 4.76 5.29Q4.61 5.47 4.39 5.75Q4.17 6.02 4.03 6.23Q3.90 6.43 3.72 6.73ZM9.50 19.43Q9.07 19.27 8.66 19.07Q8.25 18.86 8.11 18.78Q7.96 18.69 7.58 18.43Q7.20 18.17 6.85 17.86Q6.50 17.56 6.19 17.21Q5.88 16.86 5.61 16.48Q5.34 16.10 5.26 15.96Q5.18 15.81 4.98 15.40Q4.79 14.98 4.64 14.54Q4.50 14.10 4.41 13.64Q4.32 13.18 4.29 12.72Q4.26 12.26 4.26 12.09Q4.26 11.91 4.29 11.45Q4.32 10.99 4.40 10.52Q4.48 10.06 4.62 9.61Q4.76 9.17 4.95 8.73Q5.15 8.30 5.22 8.17Q5.29 8.04 5.53 7.65Q5.78 7.26 6.08 6.89Q6.39 6.52 6.73 6.18Q7.07 5.84 7.45 5.55Q7.83 5.25 8.24 5.01Q8.65 4.76 8.75 4.71Q8.86 4.66 9.33 4.46Q9.80 4.27 10.10 4.18Q10.40 4.08 10.55 4.04Q10.70 3.99 11.18 3.92Q11.65 3.84 12.14 3.83Q12.63 3.81 13.10 3.85Q13.57 3.90 13.71 3.92Q13.84 3.95 14.31 4.10Q14.79 4.24 15.08 4.37Q15.38 4.50 15.94 4.82Q16.49 5.15 16.89 5.45Q17.29 5.76 17.39 5.85Q17.49 5.94 17.81 6.30Q18.13 6.66 18.33 6.95Q18.53 7.24 18.61 7.35Q18.68 7.46 18.90 7.88Q19.12 8.31 19.27 8.75Q19.43 9.19 19.48 9.36Q19.52 9.53 19.61 9.99Q19.70 10.45 19.76 10.94Q19.81 11.43 19.80 11.90Q19.80 12.38 19.74 12.87Q19.68 13.36 19.65 13.47Q19.63 13.59 19.50 14.05Q19.38 14.52 19.20 14.95Q19.01 15.38 18.78 15.80Q18.54 16.21 18.25 16.60Q17.97 16.98 17.89 17.07Q17.82 17.16 17.47 17.51Q17.13 17.86 16.76 18.17Q16.39 18.47 16.01 18.72Q15.62 18.98 15.20 19.18Q14.79 19.38 14.35 19.52Q13.91 19.67 13.63 19.72Q13.35 19.78 13.03 19.83Q12.71 19.88 12.25 19.89Q11.79 19.89 11.32 19.85Q10.85 19.80 10.73 19.77Q10.62 19.74 10.28 19.67Q9.94 19.59 9.50 19.43ZM10.90 12.80Q10.86 13.38 10.84 13.64Q10.83 13.90 10.85 14.17Q10.88 14.43 10.97 15.00Q11.07 15.58 11.12 15.83Q11.17 16.08 11.19 16.14Q11.21 16.20 11.40 16.57Q11.60 16.94 11.68 17.04Q11.77 17.14 11.85 17.19Q11.93 17.23 12.01 17.26Q12.10 17.28 12.19 17.28Q12.28 17.28 12.36 17.26Q12.45 17.23 12.56 17.16Q12.67 17.09 12.75 16.97Q12.82 16.86 12.92 16.41Q13.01 15.96 13.02 15.90Q13.02 15.83 13.01 15.63Q12.99 15.43 12.98 14.86Q12.96 14.29 12.95 14.08Q12.93 13.86 12.95 12.92Q12.97 11.97 12.93 11.53Q12.88 11.09 12.87 11.04Q12.86 10.98 12.82 10.88Q12.78 10.79 12.72 10.70Q12.65 10.61 12.56 10.55Q12.48 10.48 12.38 10.44Q12.28 10.40 12.23 10.39Q12.18 10.38 12.12 10.38Q12.07 10.37 11.96 10.39Q11.86 10.40 11.76 10.44Q11.66 10.48 11.61 10.51Q11.57 10.54 11.49 10.62Q11.42 10.70 11.39 10.74Q11.36 10.79 11.31 10.88Q11.27 10.98 11.16 11.35Q11.04 11.71 11.03 11.78Q11.02 11.84 10.98 12.03Q10.95 12.22 10.90 12.80Z"></path></svg><sc-if value="{{ expTip }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position: absolute; top: 43px; left: 16px; width: 12px; height: 12px; transform: rotate(45deg); background: #2E1F28; border-left: 1px solid rgba(208,138,120,0.42); border-top: 1px solid rgba(208,138,120,0.42);"></span></sc-if></button></div>
+<sc-if value="{{ expTip }}" hint-placeholder-val="{{ false }}">
+<div id="dr-exp-tip" role="tooltip" class="dr-enter" style="margin-top: -9px; padding: 18px 20px; border-radius: 24px 20px 24px 21px / 20px 23px 20px 24px; background: #2E1F28; border: 1px solid rgba(208,138,120,0.42); display: flex; flex-direction: column; gap: 10px;">
+<span style="font-size: 15px; font-weight: 600; color: #EBD79E;">What’s in the export</span>
+<span style="font-size: 16px; line-height: 1.5; color: #E6D6BC;">One plain text file, for any app, with:</span>
+<span style="font-size: 16px; line-height: 1.5; color: #E6D6BC;">Your programs: each statement, start date, nights practiced and ratings</span>
+<span style="font-size: 16px; line-height: 1.5; color: #E6D6BC;">Your morning answers and notes</span>
+<span style="font-size: 16px; line-height: 1.5; color: #E6D6BC;">Your seeds and how each one went</span>
+<span style="font-size: 16px; line-height: 1.5; color: #E6D6BC;">Your dreams, with their titles and dates</span>
+<span style="font-size: 16px; line-height: 1.5; color: #E6D6BC;">Your settings aren’t included.</span>
+</div>
+</sc-if>
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;">
 <button type="button" onClick="{{ exportAct }}" style="height: 48px; border-radius: 25px 22px 26px 23px / 22px 25px 23px 26px; border: 1px solid rgba(241,227,182,0.2); background: transparent; color: #E6D6BC; font-size: 15px; font-weight: 600; cursor: pointer;">Export everything</button>
 <button type="button" onClick="{{ deleteAct }}" style="height: 48px; border-radius: 25px 22px 26px 22px / 22px 26px 23px 26px; border: 1px solid #D08A78; background: transparent; color: #D08A78; font-size: 15px; font-weight: 600; cursor: pointer;">Delete everything</button>
@@ -2225,7 +2237,7 @@ class Component extends DCLogic {
       am: null, dreams: [], nextDream: 1, dreamTab: 'all', dEdit: null, lastNight: null, run: 0, nextRun: 1,
       weekly: {}, notes: [],
       globalChange: -1, remarked: '', difficult: '', difficultText: '',
-      amount: 12, gave: false, endReason: '', renewPick: '', faceId: false, research: false, improve: false, resTip: false, impTip: false, privacyMsg: '', breathing: false
+      amount: 12, gave: false, endReason: '', renewPick: '', faceId: false, research: false, improve: false, resTip: false, impTip: false, expTip: false, privacyMsg: '', breathing: false
     };
   }
 
@@ -3833,6 +3845,8 @@ class Component extends DCLogic {
       listLead: 'Choose one for the next 30 nights.',
       tipOpen: !!s.tip && !s.theme,
       toggleTip: () => self.setState({ tip: !s.tip }),
+      expTip: !!s.expTip,
+      toggleExpTip: () => self.setState({ expTip: !s.expTip }),
       whoLabel: s.theme === 'problem' ? 'The problem of…' : 'My relationship with…',
       whoPh: s.theme === 'problem' ? 'e.g. my work schedule' : 'e.g. my father',
       showList: !s.theme,
@@ -4276,7 +4290,7 @@ class Component extends DCLogic {
       missLabel: 'Prototype: miss tonight' + (missedRow ? ' (' + missedRow + ' in a row so far)' : ''),
 
       toHelp: go('help', { returnTo: s.screen === 'help' ? 'home' : s.screen }),
-      toPrivacy: go('privacy', { returnTo: 'home', privacyMsg: '' }),
+      toPrivacy: go('privacy', { returnTo: 'home', privacyMsg: '', expTip: false }),
       toPause: go('pause', { returnTo: s.screen === 'hard' ? 'hard' : 'home' }),
       notResting: true,
       statementLabel: seedOn ? 'Tonight’s words' : 'Your statement',
@@ -4437,7 +4451,7 @@ class Component extends DCLogic {
       toggleFace: set({ faceId: !s.faceId }),
       toggleResearch: set({ research: s.research !== true }),
       privacyChoice: PRIV[s.privacy] || PRIV.full,
-      exportAct: set({ privacyMsg: 'Prototype: this saves one passphrase-protected file of everything.' }),
+      exportAct: set({ privacyMsg: 'Prototype: this saves one plain text file of everything.' }),
       deleteAct: set({ privacyMsg: 'Prototype: this erases everything on this phone, after one confirmation.' }),
       privacyMsgShow: !!s.privacyMsg,
       privacyMsg: s.privacyMsg,
