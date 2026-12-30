@@ -1,7 +1,7 @@
 /* Runs the opening (opening/opening.js, made from the phone app's own files) in <canvas id="op-sky">.
    With Reduce Motion, or without WebGL, the still painting underneath shows the finished name. */
 (function () {
-  var W = 393, H = 852, NAMES = { sky: 'sky.jpg', stars: 'stars.png', edge: 'edge.png', ground: 'ground.jpg', moons: 'moons.png', houses: 'houses.png', plant: 'plant.png', growth: 'growth.png', sprout: 'sprout.png' };
+  var W = 393, H = 852, NAMES = { sky: 'sky.jpg', stars: 'stars.png', edge: 'edge.png', ground: 'ground.jpg', moons: 'moons.png', plant: 'plant.png', growth: 'growth.png', sprout: 'sprout.png' };
   var FILES = {};                                                                  // names to addresses, where files can't sit in a folder
   var quiet = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   function load(f) { return new Promise(function (ok, no) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = no; i.src = FILES[f] || 'opening/alive/' + f; }); }

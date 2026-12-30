@@ -135,12 +135,13 @@ function root(which, t) {
 };
 M["lights"]=function(exports,require){"use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.WHOLE = exports.F_FROM = exports.LANDS = void 0;
+exports.BRIGHT = exports.WHOLE = exports.F_FROM = exports.LANDS = void 0;
 exports.seedAt = seedAt;
 exports.lightsAt = lightsAt;
 /**
  * The lights of the opening: the seed that drifts down from the moon, the sparks where it lands, the
- * glow at each growing tip, the spores the f lets go as it unfurls, and a few fireflies that stay.
+ * glow at each growing tip, the light the f lets go as it unfurls, and the halo around the brightest stars.
+ * Nothing here wanders or flits: Robert saw insects in an earlier sky. Stars hold still and swell slowly.
  * Each is a soft round glow on the opening's page: where, how wide, how tall, how bright.
  */
 const sprout_1 = require("./sprout");
@@ -151,6 +152,8 @@ exports.F_FROM = 3.15;
 /** The name is whole, and the light has run through it. */
 exports.WHOLE = exports.F_FROM + sprout_1.F_LASTS;
 const GROUND = { x: 64, y: 477 };
+/** Where the brightest stars are, and how big. tools/make_sky.py paints them in the same places. */
+exports.BRIGHT = [[312, 176, 5.2], [262, 118, 3.8], [356, 262, 4.4], [236, 296, 3.6], [303, 330, 4.8], [30, 262, 3.6], [212, 62, 3.4]];
 const clamp = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
 const smooth = (v) => { const k = clamp(v); return k * k * (3 - 2 * k); };
 /** The same scatter every time, so the opening is always the opening. */
@@ -176,7 +179,7 @@ function lightsAt(t, line = (0, sprout_1.stem)(t - exports.F_FROM)) {
         if (age <= 0 || age >= life)
             continue;
         const s = seedAt(born), k = age / life;
-        glow(s.x + (any(i + 40) - 0.5) * 26 * k + Math.sin(age * 2 + i) * 2, s.y + (any(i + 80) - 0.25) * 22 * k, 3.2 + 2.4 * any(i + 9), 0.85 * (1 - k) * (1 - k));
+        glow(s.x + (any(i + 40) - 0.5) * 26 * k, s.y + (any(i + 80) - 0.25) * 22 * k, 3.2 + 2.4 * any(i + 9), 0.85 * (1 - k) * (1 - k));
     }
     // The ground takes it in.
     const since = t - exports.LANDS;
@@ -207,24 +210,22 @@ function lightsAt(t, line = (0, sprout_1.stem)(t - exports.F_FROM)) {
         const [x, y] = line2[line2.length - 1];
         glow(x, y, 9, 0.75 * smooth(f * 2) * (1 - smooth((f - (i < 3 ? 1.2 : 1.7)) / 0.9)));
     }
-    // Spores, let go along the open fern and carried off by the turning sky.
+    // Light let go along the open fern. It rises straight up and is gone.
     for (let i = 0; i < SPORES && t > exports.F_FROM + 1.7 && t < exports.WHOLE + 5; i++) {
-        const born = exports.F_FROM + 1.75 + any(i + 400) * 1.7, age = t - born, life = 2.4 + 2.6 * any(i + 430);
+        const born = exports.F_FROM + 1.75 + any(i + 400) * 1.7, age = t - born, life = 1.6 + 1.2 * any(i + 430);
         if (age <= 0 || age >= life)
             continue;
         if (!spores[i]) {
             const from = (0, sprout_1.stem)(born - exports.F_FROM);
             spores[i] = from[Math.floor((0.35 + 0.65 * any(i + 460)) * (from.length - 1))];
         }
-        const p = spores[i], k = age / life, lift = 20 + 74 * any(i + 490);
-        glow(p[0] + (any(i + 520) - 0.68) * 92 * k + Math.sin(age * 1.5 + i) * 5, p[1] - lift * k + Math.cos(age * 1.1 + i * 2) * 4, 3 + 3 * any(i + 550), 0.95 * Math.min(1, age * 3) * Math.pow(1 - k, 1.3) * (0.7 + 0.3 * Math.sin(age * 5 + i)));
+        const p = spores[i], k = age / life, lift = 26 + 60 * any(i + 490);
+        glow(p[0], p[1] - lift * k, 3 + 3 * any(i + 550), 0.8 * Math.min(1, age * 2) * Math.pow(1 - k, 1.6));
     }
-    // The fireflies that stay once the name is whole.
-    const stay = smooth((t - exports.WHOLE + 1.2) / 2.5);
-    for (let i = 0; i < 9; i++) {
-        const w = 0.13 + 0.1 * any(i + 600), a = t * w + any(i + 610) * 6.28, x = 40 + 330 * any(i + 620), y = 250 + 200 * any(i + 630), blink = Math.pow(0.5 + 0.5 * Math.sin(t * (0.55 + 0.5 * any(i + 640)) + i * 2.2), 3);
-        glow(x + 34 * Math.sin(a) + 12 * Math.sin(a * 2.3), y + 20 * Math.cos(a * 1.4), 3.4 + 2.2 * any(i + 650), 0.8 * stay * blink);
-    }
+    // The brightest stars, each in its own place. They swell and settle over many seconds.
+    const here = smooth((t - 0.4) / 2.6);
+    // Lights share the name's own page, which is drawn a touch smaller from the foot of the d. The sky isn't.
+    exports.BRIGHT.forEach(([x, y, size], i) => glow((x - 27) / 0.95 + 27, (y - 476) / 0.95 + 476, size * 5.2, here * (0.26 + 0.2 * Math.sin(t * (0.42 + 0.11 * (i % 4)) + i * 1.9))));
     return out;
 }
 };
@@ -239,7 +240,7 @@ exports.PAGE = { width: 393, height: 852 };
 const SPAN = 8;
 /** How often a light runs through the whole plant again, once it has grown. */
 const AGAIN = 13;
-const ORDER = ['sky', 'stars', 'edge', 'ground', 'moons', 'houses', 'plant', 'growth', 'sprout'];
+const ORDER = ['sky', 'stars', 'edge', 'ground', 'moons', 'plant', 'growth', 'sprout'];
 const FULL_V = `attribute vec2 a; uniform vec4 view; varying vec2 p; void main(){ p = view.xy + a*view.zw; gl_Position = vec4(a.x*2.-1., 1.-a.y*2., 0., 1.); }`;
 const SKY_F = `precision highp float; varying vec2 p; uniform float t; uniform sampler2D sky, stars, edge, ground;
 const vec2 C = vec2(128., 178.); const float PERIOD = 12.5;
@@ -278,7 +279,6 @@ void main(){ vec2 q = w*84.; vec2 o = q - 42.; float r = length(o)/(96.*m.z);
   if (abs(o.x) < 41.9 && abs(o.y) < 41.9) { vec2 u = q/84.; vec4 dark = texture2D(art, vec2(u.x*.5, u.y)), lit = texture2D(art, vec2(.5 + u.x*.5, u.y));
     c = dark + c*(1. - dark.a); float edge = m.x*sqrt(max(0., 1. - o.y*o.y/841.)) + .5*sin(o.y*.33); float on = smoothstep(-1.6, .4, o.x - edge); lit *= on; c = lit + c*(1. - lit.a); }
   gl_FragColor = c; }`;
-const HOUSE_F = `precision highp float; varying vec2 w; uniform sampler2D art; uniform float k; void main(){ gl_FragColor = texture2D(art, w)*k; }`;
 /** growth.png says when each point grows in (red and green) and how far it is from paint (blue). */
 const PLANT_F = `precision highp float; varying vec2 w; uniform sampler2D art, growth; uniform float t, again;
 vec3 when(vec2 q){ vec3 g = texture2D(growth, (q + .5)/vec2(840., 1704.)).rgb; return vec3((g.r*65280. + g.g*255.)/65535.*${SPAN.toFixed(1)}, g.b*24., 0.); }
@@ -300,13 +300,6 @@ void main(){ float e = abs(w.z);
   gl_FragColor = c; }`;
 const LIGHT_F = `precision highp float; varying vec3 w; void main(){ float r = dot(w.xy, w.xy); if (r > 1.) discard;
   float edge = 1. - r; vec3 c = vec3(1., .78, .42)*exp(-r*5.)*.55 + vec3(1., .95, .80)*exp(-r*42.); gl_FragColor = vec4(c*edge*w.z, 0.); }`;
-/** Where a house is along its drift: x, y, size, how solid. Read from the prototype, 24 steps to a crossing. */
-const NEAR = [[438, 356, 0.739, 0], [419.2, 344.6, 0.703, 0.83], [400.4, 333.2, 0.667, 1], [382, 322, 0.63, 1], [363.9, 311.3, 0.595, 1], [346.3, 300.7, 0.559, 1], [330, 290, 0.522, 1], [315.3, 278.7, 0.482, 1], [301.9, 267.1, 0.442, 1], [290, 256, 0.402, 1], [279.9, 245.6, 0.364, 1], [271.3, 235.6, 0.328, 1], [264, 226, 0.293, 1], [258.1, 216.8, 0.262, 1], [253.6, 208.1, 0.234, 1], [250, 200, 0.206, 1], [247.2, 192.7, 0.181, 1], [245.3, 186, 0.157, 1], [244, 180, 0.135, 1], [243.2, 174.7, 0.116, 1], [243, 170.1, 0.098, 1], [243, 166, 0.083, 0.78], [243.2, 162.4, 0.069, 0.52], [243.6, 159.2, 0.056, 0.26], [244, 156, 0.043, 0]];
-const FAR = [[436, 258, 0.522, 0], [422.5, 250, 0.485, 0.83], [409, 242, 0.448, 1], [396, 234, 0.413, 1], [383.4, 225.9, 0.382, 1], [371.3, 217.7, 0.354, 1], [360, 210, 0.326, 1], [349.9, 202.9, 0.299, 1], [340.6, 196.2, 0.273, 1], [332, 190, 0.248, 1], [324, 184.2, 0.225, 1], [316.7, 178.9, 0.203, 1], [310, 174, 0.183, 1], [304, 169.6, 0.164, 1], [298.7, 165.6, 0.146, 1], [294, 162, 0.13, 1], [289.8, 158.7, 0.116, 1], [286.2, 155.7, 0.103, 1], [283, 153, 0.091, 1], [280.3, 150.7, 0.08, 1], [278, 148.7, 0.07, 1], [276, 147, 0.061, 0.78], [274.4, 145.5, 0.052, 0.52], [273.2, 144.3, 0.043, 0.26], [272, 143, 0.035, 0]];
-const HOUSES = [
-    { path: NEAR, seconds: 84, start: 0.75, art: 2, bob: 9, off: 0 }, { path: NEAR, seconds: 84, start: 0.25, art: 0, bob: 9, off: 0 },
-    { path: FAR, seconds: 92, start: 0.75, art: 0, bob: 11, off: 4 }, { path: FAR, seconds: 92, start: 0.25, art: 1, bob: 11, off: 4 },
-];
 /** Where the light ends across the moon as it fills, from right of center to its left edge. */
 const FILLS = [18, 15.5, 10.8, 3.6, -5.6, -13.7, -21.4, -26.6, -31];
 const clamp = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
@@ -336,10 +329,10 @@ function openingScene(gl, pictures, view) {
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, smooth);
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, pictures[name]);
     });
-    const sky = program(FULL_V, SKY_F, { sky: 0, stars: 1, edge: 2, ground: 3 }), moon = program(QUAD_V, MOON_F, { art: 4 }), house = program(QUAD_V, HOUSE_F, { art: 5 }), plant = program(QUAD_V, PLANT_F, { art: 6, growth: 7 });
-    const paint = program(PAINT_V, PAINT_F, { art: 8 }), light = program(PAINT_V, LIGHT_F, {});
+    const sky = program(FULL_V, SKY_F, { sky: 0, stars: 1, edge: 2, ground: 3 }), moon = program(QUAD_V, MOON_F, { art: 4 }), plant = program(QUAD_V, PLANT_F, { art: 5, growth: 6 });
+    const paint = program(PAINT_V, PAINT_F, { art: 7 }), light = program(PAINT_V, LIGHT_F, {});
     const at = (p, n) => gl.getUniformLocation(p, n);
-    const uSky = at(sky, 't'), uMoon = at(moon, 'm'), uHouse = at(house, 'k'), uT = at(plant, 't'), uAgain = at(plant, 'again'), uShade = at(paint, 'shade'), uLight = at(paint, 'light'), uPale = at(paint, 'pale');
+    const uSky = at(sky, 't'), uMoon = at(moon, 'm'), uT = at(plant, 't'), uAgain = at(plant, 'again'), uShade = at(paint, 'shade'), uLight = at(paint, 'light'), uPale = at(paint, 'pale');
     // The longer name is drawn a touch smaller, from the foot of the d. Everything that grows shares that.
     for (const p of [plant, paint, light]) {
         gl.useProgram(p);
@@ -349,7 +342,7 @@ function openingScene(gl, pictures, view) {
     gl.bindBuffer(gl.ARRAY_BUFFER, full);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW);
     const quad = gl.createBuffer(), q = new Float32Array(16), skyA = gl.getAttribLocation(sky, 'a');
-    const spots = new Map([moon, house, plant].map((p) => [p, [gl.getAttribLocation(p, 'a'), gl.getAttribLocation(p, 'u')]]));
+    const spots = new Map([moon, plant].map((p) => [p, [gl.getAttribLocation(p, 'a'), gl.getAttribLocation(p, 'u')]]));
     /** Four corners (left to right, top to bottom) and the piece of the picture each one shows. */
     const lay = (p, corners, piece) => {
         const [l, tp, r, b] = piece, uv = [l, tp, r, tp, l, b, r, b];
@@ -422,20 +415,6 @@ function openingScene(gl, pictures, view) {
         gl.useProgram(moon);
         gl.uniform3f(uMoon, FILLS[i] + (FILLS[i + 1] - FILLS[i]) * k, 0.12 + 0.73 * e + 0.15 * breath, (0.72 + 0.28 * e) * (1 + 0.07 * breath));
         lay(moon, [233, -5, 425, -5, 233, 187, 425, 187], [-54 / 84, -54 / 84, 138 / 84, 138 / 84]);
-        gl.useProgram(house);
-        for (const h of HOUSES) {
-            const d = ((h.start + t / h.seconds) % 1) * 24, n = Math.min(23, Math.floor(d)), z = d - n, A = h.path[n], B = h.path[n + 1], v = A.map((a, j) => a + (B[j] - a) * z), [x, y, size, solid] = v;
-            if (solid < 0.01)
-                continue;
-            const b = swing(t + h.off, h.bob), turn = ((-4 + 9 * b) * Math.PI) / 180, lift = -5 + 11 * b, trail = ((6 - 13 * swing(t, 5.5)) * Math.PI) / 180, col = h.art / 3;
-            gl.uniform1f(uHouse, solid);
-            const corners = (extra) => [[0, 0], [150, 0], [0, 150], [150, 150]].flatMap(([cx, cy]) => {
-                const rx = cx - 75, ry = cy - 74, ex = 75 + rx * Math.cos(extra) - ry * Math.sin(extra) - ry * extra * 0.5, ey = 74 + rx * Math.sin(extra) + ry * Math.cos(extra), px = ex - 75, py = ey - 60;
-                return [x + (px * Math.cos(turn) - py * Math.sin(turn)) * size, y + (-8 + lift + px * Math.sin(turn) + py * Math.cos(turn)) * size];
-            });
-            lay(house, corners(trail), [col, 0.5, col + 1 / 3, 1]);
-            lay(house, corners(0), [col, 0, col + 1 / 3, 0.5]);
-        }
         // When the name is whole, light runs up from the roots and through it; then again now and then, more slowly.
         const again = t < lights_1.WHOLE - 0.7 ? -9 : t < lights_1.WHOLE + 3 ? 1 + (t - lights_1.WHOLE + 0.7) * 2.6 : ((t - lights_1.WHOLE - 3) % AGAIN) * 1.5 - 1;
         gl.useProgram(plant);

@@ -95,8 +95,15 @@
     var t = ctx.currentTime;
     nodes.forEach(function (n) { try { n.start(t); } catch (e) {} });
     g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(0.06, t + 4);
+    g.gain.exponentialRampToValueAtTime(AIR, t + 4);
     S.amb = { g: g, nodes: nodes };
+  }
+  // The night air stays far under the voice, and goes down with it as each reading gets softer.
+  var AIR = 0.03, RING = 1.15; // each recording ends with this much quiet
+  function duck(turn, gain) {
+    var a = S.amb; if (!a || !S.ctx) return;
+    var t = S.ctx.currentTime, to = AIR * (turn === 'hear' ? 0.5 : turn === 'repeat' ? 0.65 : 1) * Math.max(0.4, gain);
+    try { a.g.gain.cancelScheduledValues(t); a.g.gain.setValueAtTime(Math.max(a.g.gain.value, 0.0001), t); a.g.gain.exponentialRampToValueAtTime(to, t + 0.6); } catch (e) {}
   }
   function stopAmbient(fadeSecs) {
     var a = S.amb; if (!a || !S.ctx) return; S.amb = null;
@@ -198,43 +205,6 @@
     return !!(c && c[key]);
   }
 
-  // ---------- device voice fallback ----------
-  function ss() { try { return (W.speechSynthesis && typeof W.SpeechSynthesisUtterance !== 'undefined') ? W.speechSynthesis : null; } catch (e) { return null; } }
-  function pickDeviceVoice(prefMale) {
-    var s = ss(); if (!s) return null;
-    var vs = []; try { vs = s.getVoices() || []; } catch (e) {}
-    var bad = /compact|novelty|bad news|bells|boing|bubbles|cellos|wobble|whisper|zarvox|trinoids|albert|jester|organ|superstar|ralph|fred|junior|kathy|princess|grandma|grandpa|eddy|flo|reed|rocko|sandy|shelley|good news|hysterical/i;
-    var femaleRe = /ava|zoe|allison|samantha|serena|karen|moira|tessa|fiona|aria|jenny|libby|sonia|emma|female|susan|victoria/i;
-    var maleRe = /daniel|evan|nathan|tom|alex|arthur|guy|ryan|davis|andrew|brian|christopher|male|aaron|oliver/i;
-    var best = null, bestS = -1e9;
-    vs.forEach(function (v) {
-      if (!/^en/i.test(v.lang)) return;
-      var n = v.name, sc = 0;
-      if (/natural|neural|premium|enhanced|siri|online/i.test(n)) sc += 50;
-      if ((prefMale ? maleRe : femaleRe).test(n)) sc += 20;
-      if (/^en[-_](US|GB|AU|IE|CA)/i.test(v.lang)) sc += 5;
-      if (bad.test(n)) sc -= 80;
-      if (v.localService) sc += 2;
-      if (sc > bestS) { bestS = sc; best = v; }
-    });
-    return best;
-  }
-  function speakDevice(text, gain, prefMale) {
-    var s = ss();
-    return new Promise(function (res) {
-      if (!s) { setTimeout(res, Math.max(1500, text.split(' ').length * 420)); return; }
-      var done = false, fin = function () { if (!done) { done = true; clearTimeout(t); res(); } };
-      var t = setTimeout(fin, (text.split(' ').length / 2.0) * 1000 / 0.82 + 4000);
-      try {
-        var u = new W.SpeechSynthesisUtterance(text);
-        u.rate = 0.82; u.pitch = prefMale ? 0.9 : 0.96; u.volume = Math.max(0.25, Math.min(1, gain));
-        var v = pickDeviceVoice(prefMale); if (v) u.voice = v;
-        u.onend = fin; u.onerror = fin;
-        s.speak(u);
-      } catch (e) { fin(); }
-    });
-  }
-
   // ---------- playback ----------
   var current = null;
   function wait(ms, h) { return new Promise(function (r) { var t = setTimeout(r, ms); h.timers.push(t); }); }
@@ -262,45 +232,56 @@
     var voice = o.voice || 'af_heart';
     var gain = o.gain == null ? 1 : o.gain;
     var gaps = o.gaps || [];
-    var male = voice.indexOf('am_') === 0 || voice.indexOf('bm_') === 0;
     var ctx = ensureCtx();
     if (ctx && ctx.state === 'suspended') { try { ctx.resume(); } catch (e) {} }
     if (o.ambient && ctx) { S.ambOn = true; startAmbient(); }
     var notify = function (fn, a) { if (!h.stopped && fn) { try { fn(a); } catch (e) {} } };
-    var useDevice = !ctx;
+    var failed = !ctx;
     (async function run() {
       // Make sure the whole reading can be voiced the same way before it starts.
       var bufs = [];
       // The recorded voice reads the whole statement or none of it, so two voices never mix.
-      var better = !useDevice && S.cfg && S.cfg.recorded && S.cfg.recorded[voice], recorded = false;
+      var better = !failed && S.cfg && S.cfg.recorded && S.cfg.recorded[voice], recorded = false;
       if (better) {
         await loadClips(better);
         if (h.stopped) return;
         if (texts.every(function (t) { return isInstant(t, better); })) { voice = better; recorded = true; }
       }
-      if (!useDevice) {
+      if (!failed) {
         var instant = texts.every(function (t) { return isInstant(t, voice); });
         if (!instant) notify(o.onWait, true);
         try {
           var limit = new Promise(function (_, rej) { var t = setTimeout(function () { rej(new Error('timeout')); }, o.timeout || 60000); h.timers.push(t); });
           var all = Promise.all(texts.map(function (t, i) { return getBuffer(t, voice, i < 2); }));
           bufs = await Promise.race([all, limit]);
-        } catch (e) { useDevice = true; }
+        } catch (e) { failed = true; }
         if (h.stopped) return;
         notify(o.onWait, false);
-        notify(o.onSource, useDevice ? 'device' : 'calm');
-      } else notify(o.onSource, 'device');
+      }
+      // The computer's own voice sounds like a machine, so it never reads. The words are there to be read slowly instead.
+      if (failed) { if (h.stopped) return; notify(o.onTrouble); if (current === h) current = null; return; }
       for (var i = 0; i < texts.length; i++) {
         if (h.stopped) return;
         notify(o.onLine, i);
-        if (useDevice) await speakDevice(texts[i], gain, male);
-        else await playBuffer(bufs[i], gain, h, recorded);
+        if (o.repeat) {
+          // Hear, then repeat: quiet long enough to say the phrase back at the same slow pace, with a moment to begin.
+          var said = Math.max(0.3, bufs[i].duration - (recorded ? RING : 0));
+          notify(o.onTurn, 'hear'); duck('hear', gain);
+          playBuffer(bufs[i], gain, h, recorded);
+          await wait(said * 1000, h);
+          if (h.stopped) return;
+          notify(o.onTurn, 'repeat'); duck('repeat', gain);
+          await wait(Math.max(2.05, said * 1.1 + 1) * 1000, h);
+          continue;
+        }
+        await playBuffer(bufs[i], gain, h, recorded);
         if (h.stopped) return;
         var gap = gaps[i] != null ? gaps[i] : (i < texts.length - 1 ? 650 : 0);
         if (recorded && gap) gap = Math.max(100, gap - 1000); // each recording ends with a second of quiet
         if (gap) await wait(gap, h);
       }
       if (h.stopped) return;
+      if (o.repeat) { notify(o.onTurn, ''); duck('', gain); }
       if (current === h) current = null;
       notify(o.onDone);
     })();
@@ -312,7 +293,6 @@
     h.timers.forEach(function (t) { clearTimeout(t); });
     var ctx = S.ctx;
     h.sources.forEach(function (s) { try { s.stop(ctx ? ctx.currentTime + 0.12 : 0); } catch (e) {} });
-    var s2 = ss(); if (s2) { try { if (s2.speaking || s2.pending) s2.cancel(); } catch (e) {} }
     if (current === h) current = null;
   }
   function stopCurrent() { if (current) stopHandle(current); }
