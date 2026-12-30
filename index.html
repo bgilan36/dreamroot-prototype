@@ -563,6 +563,7 @@ input.dr-range-day::-moz-range-thumb{background:#FFF8F2}
 <option value="course">Intro to DreamResolution</option>
 <option value="lesson">A lesson</option>
 <option value="rememberHome">Remember dreams · Home, night 2</option>
+<option value="rememberMorning">Remember dreams · Wake-up check-in</option>
 <option value="remember">Remember dreams · its ten lessons</option>
 <option value="rememberLesson">Remember dreams · a lesson</option>
 </optgroup>
@@ -1196,9 +1197,9 @@ input.dr-range-day::-moz-range-thumb{background:#FFF8F2}
 <span style="font-size: 13px; font-weight: 500; color: #F1E3B6;">Good morning · {{ nightShort }}</span>
 <span style="max-width: 200px; font-family: Outfit, system-ui, sans-serif; font-size: 21px; line-height: 1.2; color: #F1E3B6;">{{ amQuestion }}</span><span style="flex: 1;"></span>
 <div style="display: flex; gap: 7px;">
-<button type="button" onClick="{{ answerNo }}" style="height: 40px; padding: 0 15px; border-radius: 26px 23px 26px 22px / 23px 26px 22px 26px; border: none; background: #3B2934; color: #F1E3B6; font-size: 15px; font-weight: 600; cursor: pointer;">Not really</button>
-<button type="button" onClick="{{ answerLittle }}" style="height: 40px; padding: 0 15px; border-radius: 25px 22px 26px 22px / 22px 26px 23px 26px; border: none; background: #3B2934; color: #F1E3B6; font-size: 15px; font-weight: 600; cursor: pointer;">A little</button>
-<button type="button" onClick="{{ answerYes }}" style="height: 40px; padding: 0 15px; border-radius: 26px 23px 26px 22px / 23px 26px 22px 26px; border: none; background: #3B2934; color: #F1E3B6; font-size: 15px; font-weight: 600; cursor: pointer;">Yes</button>
+<sc-for list="{{ laAnswers }}" as="o" hint-placeholder-count="3">
+<button type="button" onClick="{{ o.pick }}" aria-label="{{ o.aria }}" style="min-width: 48px; height: 40px; padding: 0 15px; border-radius: 26px 23px 26px 22px / 23px 26px 22px 26px; border: none; background: #3B2934; color: #F1E3B6; font-size: 15px; font-weight: 600; cursor: pointer;">{{ o.label }}</button>
+</sc-for>
 </div>
 </div>
 </sc-if>
@@ -1218,26 +1219,34 @@ input.dr-range-day::-moz-range-thumb{background:#FFF8F2}
 <div class="dr-enter" style="min-height: var(--dr-s, 852px); box-sizing: border-box; padding-top: 62px; display: flex; flex-direction: column; color: #E6D6BC;">
 <div style="display: flex; padding: 0 20px;"><button type="button" onClick="{{ noteBack }}" aria-label="Back" style="width: 44px; height: 44px; flex: none; padding: 0; border-radius: 23px 20px 24px 20px / 20px 24px 21px 24px; display: flex; align-items: center; justify-content: center; background: rgba(241,227,182,0.09); border: 1px solid rgba(241,227,182,0.16); color: #E6D6BC; cursor: pointer;"><svg class="dr-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" stroke="none" style="stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;" aria-hidden="true"><path fill-rule="evenodd" d="M10.39 8.03Q9.88 8.46 9.27 8.95Q8.65 9.43 8.27 9.81Q7.88 10.19 7.80 10.30Q7.72 10.41 7.59 10.62Q7.46 10.83 7.31 11.25Q7.15 11.66 7.13 11.79Q7.11 11.92 7.12 11.99Q7.12 12.06 7.17 12.31Q7.22 12.55 7.30 12.79Q7.39 13.03 7.42 13.09Q7.45 13.15 7.59 13.36Q7.72 13.58 8.01 13.89Q8.30 14.21 8.77 14.60Q9.23 14.98 9.80 15.42Q10.37 15.85 10.74 16.16Q11.11 16.48 11.92 17.24Q12.74 18.00 13.93 18.85Q15.11 19.70 15.19 19.73Q15.26 19.76 15.33 19.77Q15.41 19.78 15.49 19.77Q15.57 19.76 15.64 19.73Q15.71 19.70 15.80 19.63Q15.88 19.55 15.92 19.48Q15.96 19.42 15.98 19.34Q16.00 19.27 15.99 19.15Q15.99 19.03 15.94 18.93Q15.88 18.83 14.92 17.71Q13.96 16.60 13.20 15.85Q12.44 15.10 11.99 14.71Q11.55 14.31 11.00 13.85Q10.45 13.40 10.10 13.09Q9.75 12.78 9.56 12.55Q9.37 12.33 9.32 12.25Q9.27 12.18 9.23 12.09Q9.20 12.00 9.26 11.84Q9.32 11.68 9.36 11.62Q9.41 11.56 9.73 11.23Q10.06 10.90 10.58 10.48Q11.11 10.06 11.69 9.55Q12.28 9.04 12.95 8.36Q13.62 7.68 14.67 6.43Q15.72 5.18 15.75 5.11Q15.78 5.03 15.79 4.95Q15.80 4.87 15.79 4.79Q15.78 4.71 15.72 4.60Q15.67 4.49 15.58 4.41Q15.49 4.32 15.37 4.29Q15.25 4.25 15.13 4.25Q15.01 4.26 14.90 4.32Q14.79 4.37 13.52 5.35Q12.26 6.32 11.58 6.96Q10.90 7.61 10.39 8.03Z"></path></svg></button></div>
 <div style="padding: 10px 24px 0; display: flex; flex-direction: column; gap: 14px;">
-<sc-if value="{{ noteSunrise }}" hint-placeholder-val="{{ true }}"><div style="align-self: center; margin-top: -26px;"><div aria-hidden="true" style="position: relative; width: 190px; height: 213px; flex: none; pointer-events: none;"><img src="fern/still-dawn-2.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block;"><canvas class="dr-fern" data-from="0.62" data-to="0.62" data-ms="0" data-sky="dawn" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .35s;"></canvas></div></div></sc-if>
+<sc-if value="{{ noteSunrise }}" hint-placeholder-val="{{ true }}"><div style="align-self: center; margin-top: -26px;"><div aria-hidden="true" style="position: relative; width: {{ noteSunW }}; height: {{ noteSunH }}; flex: none; pointer-events: none;"><img src="fern/still-dawn-2.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block;"><canvas class="dr-fern" data-from="0.62" data-to="0.62" data-ms="0" data-sky="dawn" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .35s;"></canvas></div></div></sc-if>
 <span style="font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 15px; font-weight: 500; line-height: 1.4; color: #BBA791;">{{ morningOf }}</span>
 <h1 style="margin: -8px 0 0; font-family: Outfit, system-ui, sans-serif; font-size: 32px; font-weight: 400; line-height: 1.14; letter-spacing: -0.4px; color: #F1E3B6;">{{ noteTitle }}</h1>
-<div role="radiogroup" aria-label="Do you feel any different?" style="display: flex; flex-wrap: wrap; gap: 8px;">
+<div role="radiogroup" aria-label="{{ noteAsk }}" style="display: flex; flex-wrap: wrap; gap: 8px;">
 <sc-for list="{{ noteAnswers }}" as="o" hint-placeholder-count="3">
 <button type="button" role="radio" aria-checked="{{ o.on }}" onClick="{{ o.pick }}" style="flex: 1 1 auto; height: 46px; padding: 0 12px; border-radius: 25px 20px 24px 21px / 20px 25px 21px 24px; border: 1px solid {{ o.line }}; background: {{ o.bg }}; box-shadow: {{ o.ring }}; color: {{ o.ink }}; font-size: 15px; font-weight: 600; white-space: nowrap; cursor: pointer;">{{ o.label }}</button>
 </sc-for>
 </div>
+<sc-if value="{{ noteSnippet }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 15px; line-height: 1.45; color: #BBA791;">Even a snippet counts.</p></sc-if>
+<sc-if value="{{ noteVividOn }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 10px;">
+<span style="font-size: 17px; line-height: 1.4; color: #E6D6BC;">{{ noteVividAsk }}</span>
+<div role="radiogroup" aria-label="How vivid and detailed" style="display: flex; flex-wrap: wrap; gap: 8px;">
+<sc-for list="{{ noteVivid }}" as="o" hint-placeholder-count="3">
+<button type="button" role="radio" aria-checked="{{ o.on }}" onClick="{{ o.pick }}" style="flex: 1 1 auto; height: 46px; padding: 0 12px; border-radius: 25px 20px 24px 21px / 20px 25px 21px 24px; border: 1px solid {{ o.line }}; background: {{ o.bg }}; box-shadow: {{ o.ring }}; color: {{ o.ink }}; font-size: 15px; font-weight: 600; white-space: nowrap; cursor: pointer;">{{ o.label }}</button>
+</sc-for>
+</div>
+</div></sc-if>
 <sc-if value="{{ noteWords }}" hint-placeholder-val="{{ true }}"><div style="border-radius: 20px 17px 19px 16px / 17px 20px 16px 19px; border: 1px solid rgba(241,227,182,0.2); background: rgba(241,227,182,0.07); display: flex; flex-direction: column;">
-<textarea class="dr-bare" id="dr-note" aria-label="What feels different" rows="3" value="{{ note }}" onChange="{{ onNote }}" placeholder="{{ notePh }}" style="width: 100%; box-sizing: border-box; padding: 14px 16px 4px; border: none; border-radius: 20px 17px 19px 16px / 17px 20px 16px 19px; background: transparent; color: #F1E3B6; font-size: 17px; line-height: 1.45; resize: none;"></textarea>
+<textarea class="dr-bare" id="dr-note" aria-label="{{ noteTitle }}" rows="1" value="{{ note }}" onChange="{{ onNote }}" placeholder="{{ notePh }}" style="width: 100%; box-sizing: border-box; padding: 14px 16px 4px; border: none; border-radius: 20px 17px 19px 16px / 17px 20px 16px 19px; background: transparent; color: #F1E3B6; font-size: 17px; line-height: 1.45; resize: none;"></textarea>
 <div style="padding: 0 6px 6px; display: flex; justify-content: flex-end;"><button type="button" onClick="{{ micNote.go }}" aria-label="{{ micNote.aria }}" style="position: relative; width: 44px; height: 44px; padding: 0; display: flex; align-items: center; justify-content: center; border: none; border-radius: 24px 20px 23px 20px / 20px 24px 20px 23px; background: {{ micNote.bg }}; color: {{ micNote.ink }}; font-size: 15px; font-weight: 600; cursor: pointer; transition: background 200ms;"><svg class="dr-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" stroke="none" style="flex: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;" aria-hidden="true"><path fill-rule="evenodd" d="M8.96 6.95Q9.03 8.01 9.00 9.07Q8.96 10.13 9.05 11.19Q9.15 12.26 9.90 12.92Q10.66 13.58 11.61 13.83Q12.56 14.09 13.48 13.58L14.41 13.07L14.72 12.07Q15.03 11.07 14.99 10.01Q14.95 8.95 15.03 7.89Q15.11 6.83 15.03 5.76L14.94 4.69L14.16 4.07Q13.37 3.46 12.40 3.22Q11.44 2.98 10.49 3.44L9.54 3.90L9.21 4.90Q8.88 5.89 8.96 6.95ZM4.51 10.43Q4.46 10.49 4.43 10.57Q4.40 10.64 4.39 10.72Q4.38 10.80 4.44 11.73Q4.49 12.66 4.55 13.19Q4.62 13.71 4.66 13.94Q4.70 14.17 4.75 14.34Q4.80 14.51 4.88 14.73Q4.96 14.96 5.06 15.17Q5.16 15.38 5.40 15.72Q5.65 16.05 5.80 16.23Q5.96 16.41 6.39 16.81Q6.83 17.21 7.31 17.56Q7.79 17.91 8.15 18.12Q8.52 18.34 8.68 18.41Q8.84 18.48 9.23 18.62Q9.63 18.77 9.86 18.82Q10.10 18.87 10.45 18.91Q10.80 18.96 10.91 18.96L11.02 18.97L11.00 19.48Q10.97 20.00 11.01 20.47Q11.05 20.93 11.11 21.19Q11.16 21.45 11.21 21.56Q11.26 21.68 11.38 21.86Q11.50 22.05 11.57 22.12Q11.64 22.19 11.68 22.21Q11.72 22.24 11.81 22.28Q11.90 22.31 11.99 22.33Q12.09 22.34 12.18 22.33Q12.28 22.31 12.33 22.30Q12.37 22.28 12.46 22.23Q12.54 22.19 12.61 22.12Q12.67 22.05 12.82 21.81Q12.96 21.56 12.98 21.51Q13.00 21.45 13.05 21.19Q13.10 20.93 13.13 20.47Q13.15 20.00 13.11 19.48L13.06 18.96L13.48 18.91Q13.90 18.85 14.13 18.80Q14.37 18.75 14.76 18.61Q15.16 18.46 15.38 18.36Q15.60 18.26 15.90 18.09Q16.21 17.91 16.70 17.58Q17.19 17.24 17.64 16.85Q18.09 16.45 18.24 16.27Q18.40 16.09 18.62 15.81Q18.84 15.53 18.87 15.48Q18.91 15.42 19.01 15.20Q19.11 14.99 19.26 14.59Q19.41 14.20 19.45 13.96Q19.49 13.73 19.54 13.14Q19.59 12.56 19.60 11.63Q19.61 10.71 19.57 10.59Q19.53 10.47 19.44 10.37Q19.36 10.28 19.25 10.22Q19.13 10.16 19.00 10.15Q18.88 10.15 18.79 10.17Q18.71 10.19 18.64 10.23Q18.56 10.28 18.50 10.34Q18.44 10.40 18.40 10.47Q18.36 10.54 18.07 11.61Q17.78 12.67 17.64 13.11Q17.49 13.55 17.31 13.95Q17.14 14.36 16.88 14.67Q16.62 14.99 16.27 15.29Q15.92 15.59 15.54 15.85Q15.16 16.10 14.88 16.26Q14.61 16.42 14.20 16.57Q13.80 16.73 13.70 16.75Q13.59 16.77 13.26 16.82Q12.92 16.86 12.28 16.89Q11.65 16.91 11.32 16.91Q11.00 16.91 10.68 16.87Q10.37 16.84 10.26 16.82Q10.15 16.80 9.87 16.71Q9.60 16.61 9.47 16.56Q9.33 16.50 9.05 16.35Q8.78 16.20 8.39 15.94Q8.00 15.69 7.65 15.38Q7.29 15.08 7.03 14.75Q6.77 14.43 6.66 14.17Q6.55 13.92 6.47 13.75Q6.39 13.59 6.20 12.97Q6.01 12.36 5.80 11.50Q5.59 10.64 5.55 10.57Q5.52 10.49 5.48 10.43Q5.43 10.37 5.36 10.32Q5.30 10.27 5.23 10.24Q5.15 10.21 5.07 10.20Q4.99 10.19 4.91 10.20Q4.84 10.21 4.76 10.24Q4.69 10.27 4.62 10.32Q4.56 10.37 4.51 10.43Z"></path></svg><span aria-live="polite" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;">{{ micNote.label }}</span></button></div>
 </div></sc-if>
-<sc-if value="{{ dreamHidden }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ showDreamField }}" style="align-self: flex-start; min-height: 44px; padding: 0; display: flex; align-items: center; gap: 10px; border: none; background: transparent; color: #E6D6BC; font-size: 16px; font-weight: 600; cursor: pointer;"><svg class="dr-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" stroke="none" style="flex: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;" aria-hidden="true"><path fill-rule="evenodd" d="M8.96 6.95Q9.03 8.01 9.00 9.07Q8.96 10.13 9.05 11.19Q9.15 12.26 9.90 12.92Q10.66 13.58 11.61 13.83Q12.56 14.09 13.48 13.58L14.41 13.07L14.72 12.07Q15.03 11.07 14.99 10.01Q14.95 8.95 15.03 7.89Q15.11 6.83 15.03 5.76L14.94 4.69L14.16 4.07Q13.37 3.46 12.40 3.22Q11.44 2.98 10.49 3.44L9.54 3.90L9.21 4.90Q8.88 5.89 8.96 6.95ZM4.51 10.43Q4.46 10.49 4.43 10.57Q4.40 10.64 4.39 10.72Q4.38 10.80 4.44 11.73Q4.49 12.66 4.55 13.19Q4.62 13.71 4.66 13.94Q4.70 14.17 4.75 14.34Q4.80 14.51 4.88 14.73Q4.96 14.96 5.06 15.17Q5.16 15.38 5.40 15.72Q5.65 16.05 5.80 16.23Q5.96 16.41 6.39 16.81Q6.83 17.21 7.31 17.56Q7.79 17.91 8.15 18.12Q8.52 18.34 8.68 18.41Q8.84 18.48 9.23 18.62Q9.63 18.77 9.86 18.82Q10.10 18.87 10.45 18.91Q10.80 18.96 10.91 18.96L11.02 18.97L11.00 19.48Q10.97 20.00 11.01 20.47Q11.05 20.93 11.11 21.19Q11.16 21.45 11.21 21.56Q11.26 21.68 11.38 21.86Q11.50 22.05 11.57 22.12Q11.64 22.19 11.68 22.21Q11.72 22.24 11.81 22.28Q11.90 22.31 11.99 22.33Q12.09 22.34 12.18 22.33Q12.28 22.31 12.33 22.30Q12.37 22.28 12.46 22.23Q12.54 22.19 12.61 22.12Q12.67 22.05 12.82 21.81Q12.96 21.56 12.98 21.51Q13.00 21.45 13.05 21.19Q13.10 20.93 13.13 20.47Q13.15 20.00 13.11 19.48L13.06 18.96L13.48 18.91Q13.90 18.85 14.13 18.80Q14.37 18.75 14.76 18.61Q15.16 18.46 15.38 18.36Q15.60 18.26 15.90 18.09Q16.21 17.91 16.70 17.58Q17.19 17.24 17.64 16.85Q18.09 16.45 18.24 16.27Q18.40 16.09 18.62 15.81Q18.84 15.53 18.87 15.48Q18.91 15.42 19.01 15.20Q19.11 14.99 19.26 14.59Q19.41 14.20 19.45 13.96Q19.49 13.73 19.54 13.14Q19.59 12.56 19.60 11.63Q19.61 10.71 19.57 10.59Q19.53 10.47 19.44 10.37Q19.36 10.28 19.25 10.22Q19.13 10.16 19.00 10.15Q18.88 10.15 18.79 10.17Q18.71 10.19 18.64 10.23Q18.56 10.28 18.50 10.34Q18.44 10.40 18.40 10.47Q18.36 10.54 18.07 11.61Q17.78 12.67 17.64 13.11Q17.49 13.55 17.31 13.95Q17.14 14.36 16.88 14.67Q16.62 14.99 16.27 15.29Q15.92 15.59 15.54 15.85Q15.16 16.10 14.88 16.26Q14.61 16.42 14.20 16.57Q13.80 16.73 13.70 16.75Q13.59 16.77 13.26 16.82Q12.92 16.86 12.28 16.89Q11.65 16.91 11.32 16.91Q11.00 16.91 10.68 16.87Q10.37 16.84 10.26 16.82Q10.15 16.80 9.87 16.71Q9.60 16.61 9.47 16.56Q9.33 16.50 9.05 16.35Q8.78 16.20 8.39 15.94Q8.00 15.69 7.65 15.38Q7.29 15.08 7.03 14.75Q6.77 14.43 6.66 14.17Q6.55 13.92 6.47 13.75Q6.39 13.59 6.20 12.97Q6.01 12.36 5.80 11.50Q5.59 10.64 5.55 10.57Q5.52 10.49 5.48 10.43Q5.43 10.37 5.36 10.32Q5.30 10.27 5.23 10.24Q5.15 10.21 5.07 10.20Q4.99 10.19 4.91 10.20Q4.84 10.21 4.76 10.24Q4.69 10.27 4.62 10.32Q4.56 10.37 4.51 10.43Z"></path></svg>Record a dream</button></sc-if>
-<sc-if value="{{ showDream }}" hint-placeholder-val="{{ false }}"><div class="dr-enter" style="display: flex; flex-direction: column; gap: 10px;">
-<span style="font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 15px; font-weight: 500; line-height: 1.4; color: #BBA791;">Your dream</span>
+<sc-if value="{{ noteDreamOn }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; gap: 10px;">
+<span style="font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 15px; font-weight: 500; line-height: 1.4; color: #BBA791;">Record a dream</span>
 <div style="border-radius: 19px 16px 20px 16px / 16px 20px 17px 20px; border: 1px solid rgba(241,227,182,0.2); background: rgba(241,227,182,0.07); display: flex; flex-direction: column;">
-<textarea class="dr-bare" id="dr-dream" aria-label="Your dream" rows="4" value="{{ dream }}" onChange="{{ onDream }}" placeholder="An image, a feeling, a fragment" style="width: 100%; box-sizing: border-box; padding: 14px 16px 4px; border: none; border-radius: 19px 16px 19px 17px / 16px 19px 17px 19px; background: transparent; color: #F1E3B6; font-size: 17px; line-height: 1.45; resize: none;"></textarea>
+<textarea class="dr-bare" id="dr-dream" aria-label="Your dream" rows="{{ noteDreamRows }}" value="{{ dream }}" onChange="{{ onDream }}" placeholder="An image, a feeling, a fragment" style="width: 100%; box-sizing: border-box; padding: 14px 16px 4px; border: none; border-radius: 19px 16px 19px 17px / 16px 19px 17px 19px; background: transparent; color: #F1E3B6; font-size: 17px; line-height: 1.45; resize: none;"></textarea>
 <div style="padding: 0 6px 6px; display: flex; justify-content: flex-end;"><button type="button" onClick="{{ micDream.go }}" aria-label="{{ micDream.aria }}" style="position: relative; width: 44px; height: 44px; padding: 0; display: flex; align-items: center; justify-content: center; border: none; border-radius: 24px 20px 24px 21px / 20px 23px 20px 24px; background: {{ micDream.bg }}; color: {{ micDream.ink }}; font-size: 15px; font-weight: 600; cursor: pointer; transition: background 200ms;"><svg class="dr-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" stroke="none" style="flex: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;" aria-hidden="true"><path fill-rule="evenodd" d="M8.96 6.95Q9.03 8.01 9.00 9.07Q8.96 10.13 9.05 11.19Q9.15 12.26 9.90 12.92Q10.66 13.58 11.61 13.83Q12.56 14.09 13.48 13.58L14.41 13.07L14.72 12.07Q15.03 11.07 14.99 10.01Q14.95 8.95 15.03 7.89Q15.11 6.83 15.03 5.76L14.94 4.69L14.16 4.07Q13.37 3.46 12.40 3.22Q11.44 2.98 10.49 3.44L9.54 3.90L9.21 4.90Q8.88 5.89 8.96 6.95ZM4.51 10.43Q4.46 10.49 4.43 10.57Q4.40 10.64 4.39 10.72Q4.38 10.80 4.44 11.73Q4.49 12.66 4.55 13.19Q4.62 13.71 4.66 13.94Q4.70 14.17 4.75 14.34Q4.80 14.51 4.88 14.73Q4.96 14.96 5.06 15.17Q5.16 15.38 5.40 15.72Q5.65 16.05 5.80 16.23Q5.96 16.41 6.39 16.81Q6.83 17.21 7.31 17.56Q7.79 17.91 8.15 18.12Q8.52 18.34 8.68 18.41Q8.84 18.48 9.23 18.62Q9.63 18.77 9.86 18.82Q10.10 18.87 10.45 18.91Q10.80 18.96 10.91 18.96L11.02 18.97L11.00 19.48Q10.97 20.00 11.01 20.47Q11.05 20.93 11.11 21.19Q11.16 21.45 11.21 21.56Q11.26 21.68 11.38 21.86Q11.50 22.05 11.57 22.12Q11.64 22.19 11.68 22.21Q11.72 22.24 11.81 22.28Q11.90 22.31 11.99 22.33Q12.09 22.34 12.18 22.33Q12.28 22.31 12.33 22.30Q12.37 22.28 12.46 22.23Q12.54 22.19 12.61 22.12Q12.67 22.05 12.82 21.81Q12.96 21.56 12.98 21.51Q13.00 21.45 13.05 21.19Q13.10 20.93 13.13 20.47Q13.15 20.00 13.11 19.48L13.06 18.96L13.48 18.91Q13.90 18.85 14.13 18.80Q14.37 18.75 14.76 18.61Q15.16 18.46 15.38 18.36Q15.60 18.26 15.90 18.09Q16.21 17.91 16.70 17.58Q17.19 17.24 17.64 16.85Q18.09 16.45 18.24 16.27Q18.40 16.09 18.62 15.81Q18.84 15.53 18.87 15.48Q18.91 15.42 19.01 15.20Q19.11 14.99 19.26 14.59Q19.41 14.20 19.45 13.96Q19.49 13.73 19.54 13.14Q19.59 12.56 19.60 11.63Q19.61 10.71 19.57 10.59Q19.53 10.47 19.44 10.37Q19.36 10.28 19.25 10.22Q19.13 10.16 19.00 10.15Q18.88 10.15 18.79 10.17Q18.71 10.19 18.64 10.23Q18.56 10.28 18.50 10.34Q18.44 10.40 18.40 10.47Q18.36 10.54 18.07 11.61Q17.78 12.67 17.64 13.11Q17.49 13.55 17.31 13.95Q17.14 14.36 16.88 14.67Q16.62 14.99 16.27 15.29Q15.92 15.59 15.54 15.85Q15.16 16.10 14.88 16.26Q14.61 16.42 14.20 16.57Q13.80 16.73 13.70 16.75Q13.59 16.77 13.26 16.82Q12.92 16.86 12.28 16.89Q11.65 16.91 11.32 16.91Q11.00 16.91 10.68 16.87Q10.37 16.84 10.26 16.82Q10.15 16.80 9.87 16.71Q9.60 16.61 9.47 16.56Q9.33 16.50 9.05 16.35Q8.78 16.20 8.39 15.94Q8.00 15.69 7.65 15.38Q7.29 15.08 7.03 14.75Q6.77 14.43 6.66 14.17Q6.55 13.92 6.47 13.75Q6.39 13.59 6.20 12.97Q6.01 12.36 5.80 11.50Q5.59 10.64 5.55 10.57Q5.52 10.49 5.48 10.43Q5.43 10.37 5.36 10.32Q5.30 10.27 5.23 10.24Q5.15 10.21 5.07 10.20Q4.99 10.19 4.91 10.20Q4.84 10.21 4.76 10.24Q4.69 10.27 4.62 10.32Q4.56 10.37 4.51 10.43Z"></path></svg><span aria-live="polite" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;">{{ micDream.label }}</span></button></div>
 </div>
-<p style="margin: 0; font-size: 15px; line-height: 1.45; color: #BBA791;">Work with dreams inwardly. Don’t always act on them in waking life. <button type="button" onClick="{{ toHard }}" style="padding: 0; border: none; background: transparent; color: #D08A78; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer;">If it was hard, find support.</button></p>
+<sc-if value="{{ noteDreamed }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 15px; line-height: 1.45; color: #BBA791;">Work with dreams inwardly. Don’t always act on them in waking life. <button type="button" onClick="{{ toHard }}" style="padding: 0; border: none; background: transparent; color: #D08A78; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer;">If it was hard, find support.</button></p></sc-if>
 </div></sc-if>
 </div>
 <div style="position: sticky; bottom: 0; margin-top: auto; padding: 24px 24px 34px; display: flex; flex-direction: column; background: linear-gradient(to top, #261A21 72%, rgba(38,26,33,0));">
@@ -1482,7 +1491,7 @@ input.dr-range-day::-moz-range-thumb{background:#FFF8F2}
 </sc-for>
 </sc-if>
 <sc-if value="{{ noNotes }}" hint-placeholder-val="{{ true }}">
-<p style="margin: 0; font-size: 15px; line-height: 1.45; color: #A08D7E;">What you notice each morning collects here.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.45; color: #A08D7E;">{{ mornEmpty }}</p>
 </sc-if>
 </div>
 </sc-if>
@@ -1642,13 +1651,13 @@ input.dr-range-day::-moz-range-thumb{background:#FFF8F2}
 </sc-for>
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;">
 <div style="padding: 16px; border-radius: 24px 21px 23px 20px / 21px 24px 20px 23px; background: rgba(255,255,255,0.6); border: 1px solid rgba(107,81,92,0.14); display: flex; flex-direction: column; gap: 6px;"><span style="font-size: 15px; color: #6B515C;">Nights practiced</span><span style="font-family: Outfit, system-ui, sans-serif; font-size: 28px; color: #2A1A22;">{{ practicedLine }}</span></div>
-<div style="padding: 16px; border-radius: 23px 20px 24px 21px / 20px 23px 21px 24px; background: rgba(255,255,255,0.6); border: 1px solid rgba(107,81,92,0.14); display: flex; flex-direction: column; gap: 6px;"><span style="font-size: 15px; color: #6B515C;">Mornings you noticed a shift</span><span style="font-family: Outfit, system-ui, sans-serif; font-size: 28px; color: #2A1A22;">{{ noticedCount }}</span></div>
+<div style="padding: 16px; border-radius: 23px 20px 24px 21px / 20px 23px 21px 24px; background: rgba(255,255,255,0.6); border: 1px solid rgba(107,81,92,0.14); display: flex; flex-direction: column; gap: 6px;"><span style="font-size: 15px; color: #6B515C;">{{ noticedLabel }}</span><span style="font-family: Outfit, system-ui, sans-serif; font-size: 28px; color: #2A1A22;">{{ noticedCount }}</span></div>
 </div>
 <div style="padding: 16px; border-radius: 23px 21px 24px 21px / 21px 23px 21px 24px; background: rgba(255,255,255,0.6); border: 1px solid rgba(107,81,92,0.14); display: flex; flex-direction: column; gap: 6px;">
 <span style="font-size: 15px; color: #6B515C;">{{ noticedHead }}</span>
 <p style="margin: 0; font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 19px; line-height: 1.5; color: #2A1A22;">{{ noticedQuote }}</p>
 </div>
-<p style="margin: 0; font-size: 15px; line-height: 1.45; color: #6B515C;">These are your own ratings. They show how you feel, not what caused it.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.45; color: #6B515C;">{{ ratingsNote }}</p>
 </div>
 <div style="position: sticky; bottom: 0; margin-top: auto; padding: 28px 24px 40px; display: flex; flex-direction: column; background: linear-gradient(to top, #F7EAE4 72%, rgba(247,234,228,0));">
 <button type="button" onClick="{{ revealNext }}" style="height: 56px; border: none; border-radius: 30px 27px 31px 26px / 27px 30px 26px 31px; background: #9A4740; color: #FFF8F2; font-size: 17px; font-weight: 600; cursor: pointer;">Continue</button>
@@ -2233,7 +2242,7 @@ class Component extends DCLogic {
       laOpen: false, playedTonight: false, startedTonight: false, daytime: false, aSpan: null, aWait: false, aSrc: '',
       saved: [], nextId: 1, today: 0, wrapUp: false, renew: '', renewFrom: 0,
       island: 'compact', islandPhase: 'bed', lockPhase: 'bed',
-      mPhase: 'ask', mAnswer: '', backfillDone: false,
+      mPhase: 'ask', mAnswer: '', mCount: null, mVivid: 0, backfillDone: false,
       note: '', dream: '', showDream: false, speaking: '',
       am: null, dreams: [], nextDream: 1, dreamTab: 'all', dEdit: null, lastNight: null, run: 0, nextRun: 1,
       weekly: {}, notes: [],
@@ -2401,7 +2410,7 @@ class Component extends DCLogic {
   themes() {
     return {
       all: { label: 'All of my feelings', verb: 'express', feel: '', goal: '' },
-      recall: { label: 'Remember dreams', verb: 'resolve', feel: 'disconnection from my dream life', goal: 'my natural dream recall', rates: { p1: 'Right now, how connected do you feel to your dreams?', min1: 'Not at all', max1: 'Deeply', t1: 'How connected you feel to your dreams', c1: 'Connection ', g1: 1, p2: 'How often do you remember your dreams?', min2: 'Never', max2: 'Every morning', t2: 'How often you remember your dreams', c2: 'Recall ' }, fixed: 'I will remember my dreams and reconnect with my dreaming mind.' },
+      recall: { label: 'Remember dreams', verb: 'resolve', feel: 'disconnection from my dream life', goal: 'my natural dream recall', rates: { p1: 'How often do you remember your dreams?', min1: 'Never', max1: 'Every morning', t1: 'How often you remember your dreams', c1: 'Recall ', g1: 1, p2: 'When you do, how vivid and detailed are they?', min2: 'A faint trace', max2: 'Vivid and full', t2: 'How vivid and detailed your dreams are', c2: 'Vividness ' }, fixed: 'I will remember my dreams and reconnect with my dreaming mind.' },
       grief: { label: 'Grief', verb: 'express', feel: 'grief', goal: 'my natural vitality' },
       depression: { label: 'Depression', verb: 'resolve', feel: 'depression', goal: 'my natural vitality' },
       anxiety: { label: 'Anxiety', verb: 'resolve', feel: 'anxiety', goal: 'my natural vitality' },
@@ -2939,7 +2948,7 @@ class Component extends DCLogic {
       { day: 27, answer: 'A little', text: 'Steadier. Thought of her and smiled.' }
     ];
     const st = this.state;
-    const base = { rememberRead: [], opts: false, tweak: false, sown: false, adjust: false, kept: '', banner: '', unlocking: false, speaking: '', breathing: false, privacyMsg: '', sheet: '', alert: false, tts: false, ttsSpan: null, ttsWait: false, holding: false, island: 'compact', islandPhase: 'bed', lockPhase: 'bed', mPhase: 'ask', mAnswer: '', backfillDone: false, reads: 0, note: '', dream: '', showDream: false, noteDay: 0, noteNew: false, noteFrom: '', dawnGrow: false, reh: 0, aOn: false, aPaused: false, lockDim: false, selMoon: 0, laOpen: false, playedTonight: false, startedTonight: false, daytime: false, aSpan: null, aWait: false, aSrc: '', previewing: '', program: true, timesSet: true, draft: { k: '', ask: '', edit: null }, planted: null, seedDone: false, pendingSeed: false, lastSeed: null, seedLog: [], seedResult: '', am: null, dreams: [], nextDream: 50, dreamTab: 'all', dEdit: null, lastNight: null, run: 1, nextRun: 200, log: [], lessonsRead: [0, 1], saved: [], nextId: 1, today: 80, wrapUp: false, renew: '', renewFrom: 0, renewPick: '', endReason: '', after: {}, qMode: 'before' };
+    const base = { rememberRead: [], opts: false, tweak: false, sown: false, adjust: false, kept: '', banner: '', unlocking: false, speaking: '', breathing: false, privacyMsg: '', sheet: '', alert: false, tts: false, ttsSpan: null, ttsWait: false, holding: false, island: 'compact', islandPhase: 'bed', lockPhase: 'bed', mPhase: 'ask', mAnswer: '', mCount: null, mVivid: 0, backfillDone: false, reads: 0, note: '', dream: '', showDream: false, noteDay: 0, noteNew: false, noteFrom: '', dawnGrow: false, reh: 0, aOn: false, aPaused: false, lockDim: false, selMoon: 0, laOpen: false, playedTonight: false, startedTonight: false, daytime: false, aSpan: null, aWait: false, aSrc: '', previewing: '', program: true, timesSet: true, draft: { k: '', ask: '', edit: null }, planted: null, seedDone: false, pendingSeed: false, lastSeed: null, seedLog: [], seedResult: '', am: null, dreams: [], nextDream: 50, dreamTab: 'all', dEdit: null, lastNight: null, run: 1, nextRun: 200, log: [], lessonsRead: [0, 1], saved: [], nextId: 1, today: 80, wrapUp: false, renew: '', renewFrom: 0, renewPick: '', endReason: '', after: {}, qMode: 'before' };
     if (!st.setupDone) {
       Object.assign(base, { setupDone: true, adult: true, notifAllowed: true, liveOn: true, door: 'know', before: { w1: 2, w2: 2, w3: 1, w4: 1, w5: 2, sleep: 5, recall: 1 }, rate1: 7, rate2: 3 });
     }
@@ -3002,6 +3011,7 @@ class Component extends DCLogic {
     else if (v === 'finishedHarder') extra = Object.assign({}, full, { screen: 'next', notes: sample, qMode: 'after', gave: false, rate1: 6, rate2: 4, rate1After: 8, rate2After: 3, globalChange: 1 });
     else if (v === 'homeLesson') extra = Object.assign({}, twelve, { screen: 'home', dreams: twoDreams, lessonsRead: [0, 1, 2, 3], daytime: true });
     else if (v === 'rememberHome') extra = Object.assign({}, twelve, words('recall'), { screen: 'home', lessonsRead: [], rememberRead: [0], night: 2, practiced: fill(1), log: logOfNights(1, []), notes: [], daytime: true });
+    else if (v === 'rememberMorning') extra = Object.assign({}, twelve, words('recall'), { screen: 'morningLock', lessonsRead: [], rememberRead: [0], night: 2, practiced: fill(2), log: logOfNights(1, []), notes: [{ day: 1, answer: 'Yes', text: '', dreams: 1, vivid: 1 }] });
     else if (v === 'remember') extra = Object.assign({}, twelve, words('recall'), { screen: 'course', dreams: twoDreams, lessonsRead: [], rememberRead: [0, 1, 2, 3], night: 30, practiced: fill(29), log: logOfNights(29, []) });
     else if (v === 'rememberLesson') extra = Object.assign({}, twelve, words('recall'), { screen: 'lesson', dreams: twoDreams, lessonsRead: [], rememberRead: [], lessonOpen: 0, lessonBack: 'course' });
     else if (v === 'course') extra = Object.assign({}, twelve, { screen: 'course', dreams: twoDreams, lessonsRead: [0, 1, 2, 3] });
@@ -3099,10 +3109,10 @@ class Component extends DCLogic {
 
     // Themes
     const TH = this.themes();
-    // Two kinds of 30-day program in one list, so nobody chooses a kind first. A dream practice teaches a skill; DreamResolution brings dreams one thing to work on.
+    // Two kinds of 30-day program in one list, so nobody chooses a kind first. A dream practice teaches a skill; DreamResolution brings dreams one thing to work on, and comes first for now because it is what the app began with.
     const CATS = [
-      { title: 'Dream practices', line: 'Reconnect with your dreams.', groups: [['', ['recall']]] },
       { title: 'DreamResolution', info: true, line: 'Fall asleep with one clear intention and let your dreams work on it, even if you don’t remember your dreams.', groups: [['Healing', ['grief', 'depression', 'anxiety', 'stress', 'anger', 'relationship', 'physical', 'all']], ['Work on something', ['esteem', 'block', 'problem']], ['In your own words', ['other']]] },
+      { title: 'Dream practices', line: 'Reconnect with your dreams.', groups: [['', ['recall']]] },
     ];
     const toBottom = () => { setTimeout(() => { const el = self._scrollEl; if (el) { try { el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' }); } catch (e) { el.scrollTop = el.scrollHeight; } } }, 80); };
     const chipLook = (sel) => ({ selected: sel, bg: sel ? 'rgba(235,215,158,0.20)' : N.glass, border: sel ? '1.5px solid ' + N.accent : '1px solid ' + N.line, color: sel ? '#F1E3B6' : '#BBA791' });
@@ -3439,7 +3449,7 @@ class Component extends DCLogic {
       const doneTonight = !!lit[day - 1];
       const log = (s.log || []).concat([doneTonight ? 1 : 0]);
       const tag = self.nightTag(Object.assign({}, s, { practiced: lit }));
-      const tidy = { practiced: lit, log: log, am: am ? Object.assign({}, am, { back: false, night: day }) : null, note: '', dream: '', showDream: false, mAnswer: '', speaking: '', unlocking: false, mPhase: 'ask', backfillDone: false, startedTonight: false, daytime: true };
+      const tidy = { practiced: lit, log: log, am: am ? Object.assign({}, am, { back: false, night: day }) : null, note: '', dream: '', showDream: false, mAnswer: '', mCount: null, mVivid: 0, speaking: '', unlocking: false, mPhase: 'ask', backfillDone: false, startedTonight: false, daytime: true };
       if (doneTonight && day >= 30) {
         self.setState(Object.assign(tidy, am ? { screen: 'home', wrapUp: true, selMoon: 0, today: s.today + 1, lastNight: Object.assign(tag, { today: s.today + 1 }) } : { screen: 'day30Invite', lastNight: Object.assign(tag, { today: s.today }) }));
         return;
@@ -3501,17 +3511,22 @@ class Component extends DCLogic {
     const seedOver = (entryResult, dreamText) => {
       const tag = Object.assign(self.nightTag(s), { today: s.today + 1 });
       const entry = Object.assign({}, s.planted, { label: self.seedLabel(s.planted), text: self.seedParts(s.planted).statement, result: entryResult, felt: s.mAnswer, note: s.note.trim() });
-      return Object.assign({ today: s.today + 1, seedLog: s.seedLog.filter((x) => x.text !== entry.text).concat([entry]), lastSeed: entry, lastNight: tag, planted: null, seedDone: false, am: null, note: '', dream: '', showDream: false, mAnswer: '', speaking: '', playedTonight: false, reads: 0, lockPhase: 'bed', islandPhase: 'bed', mPhase: 'ask', backfillDone: false, selMoon: 0 }, self.withDream(s, dreamText, tag, s.today + 1));
+      return Object.assign({ today: s.today + 1, seedLog: s.seedLog.filter((x) => x.text !== entry.text).concat([entry]), lastSeed: entry, lastNight: tag, planted: null, seedDone: false, am: null, note: '', dream: '', showDream: false, mAnswer: '', mCount: null, mVivid: 0, speaking: '', playedTonight: false, reads: 0, lockPhase: 'bed', islandPhase: 'bed', mPhase: 'ask', backfillDone: false, selMoon: 0 }, self.withDream(s, dreamText, tag, s.today + 1));
     };
 
     // Moons
     const noteFor = (n) => s.notes.filter((x) => x.day === n).slice(-1)[0];
     // One morning, one entry. Answering again, or adding words later, changes it.
     const FELT = { 'Not really': 'No different', 'A little': 'A little different', 'Yes': 'Different' };
-    const fileNote = (n, answer, text) => s.notes.filter((x) => x.day !== n).concat([{ day: n, answer: answer, text: text }]).sort((a, b) => a.day - b.day);
+    const fileNote = (n, answer, text, more) => s.notes.filter((x) => x.day !== n).concat([Object.assign({ day: n, answer: answer, text: text }, more || {})]).sort((a, b) => a.day - b.day);
+    // Remember dreams is about recall, so its mornings count dreams and ask how vivid the clearest one was.
+    const recallOn = programOn && s.theme === 'recall';
+    const VIVID = ['', 'A fragment', 'Some detail', 'Vivid'], COUNTS = ['None', '1', '2', '3 or more'];
+    const recalled = (n, count, vivid, text) => fileNote(n, count ? 'Yes' : 'Not really', text || '', { dreams: count, vivid: count ? vivid || 0 : 0 });
+    const saidBack = (n) => n.dreams == null ? FELT[n.answer] : ['No dreams', '1 dream', '2 dreams', '3 or more dreams'][n.dreams];
     const lastN = s.lastNight && s.lastNight.today === s.today && s.lastNight.kind === 'program' ? s.lastNight.night : 0;
-    const clearNote = { note: '', dream: '', showDream: false, mAnswer: '', speaking: '', noteDay: 0, noteNew: false, noteFrom: '' };
-    const openNote = (n) => { const was = noteFor(n) || {}; self.setState(Object.assign({}, clearNote, { screen: 'note', noteDay: n, noteFrom: 'home', mAnswer: was.answer || '', note: was.text || '', selMoon: 0 })); };
+    const clearNote = { note: '', dream: '', showDream: false, mAnswer: '', mCount: null, mVivid: 0, speaking: '', noteDay: 0, noteNew: false, noteFrom: '' };
+    const openNote = (n) => { const was = noteFor(n) || {}; self.setState(Object.assign({}, clearNote, { screen: 'note', noteDay: n, noteFrom: 'home', mAnswer: was.answer || '', mCount: was.dreams == null ? null : was.dreams, mVivid: was.vivid || 0, note: was.text || '', selMoon: 0 })); };
     // A first answer ends with the fern at sunrise, then Home.
     const thank = (then) => { self.setState({ dawnGrow: true }); setTimeout(() => { if (!self.state.dawnGrow) return; self.setState({ dawnGrow: false }); then(); }, 3300); };
     const nightOver = !!s.practiced[day - 1] || on.morningLock || on.note || on.morningDone || on.hard || on.day30Invite || s.wrapUp;
@@ -3563,12 +3578,12 @@ class Component extends DCLogic {
     if (s.selMoon) {
       const n = s.selMoon;
       const nn = noteFor(n);
-      if (s.practiced[n - 1]) { selHead = 'Night ' + n + ' · done'; selBody = nn ? FELT[nn.answer] + (n === lastN && s.daytime ? ' this morning' : ' that morning') + (nn.text ? '. “' + nn.text + '”' : '') : 'No morning note. Setting your intention is enough.'; }
+      if (s.practiced[n - 1]) { selHead = 'Night ' + n + ' · done'; selBody = nn ? saidBack(nn) + (n === lastN && s.daytime ? ' this morning' : ' that morning') + (nn.vivid ? '. ' + VIVID[nn.vivid] : '') + (nn.text ? '. “' + nn.text + '”' : '') : 'No morning note. Setting your intention is enough.'; }
       else if (n === day) { selHead = 'Night ' + n + ' · tonight'; selBody = 'Your statement arrives at ' + fmt(s.bedtime) + '.'; }
       else { selHead = 'Night ' + n + ' · still ahead'; selBody = 'This night is waiting for you.'; }
     }
     const selDreams = s.selMoon ? s.dreams.filter((d) => d.kind === 'program' && d.run === s.run && d.night === s.selMoon).map((d) => d.text).join(' ') : '';
-    const recentNotes = s.notes.filter((n) => n.text).slice(-3).reverse().map((n) => ({ head: 'Morning ' + n.day + ' · ' + FELT[n.answer], text: n.text }));
+    const recentNotes = s.notes.filter((n) => n.text || n.dreams).slice(-3).reverse().map((n) => ({ head: 'Morning ' + n.day + ' · ' + saidBack(n), text: n.text || VIVID[n.vivid || 0] })).filter((n) => n.text);
 
     // Reveal
     const whoScore = (a) => ['w1', 'w2', 'w3', 'w4', 'w5'].reduce((sum, k) => sum + (a[k] != null ? a[k] : 0), 0) * 4;
@@ -3709,14 +3724,19 @@ class Component extends DCLogic {
       fresh: { title: 'A new focus', sub: 'Start 30 nights on something else.', act: endTo({ screen: 'renew', renewFrom: s.nextId, renewPick: 'new', qMode: 'before' }) },
       seed: { title: 'A dream for a single night', sub: 'Single-night dream intentions are now open. Choose your own adventure each night.', act: () => { self.unlockAudio(); self.leaveProgram('done', { screen: 'seedPick', draft: { k: '', ask: '', edit: null } }); } }
     };
-    const REC = {
+    const REC = (s.theme === 'recall' ? {
+      harder: ['rest', 'Recall comes and goes, with how well you sleep and even with the seasons. Rest, and begin again whenever you like.'],
+      eased: ['fresh', 'Dreams come back to you most mornings now. You could ask something of them.'],
+      moving: ['keep', 'More of your dreams are coming back. Another 30 nights gives that time to grow.'],
+      same: ['refine', 'Not much changed this time. That’s common, and it’s useful to know. New words for the same focus are a good next try.']
+    } : {
       harder: ['rest', 'This month felt harder. That happens, and it’s worth resting before anything else. If it feels heavy, there’s support below.'],
       eased: ['rest', 'This seems to have eased a lot. You don’t need to keep working on it. Rest, or choose something new when you’re ready.'],
       moving: ['keep', 'Things are moving. A second round on the same focus often takes it further.'],
       same: ['refine', 'Not much changed this time. That’s common, and it’s useful to know. New words for the same focus are a good next try.']
-    }[outcome];
+    })[outcome];
     const recKey = REC[0];
-    const nextRec = Object.assign({ why: REC[1], button: recKey === 'rest' ? 'Rest for now' : recKey === 'keep' ? 'Begin another 30 nights' : 'Find new words' }, NEXT[recKey]);
+    const nextRec = Object.assign({ why: REC[1], button: recKey === 'rest' ? 'Rest for now' : recKey === 'keep' ? 'Begin another 30 nights' : recKey === 'fresh' ? 'Choose a new focus' : 'Find new words' }, NEXT[recKey]);
     const nextOthers = ['keep', 'refine', 'fresh', 'seed', 'rest'].filter((k) => k !== recKey).map((k, n) => Object.assign({ rule: n ? '1px solid rgba(107,81,92,0.14)' : 'none' }, NEXT[k]));
     const openRenew = (r) => { self.stopSpeech(); self.setState({ screen: 'renew', renew: '', renewPick: '', renewFrom: r.id, qMode: 'before' }); };
     const daysLeft = pausedRec ? 7 - self.daysSince(pausedRec) : 0;
@@ -4172,15 +4192,18 @@ class Component extends DCLogic {
       thanksShort: 'See you tonight.', thanksSub: s.practiced[day - 1] || s.startedTonight ? 'Night ' + day + ' is marked off. See you tonight.' : 'Night ' + day + ' will be here tonight.',
       backfillYes: () => self.faceThen(() => self.setState(Object.assign({ backfillDone: true }, self.doneUpd(self.state)))),
       backfillNo: () => self.faceThen(() => self.setState({ backfillDone: true })),
-      // "Not really" is finished on the card. The others open the page to say more, with the answer already kept.
-      answerNo: () => self.faceThen(() => self.setState(Object.assign({ mPhase: 'thanks', mAnswer: 'Not really' }, seedOn ? {} : { notes: fileNote(day, 'Not really', '') }))),
-      answerLittle: () => self.faceThen(() => self.setState(Object.assign({}, clearNote, seedOn ? { screen: 'seedNote', mAnswer: 'A little', seedResult: 'some' } : { screen: 'note', noteDay: day, noteNew: true, noteFrom: 'lock', mAnswer: 'A little', notes: fileNote(day, 'A little', '') }))),
-      answerYes: () => self.faceThen(() => self.setState(Object.assign({}, clearNote, seedOn ? { screen: 'seedNote', mAnswer: 'Yes', seedResult: 'yes' } : { screen: 'note', noteDay: day, noteNew: true, noteFrom: 'lock', mAnswer: 'Yes', notes: fileNote(day, 'Yes', '') }))),
+      // An answer with nothing behind it is finished on the card. The others open the page to say more, with the answer already kept.
+      laAnswers: (seedOn || !recallOn ? ['Not really', 'A little', 'Yes'].map((a) => ({ label: a, aria: a, pick: () => self.faceThen(() => self.setState(a === 'Not really'
+        ? Object.assign({ mPhase: 'thanks', mAnswer: a }, seedOn ? {} : { notes: fileNote(day, a, '') })
+        : Object.assign({}, clearNote, seedOn ? { screen: 'seedNote', mAnswer: a, seedResult: a === 'Yes' ? 'yes' : 'some' } : { screen: 'note', noteDay: day, noteNew: true, noteFrom: 'lock', mAnswer: a, notes: fileNote(day, a, '') }))) }))
+        : ['None', '1', '2', '3+'].map((l, c) => ({ label: l, aria: c ? COUNTS[c] + (c === 1 ? ' dream' : ' dreams') : 'None', pick: () => self.faceThen(() => self.setState(c
+          ? Object.assign({}, clearNote, { screen: 'note', noteDay: day, noteNew: true, noteFrom: 'lock', mAnswer: 'Yes', mCount: c, notes: recalled(day, c) })
+          : { mPhase: 'thanks', mAnswer: 'Not really', notes: recalled(day, 0) })) }))),
       openAppMorning: () => { if (seedOn) self.setState(Object.assign({ screen: 'home', daytime: true }, seedOver('no', ''))); else nextNight(null); },
       laOpen2: s.mPhase === 'ask',
       openHome: () => self.faceThen(() => {
         const am2 = { back: needBackfill, feel: true, dream: true, night: day };
-        if (seedOn || needBackfill) self.setState({ screen: 'home', am: am2, note: '', dream: '', showDream: false, mAnswer: '', seedResult: '', speaking: '', selMoon: 0 });
+        if (seedOn || needBackfill) self.setState({ screen: 'home', am: am2, note: '', dream: '', showDream: false, mAnswer: '', mCount: null, mVivid: 0, seedResult: '', speaking: '', selMoon: 0 });
         else nextNight(am2);
       }),
 
@@ -4189,25 +4212,25 @@ class Component extends DCLogic {
       amNight: seedOn ? self.seedLabel(s.planted) : 'Night ' + (am.back ? day : am.night),
       amBack: amOpen && !!am.back,
       amAsk: amOpen && !am.back,
-      amQuestion: seedOn ? 'Did your seed find its way into a dream?' : 'Do you feel any different?',
+      amQuestion: seedOn ? 'Did your seed find its way into a dream?' : recallOn ? 'How many dreams do you remember?' : 'Do you feel any different?',
       amBackNo: () => { if (seedOn) self.setState({ am: Object.assign({}, am, { back: false }) }); else nextNight(am); },
       amBackYes: () => { const u = self.doneUpd(s); if (seedOn) self.setState(Object.assign({ am: Object.assign({}, am, { back: false }) }, u)); else nextNight(am, u.practiced); },
-      amAnswers: (seedOn ? [['Yes', 'Yes, clearly', 'yes'], ['A little', 'Something like it', 'some'], ['Not really', 'Not that I recall', 'no']] : [['Not really', 'Not really'], ['A little', 'A little'], ['Yes', 'Yes']]).map((x) => Object.assign({ label: x[1], on: false, pick: () => {
+      amAnswers: (seedOn ? [['Yes', 'Yes, clearly', 'yes'], ['A little', 'Something like it', 'some'], ['Not really', 'Not that I recall', 'no']] : recallOn ? COUNTS.map((l, c) => [c, l]) : [['Not really', 'Not really'], ['A little', 'A little'], ['Yes', 'Yes']]).map((x) => Object.assign({ label: x[1], on: false, pick: () => {
         if (seedOn) { self.setState(x[2] === 'no' ? Object.assign({ screen: 'seedAfter' }, seedOver('no', '')) : Object.assign({}, clearNote, { screen: 'seedNote', noteFrom: 'home', mAnswer: x[0], seedResult: x[2] })); return; }
-        const kept = { notes: fileNote(am.night, x[0], ''), am: null, daytime: true };
-        if (x[0] === 'Not really') { self.setState(kept); thank(() => {}); return; }
-        self.setState(Object.assign({}, clearNote, kept, { screen: 'note', noteDay: am.night, noteNew: true, noteFrom: 'home', mAnswer: x[0] }));
+        const kept = { notes: recallOn ? recalled(am.night, x[0]) : fileNote(am.night, x[0], ''), am: null, daytime: true };
+        if (!x[0] || x[0] === 'Not really') { self.setState(kept); thank(() => {}); return; }
+        self.setState(Object.assign({}, clearNote, kept, { screen: 'note', noteDay: am.night, noteNew: true, noteFrom: 'home' }, recallOn ? { mAnswer: 'Yes', mCount: x[0] } : { mAnswer: x[0] }));
       } }, pick2(false))),
       amRecord: () => self.setState(Object.assign({}, clearNote, seedOn ? { screen: 'seedNote', noteFrom: 'home', seedResult: '' } : { screen: 'note', noteDay: am.night, noteNew: true, noteFrom: 'home', showDream: true })),
       amSkip: () => { quietMic(); self.setState(seedOn ? seedOver('skip', '') : Object.assign({}, clearNote, { am: null, daytime: true })); },
 
       // This morning's answer, until evening comes
       feltShow: programOn && !s.planted && !!s.daytime && !amOpen && !!lastN && !!noteFor(lastN),
-      feltHead: lastN && noteFor(lastN) ? FELT[noteFor(lastN).answer] + ' this morning' : '',
-      feltNote: lastN && noteFor(lastN) && noteFor(lastN).text ? '“' + noteFor(lastN).text + '”' : 'Add a few words',
+      feltHead: lastN && noteFor(lastN) ? saidBack(noteFor(lastN)) + ' this morning' : '',
+      feltNote: lastN && noteFor(lastN) && noteFor(lastN).text ? '“' + noteFor(lastN).text + '”' : lastN && noteFor(lastN) && noteFor(lastN).dreams ? VIVID[noteFor(lastN).vivid || 0] || 'Add how vivid it was' : 'Add a few words',
       feltOpen: () => openNote(lastN),
       selCan: !!s.selMoon && !!s.practiced[s.selMoon - 1] && s.selMoon <= lastN,
-      selEditLabel: !noteFor(s.selMoon) ? 'Add a morning note' : noteFor(s.selMoon).text ? 'Edit' : 'Add a few words',
+      selEditLabel: !noteFor(s.selMoon) ? 'Add a morning note' : noteFor(s.selMoon).text || noteFor(s.selMoon).dreams != null ? 'Edit' : 'Add a few words',
       selEdit: () => openNote(s.selMoon),
 
       // The journal
@@ -4251,10 +4274,16 @@ class Component extends DCLogic {
       noteBack: () => { quietMic(); if (s.noteNew && s.noteFrom === 'lock') nextNight(null); else self.setState(Object.assign({}, clearNote, { screen: 'home' })); },
       morningOf: (s.noteNew ? 'Good morning · ' : s.noteDay === lastN ? 'This morning · ' : '') + 'Night ' + (s.noteDay || day),
       noteSunrise: !!s.noteNew && !s.showDream,
-      noteTitle: !s.mAnswer ? (s.noteNew || s.noteDay === lastN ? 'Do you feel any different?' : 'Did you feel any different?') : s.mAnswer === 'Not really' ? 'Anything you noticed?' : s.noteNew || s.noteDay === lastN ? 'What feels different?' : 'What felt different?',
-      notePh: s.mAnswer === 'Not really' ? 'However small' : 'A mood, a thought, something in your body',
-      noteWords: !!s.mAnswer, noteWait: !s.mAnswer && !s.dream.trim(), noteOpacity: s.mAnswer || s.dream.trim() ? 1 : 0.45,
-      noteAnswers: ['Not really', 'A little', 'Yes'].map((l) => Object.assign({ label: l, on: s.mAnswer === l, pick: set({ mAnswer: l }) }, pick2(s.mAnswer === l))),
+      noteAsk: recallOn ? 'How many dreams do you remember?' : 'Do you feel any different?',
+      noteTitle: recallOn ? (s.noteNew || s.noteDay === lastN ? 'How many dreams do you remember?' : 'How many dreams did you remember?') : !s.mAnswer ? (s.noteNew || s.noteDay === lastN ? 'Do you feel any different?' : 'Did you feel any different?') : s.mAnswer === 'Not really' ? 'Anything you noticed?' : s.noteNew || s.noteDay === lastN ? 'What feels different?' : 'What felt different?',
+      notePh: recallOn ? 'A mood, or just “No dream today”' : s.mAnswer === 'Not really' ? 'However small' : 'A mood, a thought, something in your body',
+      noteWords: recallOn ? s.mCount === 0 || !!(noteFor(s.noteDay || day) || {}).text : !!s.mAnswer, noteWait: !s.mAnswer && !s.dream.trim(), noteOpacity: s.mAnswer || s.dream.trim() ? 1 : 0.45,
+      noteSnippet: recallOn && s.mCount == null, noteVividOn: recallOn && !!s.mCount, noteVividAsk: s.mCount === 1 ? 'How vivid was it?' : 'How vivid was the clearest one?',
+      noteVivid: [1, 2, 3].map((v) => Object.assign({ label: VIVID[v], on: s.mVivid === v, pick: set({ mVivid: v }) }, pick2(s.mVivid === v))),
+      // The box for a dream is always open. Only "None" puts it away.
+      noteDreamOn: !(recallOn && s.mCount === 0 && !s.dream.trim()), noteDreamed: !!s.dream.trim(), noteDreamRows: s.dream.trim() && !recallOn ? '3' : '2',
+      noteSunW: recallOn ? '190px' : '150px', noteSunH: recallOn ? '213px' : '168px',
+      noteAnswers: recallOn ? COUNTS.map((l, c) => { const now = s.dream.trim() ? s.mCount || 1 : s.mCount; return Object.assign({ label: l, on: now === c, pick: set({ mCount: c, mAnswer: c ? 'Yes' : 'Not really' }) }, pick2(now === c)); }) : ['Not really', 'A little', 'Yes'].map((l) => Object.assign({ label: l, on: s.mAnswer === l, pick: set({ mAnswer: l }) }, pick2(s.mAnswer === l))),
       dawnGrow: !!s.dawnGrow,
       note: s.note,
       onNote: typed((t) => ({ note: t })),
@@ -4262,15 +4291,12 @@ class Component extends DCLogic {
       dream: s.dream,
       onDream: typed((t) => ({ dream: t })),
       micDream: mic('dream', (st) => st.dream, (t) => ({ dream: t }), DREAM_SAMPLE),
-      dreamHidden: !s.showDream,
-      showDream: s.showDream,
-      showDreamField: set({ showDream: true }),
       saveNote: () => {
         clearInterval(self._listen);
         if (!s.mAnswer && !s.dream.trim()) return;
         const n = s.noteDay || day, lock = s.noteFrom === 'lock';
         const tag = lock ? self.nightTag(s) : n === lastN ? s.lastNight : { kind: 'program', label: self.programLabel(s), night: n, run: s.run };
-        const kept = Object.assign({ speaking: '' }, s.mAnswer ? { notes: fileNote(n, s.mAnswer, s.note.trim()) } : {}, self.withDream(s, s.dream, tag, lock ? s.today + 1 : s.today - Math.max(0, lastN - n)));
+        const kept = Object.assign({ speaking: '' }, recallOn && (s.mCount != null || s.dream.trim()) ? { notes: recalled(n, s.dream.trim() ? s.mCount || 1 : s.mCount, s.mVivid, s.note.trim()) } : s.mAnswer ? { notes: fileNote(n, s.mAnswer, s.note.trim()) } : {}, self.withDream(s, s.dream, tag, lock ? s.today + 1 : s.today - Math.max(0, lastN - n)));
         const home = () => self.setState(Object.assign({}, clearNote, { screen: 'home', am: null, daytime: true }));
         self.setState(kept);
         if (s.noteNew) thank(lock ? () => nextNight(null) : home); else home();
@@ -4347,7 +4373,7 @@ class Component extends DCLogic {
       selBody: selBody,
       readNow: go('tonight', { reads: 0, returnTo: 'home', startedTonight: true, daytime: false }),
       hasNotes: recentNotes.length > 0,
-      noNotes: recentNotes.length === 0,
+      noNotes: recentNotes.length === 0, mornEmpty: s.theme === 'recall' ? 'The dreams you remember add up here.' : 'What you notice each morning collects here.',
       recentNotes: recentNotes,
 
       inviteSub: 'You sent your message on all 30 nights.',
@@ -4379,6 +4405,8 @@ class Component extends DCLogic {
       }),
       revealLead: ((s.rate1After - s.rate1) * G1 > 0 || s.rate2After > s.rate2) ? 'Night 1 and night 30, side by side.' : 'Night 1 and night 30, side by side. Change isn’t always visible in a number.',
       practicedLine: String(count),
+      ratingsNote: s.theme === 'recall' ? 'These are your own ratings. Sleep and the seasons change recall too.' : 'These are your own ratings. They show how you feel, not what caused it.',
+      noticedLabel: s.theme === 'recall' ? 'Mornings you remembered a dream' : 'Mornings you noticed a shift',
       noticedCount: String(s.notes.filter((n) => n.answer !== 'Not really').length),
       noticedHead: noticed ? 'Something you noticed, morning ' + noticed.day : 'Your mornings',
       noticedQuote: noticed ? '“' + noticed.text + '”' : 'You didn’t write notes this month, and that’s fine.',
