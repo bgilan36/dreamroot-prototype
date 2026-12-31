@@ -2250,6 +2250,18 @@ class Component extends DCLogic {
       if (this._scrimEl) this._scrimEl.style.opacity = Math.min(1, y / 18).toFixed(2);
       if (this._skyEl) this._skyEl.style.opacity = Math.max(0, 1 - y / 140).toFixed(2);
     };
+    // Home stands where it was when someone comes back to it: the heading in the middle of the glass stays at the same height,
+    // even if something above it has changed. From the Lock Screen, or once the night or the program has changed, it's at its top.
+    this._spot = null;
+    const down = (e) => { let y = 0; for (; e; e = e.offsetParent) y += e.offsetTop; return y; };
+    this._headings = () => (this._scrollEl ? [...this._scrollEl.querySelectorAll('h1,h2')].map((h) => ({ name: h.textContent, at: down(h) - down(this._scrollEl) - this._scrollEl.scrollTop })) : []);
+    this._markSpot = () => {
+      if (this.state.screen !== 'home' || !this._scrollEl) return;
+      const all = this._headings(), above = all.filter((x) => x.at <= this._scrollEl.clientHeight / 2);
+      const last = above[above.length - 1] || all[0];
+      this._spot = this._scrollEl.scrollTop > 40 ? { name: last ? last.name : '', at: last ? last.at : 0, y: this._scrollEl.scrollTop } : null;
+    };
+    if (typeof document !== 'undefined') document.addEventListener('click', this._markSpot, true);
     this.setScrollEl = (el) => { this._scrollEl = el; if (el) { el.addEventListener('scroll', veil, { passive: true }); veil(); } };
     this.scrimRef = (el) => { this._scrimEl = el; veil(); };
     this.skyRef = (el) => { this._skyEl = el; veil(); };
@@ -2340,6 +2352,7 @@ class Component extends DCLogic {
     this.stopSpeech();
     this.ambientOff(0.2);
     if (this._unsub) { try { this._unsub(); } catch (e) {} }
+    document.removeEventListener('click', this._markSpot, true);
   }
 
   componentDidUpdate() {
@@ -2347,7 +2360,13 @@ class Component extends DCLogic {
     if (this._lastScreen !== now) {
       const left = this._lastScreen;
       this._lastScreen = now;
-      if (this._scrollEl) this._scrollEl.scrollTop = 0;
+      if (now !== 'home' && !['lesson', 'course', 'dreams', 'dreamEdit', 'note', 'settings', 'privacy', 'help', 'support', 'hard', 'tell', 'mail', 'stories', 'pause'].includes(now)) this._spot = null;
+      if (this._scrollEl) {
+        this._scrollEl.scrollTop = 0;
+        const spot = now === 'home' ? this._spot : null, same = spot && this._headings().find((x) => x.name === spot.name);
+        if (spot) this._scrollEl.scrollTop = same ? same.at - spot.at : spot.name ? 0 : spot.y;
+      }
+      if (now === 'home') this._spot = null;
       if (left === 'compose' || left === 'seedPick') this.stopSpeech();
       if (left === 'seal') clearInterval(this._reh);
       const fix = {};
@@ -3000,6 +3019,7 @@ class Component extends DCLogic {
   }
 
   jumpTo(v) {
+    this._spot = null;
     if (!v) return;
     clearTimeout(this._qT); clearTimeout(this._tonightT); clearTimeout(this._flashT); clearTimeout(this._unlockT); clearTimeout(this._dimT); clearTimeout(this._doneT);
     clearInterval(this._listen); clearInterval(this._reh);
@@ -4587,7 +4607,7 @@ class Component extends DCLogic {
       changeFocus: () => self.leaveProgram('paused', self.newProgram()),
 
       reasonOpts: choices(['Too busy', 'Not helpful', 'It felt difficult', 'Something else'], s.endReason, 'endReason', N),
-      doPause: () => self.leaveProgram('paused'),
+      doPause: () => { self._spot = null; self.leaveProgram('paused'); },
       pauseNight: day,
 
       unlocking: s.unlocking,
