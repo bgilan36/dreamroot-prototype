@@ -600,6 +600,14 @@ input.dr-range-day::-moz-range-thumb{background:#FFF8F2}
 <option value="dreams">Your dreams</option>
 <option value="dreamNew">Record a dream</option>
 </optgroup>
+<optgroup label="Notes to us, in the beta">
+<option value="tellDay">Home · the day after starting</option>
+<option value="tellNote">Its note</option>
+<option value="tellMail">The note, in your own mail</option>
+<option value="tellWeek">Home · one week in</option>
+<option value="tellPause">After a pause</option>
+<option value="tellEnd">After 30 nights</option>
+</optgroup>
 <optgroup label="Settings and help">
 <option value="settings">Settings</option>
 <option value="privacy">What leaves your phone</option>
@@ -1257,7 +1265,7 @@ input.dr-range-day::-moz-range-thumb{background:#FFF8F2}
 </div>
 </sc-if>
 
-<sc-if value="{{ dawnGrow }}" hint-placeholder-val="{{ false }}"><div class="dr-enter" role="status" style="position: fixed; inset: 0; z-index: 30; background: #1B1218; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center;"><div aria-hidden="true" style="position: relative; width: 300px; height: 336px; flex: none; pointer-events: none;"><img src="fern/still-dawn-2.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block;"><canvas class="dr-fern" data-from="0.62" data-to="1" data-ms="1900" data-sky="dawn" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .35s;"></canvas></div><span style="font-family: Outfit, system-ui, sans-serif; font-size: 30px; color: #F1E3B6;">Thank you for noticing</span><span style="font-size: 17px; color: #BBA791;">See you tonight.</span></div></sc-if>
+<sc-if value="{{ dawnGrow }}" hint-placeholder-val="{{ false }}"><div class="dr-enter" role="status" style="position: fixed; inset: 0; z-index: 30; background: #1B1218; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center;"><div aria-hidden="true" style="position: relative; width: 300px; height: 336px; flex: none; pointer-events: none;"><img src="fern/still-dawn-2.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block;"><canvas class="dr-fern" data-from="0.62" data-to="1" data-ms="1900" data-sky="dawn" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .35s;"></canvas></div><span style="font-family: Outfit, system-ui, sans-serif; font-size: 30px; color: #F1E3B6;">{{ dawnHead }}</span><span style="font-size: 17px; color: #BBA791;">{{ dawnSub }}</span></div></sc-if>
 
 <sc-if value="{{ on.seedNote }}" hint-placeholder-val="{{ false }}">
 <div class="dr-enter" style="min-height: var(--dr-s, 852px); box-sizing: border-box; padding-top: 62px; display: flex; flex-direction: column; color: #E6D6BC;">
@@ -1315,6 +1323,7 @@ input.dr-range-day::-moz-range-thumb{background:#FFF8F2}
 <nav id="dr-menu" class="dr-enter" aria-label="Menu" style="position: absolute; top: 52px; right: 20px; width: 262px; box-sizing: border-box; padding: 4px 18px; border-radius: 24px 20px 24px 21px / 20px 23px 20px 24px; background: #2E1F28; border: 1px solid #4F3C45; box-shadow: 0 24px 60px -12px rgba(0,0,0,0.85);">
 <button type="button" onClick="{{ toSettings }}" style="width: 100%; min-height: 56px; padding: 0 4px; display: block; text-align: left; background: transparent; border: none; color: #E6D6BC; font-size: 17px; cursor: pointer;">Settings</button>
 <button type="button" onClick="{{ toPrivacy }}" style="width: 100%; min-height: 56px; padding: 0 4px; display: block; text-align: left; background: transparent; border: none; border-top: 1px solid #4F3C45; color: #E6D6BC; font-size: 17px; cursor: pointer;">What leaves your phone</button>
+<button type="button" onClick="{{ toTell }}" style="width: 100%; min-height: 56px; padding: 0 4px; display: block; text-align: left; background: transparent; border: none; border-top: 1px solid #4F3C45; color: #E6D6BC; font-size: 17px; cursor: pointer;">Tell us how it’s going</button>
 <button type="button" onClick="{{ toHelp }}" style="width: 100%; min-height: 56px; padding: 0 4px; display: block; text-align: left; background: transparent; border: none; border-top: 1px solid #4F3C45; color: #E6D6BC; font-size: 17px; cursor: pointer;">Help and safety</button>
 
 </nav>
@@ -1346,6 +1355,10 @@ input.dr-range-day::-moz-range-thumb{background:#FFF8F2}
 </sc-if>
 <sc-if value="{{ feltShow }}" hint-placeholder-val="{{ false }}">
 <button type="button" class="dr-pop" onClick="{{ feltOpen }}" style="margin: 0 24px; padding: 6px 0; display: flex; align-items: center; gap: 16px; border: none; background: transparent; text-align: left; cursor: pointer;"><img src="card/square-dawn.png" alt="" width="60" height="60" style="display: block; flex: none; width: 60px; height: 60px; border-radius: 20px 17px 19px 16px / 17px 20px 16px 19px;"><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 18px; line-height: 1.35; font-weight: 500; color: #F1E3B6;">{{ feltHead }}</span><span class="dr-clamp2" style="font-size: 15px; line-height: 1.45; color: #BBA791;">{{ feltNote }}</span></span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#A08D7E" style="flex: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round;" aria-hidden="true"><path d="M9.2 5.6C11.3 7.900 13.400 9.900 15.300 12.100C13.300 14.200 11.300 16.200 9.300 18.500"></path></svg></button>
+</sc-if>
+
+<sc-if value="{{ askShow }}" hint-placeholder-val="{{ false }}">
+<div style="margin: 0 24px; border-top: 1px solid #4F3C45; border-bottom: 1px solid #4F3C45; display: flex; align-items: center; gap: 8px;"><button type="button" onClick="{{ askOpen }}" style="flex: 1; min-width: 0; min-height: 72px; padding: 12px 0; border: none; background: transparent; text-align: left; cursor: pointer; display: flex; flex-direction: column; justify-content: center; gap: 2px;"><span style="font-size: 18px; line-height: 1.35; font-weight: 500; color: #F1E3B6;">{{ askLine }}</span><span style="font-size: 15px; line-height: 1.45; color: #A08D7E;">Write Brian a short note</span></button><button type="button" onClick="{{ askClose }}" aria-label="Don’t ask this again" style="width: 44px; height: 44px; margin-right: -10px; flex: none; padding: 0; border: none; background: transparent; color: #E6D6BC; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" style="stroke-width: 1.8; stroke-linecap: round;"><path d="M6.2 6.4C9.6 9.7 13.9 14 17.9 17.8M17.7 6.1C14.3 9.9 10 14.1 6.3 17.9"></path></svg></button></div>
 </sc-if>
 
 <sc-if value="{{ heroSeed }}" hint-placeholder-val="{{ false }}">
@@ -1653,6 +1666,7 @@ input.dr-range-day::-moz-range-thumb{background:#FFF8F2}
 <p style="margin: 0; font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 19px; line-height: 1.5; color: #2A1A22;">{{ noticedQuote }}</p>
 </div>
 <p style="margin: 0; font-size: 15px; line-height: 1.45; color: #6B515C;">{{ ratingsNote }}</p>
+<button type="button" onClick="{{ tellEnd }}" style="min-height: 64px; padding: 0; border: none; background: transparent; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 12px;"><span style="flex: 1; display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 18px; line-height: 1.35; font-weight: 500; color: #2A1A22;">Would you suggest it to a friend?</span><span style="font-size: 15px; line-height: 1.45; color: #6B515C;">Write Brian a short note</span></span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#6B515C" style="flex: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round;" aria-hidden="true"><path d="M9.4 6.2C11.3 8 13.1 9.9 14.7 12C13.1 14.1 11.3 16 9.4 17.8"></path></svg></button>
 </div>
 <div style="position: sticky; bottom: 0; margin-top: auto; padding: 28px 24px 40px; display: flex; flex-direction: column; background: linear-gradient(to top, #F7EAE4 72%, rgba(247,234,228,0));">
 <button type="button" onClick="{{ revealNext }}" style="height: 56px; border: none; border-radius: 30px 27px 31px 26px / 27px 30px 26px 31px; background: #9A4740; color: #FFF8F2; font-size: 17px; font-weight: 600; cursor: pointer;">Continue</button>
@@ -1861,6 +1875,53 @@ input.dr-range-day::-moz-range-thumb{background:#FFF8F2}
 </div>
 </sc-if>
 
+<sc-if value="{{ on.tell }}" hint-placeholder-val="{{ false }}">
+<div class="dr-enter" style="min-height: var(--dr-s, 852px); box-sizing: border-box; padding: 62px 0 0; display: flex; flex-direction: column;">
+<div style="display: flex; align-items: center; padding: 0 20px;">
+<button type="button" onClick="{{ tellBack }}" aria-label="Back" style="width: 44px; height: 44px; flex: none; padding: 0; border-radius: 24px 20px 24px 21px / 20px 23px 20px 24px; display: flex; align-items: center; justify-content: center; background: #2E1F28; border: 1px solid #46323D; color: #BBA791; cursor: pointer;"><svg class="dr-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" stroke="none" style="stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;" aria-hidden="true"><path fill-rule="evenodd" d="M10.39 8.03Q9.88 8.46 9.27 8.95Q8.65 9.43 8.27 9.81Q7.88 10.19 7.80 10.30Q7.72 10.41 7.59 10.62Q7.46 10.83 7.31 11.25Q7.15 11.66 7.13 11.79Q7.11 11.92 7.12 11.99Q7.12 12.06 7.17 12.31Q7.22 12.55 7.30 12.79Q7.39 13.03 7.42 13.09Q7.45 13.15 7.59 13.36Q7.72 13.58 8.01 13.89Q8.30 14.21 8.77 14.60Q9.23 14.98 9.80 15.42Q10.37 15.85 10.74 16.16Q11.11 16.48 11.92 17.24Q12.74 18.00 13.93 18.85Q15.11 19.70 15.19 19.73Q15.26 19.76 15.33 19.77Q15.41 19.78 15.49 19.77Q15.57 19.76 15.64 19.73Q15.71 19.70 15.80 19.63Q15.88 19.55 15.92 19.48Q15.96 19.42 15.98 19.34Q16.00 19.27 15.99 19.15Q15.99 19.03 15.94 18.93Q15.88 18.83 14.92 17.71Q13.96 16.60 13.20 15.85Q12.44 15.10 11.99 14.71Q11.55 14.31 11.00 13.85Q10.45 13.40 10.10 13.09Q9.75 12.78 9.56 12.55Q9.37 12.33 9.32 12.25Q9.27 12.18 9.23 12.09Q9.20 12.00 9.26 11.84Q9.32 11.68 9.36 11.62Q9.41 11.56 9.73 11.23Q10.06 10.90 10.58 10.48Q11.11 10.06 11.69 9.55Q12.28 9.04 12.95 8.36Q13.62 7.68 14.67 6.43Q15.72 5.18 15.75 5.11Q15.78 5.03 15.79 4.95Q15.80 4.87 15.79 4.79Q15.78 4.71 15.72 4.60Q15.67 4.49 15.58 4.41Q15.49 4.32 15.37 4.29Q15.25 4.25 15.13 4.25Q15.01 4.26 14.90 4.32Q14.79 4.37 13.52 5.35Q12.26 6.32 11.58 6.96Q10.90 7.61 10.39 8.03Z"></path></svg></button>
+</div>
+<div style="padding: 20px 24px 0; display: flex; flex-direction: column; gap: 16px;">
+<h1 style="margin: 0; font-family: Outfit, system-ui, sans-serif; font-size: 32px; font-weight: 400; line-height: 1.14; letter-spacing: -0.4px; color: #F1E3B6;">{{ tellTitle }}</h1>
+<sc-if value="{{ tellAsks }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 2px;">
+<h2 style="margin: 0; font-family: Outfit, system-ui, sans-serif; font-size: 22px; font-weight: 400; line-height: 1.28; color: #F1E3B6;">{{ tellQuestion }}</h2>
+<div role="radiogroup" aria-label="{{ tellQuestion }}" style="display: flex; flex-direction: column;">
+<sc-for list="{{ tellOptions }}" as="o" hint-placeholder-count="5"><button type="button" role="radio" aria-checked="{{ o.on }}" onClick="{{ o.pick }}" style="min-height: 50px; padding: 0; border: none; border-top: {{ o.rule }}; background: transparent; color: {{ o.ink }}; font-size: 17px; font-weight: 500; text-align: left; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px;"><span>{{ o.label }}</span><span style="display: flex; opacity: {{ o.tick }};"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#EBD79E" style="flex: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round;" aria-hidden="true"><path d="M5.5 12.8C7.2 14.2 8.6 15.6 9.9 17.2C12.4 13 15.3 9.6 18.8 6.6"></path></svg></span></button></sc-for>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ tellHeavy }}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{ tellHard }}" style="min-height: 64px; padding: 0; border: none; background: transparent; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 12px;"><span style="flex: 1; display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 18px; line-height: 1.35; font-weight: 500; color: #F1E3B6;">If it feels heavy, start here</span><span style="font-size: 15px; line-height: 1.45; color: #A08D7E;">Something steady, and people to talk to</span></span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#A08D7E" style="flex: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round;" aria-hidden="true"><path d="M9.4 6.2C11.3 8 13.1 9.9 14.7 12C13.1 14.1 11.3 16 9.4 17.8"></path></svg></button>
+</sc-if>
+<div style="display: flex; flex-direction: column; gap: 10px;">
+<label for="dr-tell" style="margin: 0; font-family: Outfit, system-ui, sans-serif; font-size: 22px; font-weight: 400; line-height: 1.28; color: #F1E3B6;">{{ tellOpen }}</label>
+<div style="border-radius: 20px 17px 19px 16px / 17px 20px 16px 19px; border: 1px solid rgba(241,227,182,0.2); background: rgba(241,227,182,0.07); display: flex; flex-direction: column;">
+<textarea class="dr-bare" id="dr-tell" rows="2" value="{{ tellWords }}" onChange="{{ onTell }}" placeholder="A few words" style="width: 100%; box-sizing: border-box; padding: 14px 16px 4px; border: none; border-radius: 20px 17px 19px 16px / 17px 20px 16px 19px; background: transparent; color: #F1E3B6; font-size: 17px; line-height: 1.45; resize: none;"></textarea>
+<div style="padding: 0 6px 6px; display: flex; justify-content: flex-end;"><button type="button" onClick="{{ micTell.go }}" aria-label="{{ micTell.aria }}" style="position: relative; width: 44px; height: 44px; padding: 0; display: flex; align-items: center; justify-content: center; border: none; border-radius: 24px 20px 23px 20px / 20px 24px 20px 23px; background: {{ micTell.bg }}; color: {{ micTell.ink }}; font-size: 15px; font-weight: 600; cursor: pointer; transition: background 200ms;"><svg class="dr-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" stroke="none" style="flex: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;" aria-hidden="true"><path fill-rule="evenodd" d="M8.96 6.95Q9.03 8.01 9.00 9.07Q8.96 10.13 9.05 11.19Q9.15 12.26 9.90 12.92Q10.66 13.58 11.61 13.83Q12.56 14.09 13.48 13.58L14.41 13.07L14.72 12.07Q15.03 11.07 14.99 10.01Q14.95 8.95 15.03 7.89Q15.11 6.83 15.03 5.76L14.94 4.69L14.16 4.07Q13.37 3.46 12.40 3.22Q11.44 2.98 10.49 3.44L9.54 3.90L9.21 4.90Q8.88 5.89 8.96 6.95ZM4.51 10.43Q4.46 10.49 4.43 10.57Q4.40 10.64 4.39 10.72Q4.38 10.80 4.44 11.73Q4.49 12.66 4.55 13.19Q4.62 13.71 4.66 13.94Q4.70 14.17 4.75 14.34Q4.80 14.51 4.88 14.73Q4.96 14.96 5.06 15.17Q5.16 15.38 5.40 15.72Q5.65 16.05 5.80 16.23Q5.96 16.41 6.39 16.81Q6.83 17.21 7.31 17.56Q7.79 17.91 8.15 18.12Q8.52 18.34 8.68 18.41Q8.84 18.48 9.23 18.62Q9.63 18.77 9.86 18.82Q10.10 18.87 10.45 18.91Q10.80 18.96 10.91 18.96L11.02 18.97L11.00 19.48Q10.97 20.00 11.01 20.47Q11.05 20.93 11.11 21.19Q11.16 21.45 11.21 21.56Q11.26 21.68 11.38 21.86Q11.50 22.05 11.57 22.12Q11.64 22.19 11.68 22.21Q11.72 22.24 11.81 22.28Q11.90 22.31 11.99 22.33Q12.09 22.34 12.18 22.33Q12.28 22.31 12.33 22.30Q12.37 22.28 12.46 22.23Q12.54 22.19 12.61 22.12Q12.67 22.05 12.82 21.81Q12.96 21.56 12.98 21.51Q13.00 21.45 13.05 21.19Q13.10 20.93 13.13 20.47Q13.15 20.00 13.11 19.48L13.06 18.96L13.48 18.91Q13.90 18.85 14.13 18.80Q14.37 18.75 14.76 18.61Q15.16 18.46 15.38 18.36Q15.60 18.26 15.90 18.09Q16.21 17.91 16.70 17.58Q17.19 17.24 17.64 16.85Q18.09 16.45 18.24 16.27Q18.40 16.09 18.62 15.81Q18.84 15.53 18.87 15.48Q18.91 15.42 19.01 15.20Q19.11 14.99 19.26 14.59Q19.41 14.20 19.45 13.96Q19.49 13.73 19.54 13.14Q19.59 12.56 19.60 11.63Q19.61 10.71 19.57 10.59Q19.53 10.47 19.44 10.37Q19.36 10.28 19.25 10.22Q19.13 10.16 19.00 10.15Q18.88 10.15 18.79 10.17Q18.71 10.19 18.64 10.23Q18.56 10.28 18.50 10.34Q18.44 10.40 18.40 10.47Q18.36 10.54 18.07 11.61Q17.78 12.67 17.64 13.11Q17.49 13.55 17.31 13.95Q17.14 14.36 16.88 14.67Q16.62 14.99 16.27 15.29Q15.92 15.59 15.54 15.85Q15.16 16.10 14.88 16.26Q14.61 16.42 14.20 16.57Q13.80 16.73 13.70 16.75Q13.59 16.77 13.26 16.82Q12.92 16.86 12.28 16.89Q11.65 16.91 11.32 16.91Q11.00 16.91 10.68 16.87Q10.37 16.84 10.26 16.82Q10.15 16.80 9.87 16.71Q9.60 16.61 9.47 16.56Q9.33 16.50 9.05 16.35Q8.78 16.20 8.39 15.94Q8.00 15.69 7.65 15.38Q7.29 15.08 7.03 14.75Q6.77 14.43 6.66 14.17Q6.55 13.92 6.47 13.75Q6.39 13.59 6.20 12.97Q6.01 12.36 5.80 11.50Q5.59 10.64 5.55 10.57Q5.52 10.49 5.48 10.43Q5.43 10.37 5.36 10.32Q5.30 10.27 5.23 10.24Q5.15 10.21 5.07 10.20Q4.99 10.19 4.91 10.20Q4.84 10.21 4.76 10.24Q4.69 10.27 4.62 10.32Q4.56 10.37 4.51 10.43Z"></path></svg><span aria-live="polite" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;">{{ micTell.label }}</span></button></div>
+</div>
+</div>
+<sc-if value="{{ tellEnds }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 14px;"><span style="flex: 1; display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 17px; font-weight: 500; color: #F1E3B6;">Include my before and after</span><span style="font-size: 15px; line-height: 1.45; color: #A08D7E;">Only the four numbers, never what they’re about</span></span><button type="button" role="switch" aria-checked="{{ tellShare }}" aria-label="Include my before and after" onClick="{{ tellFlip }}" style="width: 51px; height: 31px; flex: none; box-sizing: border-box; padding: 2px; border-radius: 16px; border: none; display: flex; justify-content: {{ tellSw.justify }}; background: {{ tellSw.bg }}; cursor: pointer; transition: background 200ms;"><span style="width: 27px; height: 27px; border-radius: 14px; background: {{ tellSw.knob }}; box-shadow: 0 1px 3px rgba(0,0,0,0.35);"></span></button></div>
+</sc-if>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #A08D7E;">You’ll see the whole note in your own mail before it goes. It isn’t read right away. <button type="button" onClick="{{ toHelp }}" style="padding: 0; border: none; background: transparent; color: #EBD79E; font: inherit; text-align: left; cursor: pointer;">Need someone now? Help and safety</button></p>
+</div>
+<div style="position: sticky; bottom: 0; margin-top: auto; padding: 24px 24px 40px; background: linear-gradient(to top, #1B1218 72%, rgba(27,18,24,0));"><button type="button" onClick="{{ tellSee }}" aria-disabled="{{ tellEmpty }}" style="width: 100%; height: 56px; border: none; border-radius: 30px 26px 31px 26px / 26px 30px 26px 31px; background: #EBD79E; color: #1B1218; font-size: 17px; font-weight: 600; cursor: pointer; opacity: {{ tellDim }};">See the note</button></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ on.mail }}" hint-placeholder-val="{{ false }}">
+<div class="dr-enter" style="height: var(--dr-s, 852px); box-sizing: border-box; padding-top: 60px; display: flex; flex-direction: column;">
+<div style="flex: 1; min-height: 0; overflow-y: auto; border-radius: 28px 28px 0 0; background: #222225; padding: 14px 20px 40px; box-sizing: border-box; display: flex; flex-direction: column;">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px;"><button type="button" onClick="{{ mailCancel }}" style="min-height: 44px; padding: 0 6px 0 0; border: none; background: transparent; color: #D6D6DA; font-size: 17px; cursor: pointer;">Cancel</button><span style="font-size: 14px; color: #A2A2A8;">Your own mail</span><button type="button" onClick="{{ mailSend }}" style="min-height: 40px; padding: 0 20px; border: none; border-radius: 20px; background: #F4F4F6; color: #1A1A1C; font-size: 16px; font-weight: 600; cursor: pointer;">Send</button></div>
+<h1 style="margin: 12px 0 8px; font-size: 24px; font-weight: 600; line-height: 1.25; color: #F4F4F6;">{{ mailSubject }}</h1>
+<div style="display: flex; gap: 8px; padding: 13px 0; border-bottom: 1px solid #3A3A3E; font-size: 16px; line-height: 1.35;"><span style="color: #A2A2A8;">To:</span><span style="color: #F4F4F6;">hello@dreamfern.app</span></div>
+<div style="display: flex; gap: 8px; padding: 13px 0; border-bottom: 1px solid #3A3A3E; font-size: 16px; line-height: 1.35;"><span style="color: #A2A2A8;">Subject:</span><span style="color: #F4F4F6;">{{ mailSubject }}</span></div>
+<p style="margin: 0; padding-top: 18px; font-size: 17px; line-height: 1.5; color: #F4F4F6; white-space: pre-wrap; overflow-wrap: anywhere;">{{ mailBody }}</p>
+<span style="margin-top: auto; padding-top: 24px; align-self: center; font-size: 13px; line-height: 1.4; color: #A2A2A8;">Prototype: Send doesn’t send anything.</span>
+</div>
+</div>
+</sc-if>
+
 <sc-if value="{{ on.privacy }}" hint-placeholder-val="{{ false }}">
 <div class="dr-enter" style="min-height: var(--dr-s, 852px); box-sizing: border-box; padding: 62px 0 48px; display: flex; flex-direction: column;">
 <div style="display: flex; align-items: center; padding: 0 20px;">
@@ -1872,15 +1933,16 @@ input.dr-range-day::-moz-range-thumb{background:#FFF8F2}
 <span style="margin-top: 6px; font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 15px; font-weight: 500; line-height: 1.4; color: #BBA791;">Never leaves this phone</span>
 <div style="padding: 14px 16px; border-radius: 24px 20px 24px 20px / 20px 24px 20px 24px; background: #261A21; border: 1px solid #3B2934; display: flex; flex-direction: column; gap: 10px;">
 <div style="display: flex; gap: 10px; font-size: 16px; line-height: 1.4; color: #BBA791;"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#D9AE7C" style="flex: none; margin-top: 3px; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round;" aria-hidden="true"><path d="M5.5 12.8C7.2 14.2 8.6 15.6 9.9 17.2C12.4 13 15.3 9.6 18.8 6.6"></path></svg><span>Your statement, and any changes you make to it</span></div>
-<div style="display: flex; gap: 10px; font-size: 16px; line-height: 1.4; color: #BBA791;"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#D9AE7C" style="flex: none; margin-top: 3px; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round;" aria-hidden="true"><path d="M5.5 12.8C7.2 14.2 8.6 15.6 9.9 17.2C12.4 13 15.3 9.6 18.8 6.6"></path></svg><span>Notes and dreams, typed or spoken</span></div>
+<div style="display: flex; gap: 10px; font-size: 16px; line-height: 1.4; color: #BBA791;"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#D9AE7C" style="flex: none; margin-top: 3px; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round;" aria-hidden="true"><path d="M5.5 12.8C7.2 14.2 8.6 15.6 9.9 17.2C12.4 13 15.3 9.6 18.8 6.6"></path></svg><span>Morning notes and dreams, typed or spoken</span></div>
 <div style="display: flex; gap: 10px; font-size: 16px; line-height: 1.4; color: #BBA791;"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#D9AE7C" style="flex: none; margin-top: 3px; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round;" aria-hidden="true"><path d="M5.5 12.8C7.2 14.2 8.6 15.6 9.9 17.2C12.4 13 15.3 9.6 18.8 6.6"></path></svg><span>Your voice: speech becomes text on this phone, and the sound isn’t kept</span></div>
 <div style="display: flex; gap: 10px; font-size: 16px; line-height: 1.4; color: #BBA791;"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#D9AE7C" style="flex: none; margin-top: 3px; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round;" aria-hidden="true"><path d="M5.5 12.8C7.2 14.2 8.6 15.6 9.9 17.2C12.4 13 15.3 9.6 18.8 6.6"></path></svg><span>The reading voice and the Live Activity, both made on this phone</span></div>
 </div>
-<span style="margin-top: 10px; font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 15px; font-weight: 500; line-height: 1.4; color: #BBA791;">Only if you turn it on</span>
+<span style="margin-top: 10px; font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 15px; font-weight: 500; line-height: 1.4; color: #BBA791;">Only if you turn it on, or send it yourself</span>
 <div style="border-radius: 24px 20px 24px 20px / 20px 24px 20px 24px; background: #261A21; border: 1px solid #3B2934; display: flex; flex-direction: column; overflow: hidden;">
 <div style="padding: 14px 16px; display: flex; align-items: center; gap: 12px;"><div style="flex: 1; display: flex; flex-direction: column; gap: 3px;"><span style="font-size: 17px; font-weight: 600; color: #E6D6BC;">Help improve Dreamfern</span><span style="font-size: 15px; line-height: 1.4; color: #A08D7E;">Which buttons and screens you use, under a random number. What you’re working on is counted separately.</span></div><button type="button" role="switch" aria-checked="{{ improve }}" aria-label="Help improve Dreamfern" onClick="{{ toggleImprove }}" style="width: 51px; height: 31px; flex: none; box-sizing: border-box; padding: 2px; border-radius: 16px; border: none; display: flex; justify-content: {{ improveSw.justify }}; background: {{ improveSw.bg }}; cursor: pointer; transition: background 200ms;"><span style="width: 27px; height: 27px; border-radius: 14px; background: {{ improveSw.knob }}; box-shadow: 0 1px 3px rgba(0,0,0,0.35);"></span></button></div>
 
 </div>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #A08D7E;">If you write us a note, it goes from your own mail, and only when you press Send there.</p>
 <span style="margin-top: 10px; font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 15px; font-weight: 500; line-height: 1.4; color: #BBA791;">Sent for everyone</span>
 <div style="padding: 14px 16px; border-radius: 24px 20px 24px 20px / 20px 24px 20px 24px; background: #261A21; border: 1px solid #3B2934; font-size: 15px; line-height: 1.45; color: #A08D7E;">Crash reports, and simple counts with no ID. Gifts go through the App Store.</div>
 <span style="margin-top: 10px; font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 15px; font-weight: 500; line-height: 1.4; color: #BBA791;">On this phone</span>
@@ -2246,6 +2308,7 @@ class Component extends DCLogic {
       am: null, dreams: [], nextDream: 1, dreamTab: 'all', dEdit: null, lastNight: null, run: 0, nextRun: 1,
       weekly: {}, notes: [],
       globalChange: -1, remarked: '', difficult: '', difficultText: '',
+      tell: 'any', tellPick: '', tellWords: '', tellShare: false, tellDone: [], tellFrom: 'home',
       amount: 12, gave: false, endReason: '', renewPick: '', faceId: false, research: false, improve: false, resTip: false, impTip: false, expTip: false, privacyMsg: '', breathing: false
     };
   }
@@ -2947,7 +3010,7 @@ class Component extends DCLogic {
       { day: 27, answer: 'A little', text: 'Steadier. Thought of her and smiled.' }
     ];
     const st = this.state;
-    const base = { rememberRead: [], opts: false, tweak: false, sown: false, adjust: false, kept: '', banner: '', unlocking: false, speaking: '', breathing: false, privacyMsg: '', sheet: '', alert: false, tts: false, ttsSpan: null, ttsWait: false, holding: false, island: 'compact', islandPhase: 'bed', lockPhase: 'bed', mPhase: 'ask', mAnswer: '', mCount: null, mVivid: 0, backfillDone: false, reads: 0, note: '', dream: '', showDream: false, noteDay: 0, noteNew: false, noteFrom: '', dawnGrow: false, reh: 0, aOn: false, aPaused: false, lockDim: false, selMoon: 0, laOpen: false, playedTonight: false, startedTonight: false, daytime: false, aSpan: null, aWait: false, aTurn: '', aTrouble: false, previewing: '', program: true, timesSet: true, draft: { k: '', ask: '', edit: null }, planted: null, seedDone: false, pendingSeed: false, lastSeed: null, seedLog: [], seedResult: '', am: null, dreams: [], nextDream: 50, dreamTab: 'all', dEdit: null, lastNight: null, run: 1, nextRun: 200, log: [], lessonsRead: [0, 1], saved: [], nextId: 1, today: 80, wrapUp: false, renew: '', renewFrom: 0, renewPick: '', endReason: '', after: {}, qMode: 'before' };
+    const base = { tell: 'any', tellPick: '', tellWords: '', tellShare: false, tellDone: [], tellFrom: 'home', rememberRead: [], opts: false, tweak: false, sown: false, adjust: false, kept: '', banner: '', unlocking: false, speaking: '', breathing: false, privacyMsg: '', sheet: '', alert: false, tts: false, ttsSpan: null, ttsWait: false, holding: false, island: 'compact', islandPhase: 'bed', lockPhase: 'bed', mPhase: 'ask', mAnswer: '', mCount: null, mVivid: 0, backfillDone: false, reads: 0, note: '', dream: '', showDream: false, noteDay: 0, noteNew: false, noteFrom: '', dawnGrow: false, reh: 0, aOn: false, aPaused: false, lockDim: false, selMoon: 0, laOpen: false, playedTonight: false, startedTonight: false, daytime: false, aSpan: null, aWait: false, aTurn: '', aTrouble: false, previewing: '', program: true, timesSet: true, draft: { k: '', ask: '', edit: null }, planted: null, seedDone: false, pendingSeed: false, lastSeed: null, seedLog: [], seedResult: '', am: null, dreams: [], nextDream: 50, dreamTab: 'all', dEdit: null, lastNight: null, run: 1, nextRun: 200, log: [], lessonsRead: [0, 1], saved: [], nextId: 1, today: 80, wrapUp: false, renew: '', renewFrom: 0, renewPick: '', endReason: '', after: {}, qMode: 'before' };
     if (!st.setupDone) {
       Object.assign(base, { setupDone: true, adult: true, notifAllowed: true, liveOn: true, door: 'know', before: { w1: 2, w2: 2, w3: 1, w4: 1, w5: 2, sleep: 5, recall: 1 }, rate1: 7, rate2: 3 });
     }
@@ -3015,6 +3078,10 @@ class Component extends DCLogic {
     else if (v === 'rememberLesson') extra = Object.assign({}, twelve, words('recall'), { screen: 'lesson', dreams: twoDreams, lessonsRead: [], rememberRead: [], lessonOpen: 0, lessonBack: 'course' });
     else if (v === 'course') extra = Object.assign({}, twelve, { screen: 'course', dreams: twoDreams, lessonsRead: [0, 1, 2, 3] });
     else if (v === 'lesson') extra = Object.assign({}, twelve, { screen: 'lesson', dreams: twoDreams, lessonsRead: [0, 1, 2, 3], lessonOpen: 4, lessonBack: 'course' });
+    else if (v === 'tellDay' || v === 'tellNote' || v === 'tellMail') extra = Object.assign({}, { lessonsRead: [], night: 2, practiced: fill(1), log: logOfNights(1, []), notes: [], daytime: true, tell: 'day', screen: 'home' }, v === 'tellDay' ? {} : { screen: v === 'tellMail' ? 'mail' : 'tell', tellPick: 'Setting it up', tellWords: 'I wasn’t sure whether to press the card or open the app.' });
+    else if (v === 'tellWeek') extra = { screen: 'home', lessonsRead: [0, 1, 2], night: 8, practiced: fill(7), log: logOfNights(7, [5]), notes: sample.slice(0, 1), daytime: true };
+    else if (v === 'tellPause') extra = Object.assign({}, onlySeeds, { screen: 'tell', tell: 'pause', tellPick: 'It felt like too much', lessonsRead: [0, 1, 2, 3, 4, 5], saved: [was('grief', 'paused', 3, sixteen)] });
+    else if (v === 'tellEnd') extra = Object.assign({}, full, { screen: 'tell', tell: 'end', tellFrom: 'reveal', notes: sample, qMode: 'after', rate1: 7, rate2: 3, globalChange: 5 });
     else if (v === 'privacy') extra = { screen: 'privacy', returnTo: 'home' };
     else if (v === 'help') extra = { screen: 'help', returnTo: 'home' };
     const merged = Object.assign({}, base, extra);
@@ -3037,7 +3104,7 @@ class Component extends DCLogic {
     const heldAlready = () => (this.state.screen === 'plant' ? this.state.sown : this.state.sealed);
     // The same press and hold begins a program and plants a single night
     const held = () => { if (this.state.screen !== 'plant') { this.setState({ holding: false, sealed: true }); return; } this.setState({ holding: false, sown: true, planted: this.freshPlant(this.state.draft), seedDone: false, seedResult: '', note: '', playedTonight: false, reads: 0, lockPhase: 'bed', islandPhase: 'bed', mPhase: 'ask', backfillDone: false }); };
-    const SCREENS = ['course', 'lesson', 'intro', 'welcome', 'seedPick', 'seedNote', 'seedAfter', 'rate', 'compose', 'seal', 'plant', 'nights', 'settings', 'ready', 'lock', 'homeScreen', 'tonight', 'listen', 'morningLock', 'note', 'morningDone', 'home', 'day30Invite', 'reveal', 'support', 'next', 'privacy', 'help', 'hard', 'pause', 'renew', 'dreams', 'dreamEdit'];
+    const SCREENS = ['course', 'lesson', 'intro', 'welcome', 'seedPick', 'seedNote', 'seedAfter', 'rate', 'compose', 'seal', 'plant', 'nights', 'settings', 'ready', 'lock', 'homeScreen', 'tonight', 'listen', 'morningLock', 'note', 'morningDone', 'home', 'day30Invite', 'reveal', 'support', 'next', 'privacy', 'help', 'hard', 'pause', 'renew', 'dreams', 'dreamEdit', 'tell', 'mail'];
     const on = {};
     SCREENS.forEach((k) => { on[k] = s.screen === k; });
     const afterMode = s.qMode === 'after';
@@ -3056,7 +3123,7 @@ class Component extends DCLogic {
       rate: afterMode ? 'day' : 'night', compose: 'night', seal: 'glow', nights: 'night', ready: 'glow',
       lock: 'lockNight', homeScreen: 'lockNight', tonight: 'glow', listen: 'dark', morningLock: 'lockDawn', note: 'dawn',
       morningDone: 'dawn', home: 'glow', day30Invite: 'day', reveal: 'day', support: 'day', next: 'day',
-      privacy: 'night', help: 'night', course: 'night', lesson: 'night', hard: 'dawn', pause: 'night', renew: 'glow', cycleStart: 'glow'
+      privacy: 'night', help: 'night', tell: 'night', mail: 'dark', course: 'night', lesson: 'night', hard: 'dawn', pause: 'night', renew: 'glow', cycleStart: 'glow'
     };
     const shell = Object.assign({ stars: false, glowMoon: false, glowDawn: false, glowSun: false, paperDark: true }, SH[shellFor[s.screen] || 'night']);
     // the sky is thickest at the top and clears before the words begin
@@ -3534,7 +3601,7 @@ class Component extends DCLogic {
     const clearNote = { note: '', dream: '', showDream: false, mAnswer: '', mCount: null, mVivid: 0, speaking: '', noteDay: 0, noteNew: false, noteFrom: '' };
     const openNote = (n) => { const was = noteFor(n) || {}; self.setState(Object.assign({}, clearNote, { screen: 'note', noteDay: n, noteFrom: 'home', mAnswer: was.answer || '', mCount: was.dreams == null ? null : was.dreams, mVivid: was.vivid || 0, note: was.text || '', selMoon: 0 })); };
     // A first answer ends with the fern at sunrise, then Home.
-    const thank = (then) => { self.setState({ dawnGrow: true }); setTimeout(() => { if (!self.state.dawnGrow) return; self.setState({ dawnGrow: false }); then(); }, 3300); };
+    const thank = (then, said) => { self.setState({ dawnGrow: true, dawnSaid: said || null }); setTimeout(() => { if (!self.state.dawnGrow) return; self.setState({ dawnGrow: false }); then(); }, 3300); };
     const nightOver = !!s.practiced[day - 1] || on.morningLock || on.note || on.morningDone || on.hard || on.day30Invite || s.wrapUp;
     const toGo = Math.max(0, 30 - count);
     const freshN = (on.morningDone || on.listen || (on.lock && s.lockPhase === 'night')) && s.practiced[day - 1] ? day : 0;
@@ -3697,6 +3764,24 @@ class Component extends DCLogic {
         };
       })
     }));
+    // ---- notes to us: when Home offers one, and what it says (the app's src/core/notes.ts) ----
+    const TELL = {
+      day: { line: 'How did getting started go?', title: 'How did getting started go?', q: 'Where did you get stuck, if anywhere?', o: ['Nowhere', 'Choosing what to work on', 'Setting it up', 'The Lock Screen cards', 'Saying the words in bed'], open: 'What would have made it clearer?', subject: 'getting started' },
+      week: { line: 'One week in. How’s it going?', title: 'One week in', q: 'What got in the way, if anything?', o: ['Nothing', 'I forgot', 'I was already asleep', 'It felt awkward', 'Something didn’t work'], open: 'What would you change first?', subject: 'one week in' },
+      pause: { line: 'What made you stop?', title: 'What made you stop?', q: 'Whichever is closest', o: ['Life got busy', 'It wasn’t helping', 'It felt like too much', 'Something didn’t work'], open: 'What would bring you back, if anything?', subject: 'after a pause' },
+      end: { line: 'Would you suggest it to a friend?', title: 'Thirty nights', q: 'Would you suggest it to a friend?', o: ['I already have', 'Probably', 'Not yet'], open: 'What, if anything, feels different?', subject: 'after 30 nights' },
+      any: { line: 'Tell us how it’s going', title: 'Tell us how it’s going', q: '', o: [], open: 'What’s on your mind?', subject: '' }
+    };
+    const tellSaid = (s.practiced || []).filter(Boolean).length, tellNew = { tellPick: '', tellWords: '', tellShare: false, speaking: '' };
+    const tellSuits = s.planted ? '' : pausedRec ? 'pause' : programOn && daytime && !amOpen ? (tellSaid === 7 ? 'week' : tellSaid === 1 && !(s.saved || []).length ? 'day' : '') : '';
+    const tellOffer = tellSuits && (s.tellDone || []).indexOf(tellSuits) < 0 ? tellSuits : '';
+    const T_ = TELL[s.tell] || TELL.any, tellOver = (k) => ({ tellDone: (s.tellDone || []).concat(k === 'any' ? [] : [k]) });
+    const tellNights = pausedRec && s.tell === 'pause' ? (pausedRec.practiced || []).filter(Boolean).length : tellSaid;
+    const tellGo = (k, back) => () => { quietMic(); self.setState(Object.assign({ screen: 'tell', tell: k, tellFrom: back, menu: false }, tellNew)); };
+    const tellReady = !!s.tellPick || !!(s.tellWords || '').trim();
+    const tellBody = [T_.q && s.tellPick ? (T_.q === 'Whichever is closest' ? T_.title : T_.q) + '\n' + s.tellPick : '', (s.tellWords || '').trim() ? T_.open + '\n' + s.tellWords.trim() : '',
+      s.tell === 'end' && s.tellShare ? 'Night 1 and night 30, out of 10\n' + s.rate1 + ', then ' + s.rate1After + ' (' + (recallOn ? 'higher' : 'lower') + ' is better)\n' + s.rate2 + ', then ' + s.rate2After + ' (higher is better)' : '',
+      (tellNights === 1 ? '1 night' : tellNights + ' nights') + ' practiced. Dreamfern 0.4.0 (16), iOS 27.3'].filter(Boolean).join('\n\n');
     // ---- night 30: what to do next, from how things moved ----
     const RS0 = this.rateSpec(s.theme);
     const ch1 = (s.rate1After - s.rate1) * (RS0 ? RS0.g1 : -1), ch2 = s.rate2After - s.rate2, gc = s.globalChange;
@@ -4268,7 +4353,7 @@ class Component extends DCLogic {
       noteDreamOn: !(recallOn && s.mCount === 0 && !s.dream.trim()), noteDreamed: !!s.dream.trim(), noteDreamRows: s.dream.trim() && !recallOn ? '3' : '2',
       noteSunW: recallOn ? '190px' : '150px', noteSunH: recallOn ? '213px' : '168px',
       noteAnswers: recallOn ? COUNTS.map((l, c) => { const now = s.dream.trim() ? s.mCount || 1 : s.mCount; return Object.assign({ label: l, on: now === c, pick: set({ mCount: c, mAnswer: c ? 'Yes' : 'Not really' }) }, pick2(now === c)); }) : ['Not really', 'A little', 'Yes'].map((l) => Object.assign({ label: l, on: s.mAnswer === l, pick: set({ mAnswer: l }) }, pick2(s.mAnswer === l))),
-      dawnGrow: !!s.dawnGrow,
+      dawnGrow: !!s.dawnGrow, dawnHead: s.dawnSaid ? s.dawnSaid[0] : 'Thank you for noticing', dawnSub: s.dawnSaid ? s.dawnSaid[1] : 'See you tonight.',
       note: s.note,
       onNote: typed((t) => ({ note: t })),
       micNote: mic('note', (st) => st.note, (t) => ({ note: t }), SAMPLE),
@@ -4300,6 +4385,16 @@ class Component extends DCLogic {
       missTonight: () => nextNight(null),
       missLabel: 'Prototype: miss tonight' + (missedRow ? ' (' + missedRow + ' in a row so far)' : ''),
 
+      askShow: !!tellOffer, askLine: tellOffer ? TELL[tellOffer].line : '', askOpen: tellGo(tellOffer, 'home'), askClose: () => self.setState(tellOver(tellOffer)),
+      toTell: tellGo('any', 'home'), tellEnd: tellGo('end', 'reveal'),
+      tellTitle: T_.title, tellAsks: !!T_.q, tellQuestion: T_.q, tellOpen: T_.open, tellWords: s.tellWords || '', onTell: typed((t) => ({ tellWords: t })),
+      tellOptions: T_.o.map((o, i) => ({ label: o, on: s.tellPick === o, tick: s.tellPick === o ? 1 : 0, ink: s.tellPick === o ? '#F1E3B6' : '#E6D6BC', rule: i ? '1px solid #3B2934' : 'none', pick: () => self.setState({ tellPick: o }) })),
+      micTell: mic('tell', (st) => st.tellWords || '', (t) => ({ tellWords: t }), s.tell === 'day' ? 'I wasn’t sure whether to press the card or open the app.' : 'The card could come a little earlier.'),
+      tellHeavy: s.tellPick === 'It felt like too much', tellHard: () => { quietMic(); self.setState({ screen: 'hard', returnTo: 'tell', speaking: '', breathing: false }); },
+      tellEnds: s.tell === 'end', tellShare: !!s.tellShare, tellFlip: () => self.setState({ tellShare: !s.tellShare }), tellSw: sw(!!s.tellShare),
+      tellEmpty: !tellReady, tellDim: tellReady ? 1 : 0.45, tellSee: () => { quietMic(); if (tellReady) self.setState({ screen: 'mail', speaking: '' }); }, tellBack: () => { quietMic(); self.setState({ screen: s.tellFrom || 'home', speaking: '' }); },
+      mailSubject: 'Dreamfern note' + (T_.subject ? ', ' + T_.subject : ''), mailBody: tellBody, mailCancel: go('tell'),
+      mailSend: () => thank(() => self.setState(Object.assign({ screen: s.tellFrom || 'home' }, tellOver(s.tell))), ['Thank you', 'Your note is on its way to Brian.']),
       toHelp: go('help', { returnTo: s.screen === 'help' ? 'home' : s.screen }),
       toPrivacy: go('privacy', { returnTo: 'home', privacyMsg: '', expTip: false }),
       toPause: go('pause', { returnTo: s.screen === 'hard' ? 'hard' : 'home' }),
@@ -4470,7 +4565,7 @@ class Component extends DCLogic {
       privacyMsgShow: !!s.privacyMsg,
       privacyMsg: s.privacyMsg,
 
-      hardBack: go(s.returnTo === 'note' || s.returnTo === 'seedNote' ? s.returnTo : 'home', { breathing: false }),
+      hardBack: go(s.returnTo === 'note' || s.returnTo === 'seedNote' || s.returnTo === 'tell' ? s.returnTo : 'home', { breathing: false }),
       breathing: s.breathing,
       toggleBreath: set({ breathing: !s.breathing }),
       changeFocus: () => self.leaveProgram('paused', self.newProgram()),
