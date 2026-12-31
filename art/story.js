@@ -408,7 +408,7 @@ const along = (track, at) => {
     return next && at > a ? mix(v, next[1], smooth((at - a) / (next[0] - a))) : v;
 };
 exports.STARS = [
-    { x: 74, y: 140, side: 'right' }, { x: 240, y: 116, side: 'right' }, { x: 106, y: 352, side: 'right' }, { x: 322, y: 262, side: 'left' }, { x: 318, y: 344, side: 'left' },
+    { x: 74, y: 140, side: 'right' }, { x: 240, y: 116, side: 'right' }, { x: 106, y: 352, side: 'right' }, { x: 320, y: 246, side: 'left' }, { x: 343, y: 321, side: 'left' },
 ];
 const LOW_TINY = [[0, 222], [0.72, 36], [1, 36], [1.6, 30], [2.05, 30], [2.55, 42], [3, 42], [3.5, 36], [4, 36], [4.6, 230], [5, 230], [5.6, 24], [6, 24], [6.6, 92], [7, 92]];
 const LOW_SHORT = [[0, 290], [0.72, 138], [1, 138], [1.6, 114], [2.05, 114], [2.55, 132], [3, 132], [3.5, 120], [4, 120], [4.6, 388], [5, 388], [5.6, 104], [6, 104], [6.6, 150], [7, 150]];
@@ -706,7 +706,7 @@ function storyScene(gl, pictures, tall) {
 };
 M["tale"]=function(exports,require){"use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.Tale = exports.stands = exports.LAST = exports.PARTS = exports.BROUGHT = void 0;
+exports.Tale = exports.stands = exports.LAST = exports.namedAt = exports.PARTS = exports.BROUGHT = void 0;
 exports.BROUGHT = ['A worry', 'Grief', 'A relationship', 'A stuck idea', 'Self-doubt'];
 exports.PARTS = [
     { say: 'You’ll spend about\nsix years of your life\ndreaming.', then: ['About two hours of it will be tonight.'], build: 4.8, after: [2.7] },
@@ -718,6 +718,8 @@ exports.PARTS = [
     { say: 'Give it thirty nights,\nand you could wake up\nto something new.', then: ['Something you feel in your days,', 'not only in your dreams.'], build: 6.0, after: [3.7, 4.4] },
     { say: 'Your 30-night adventure\nstarts tonight.', build: 3.2 },
 ];
+const namedAt = (star) => (0.5 + star * 0.085) * exports.PARTS[1].build;
+exports.namedAt = namedAt;
 exports.LAST = exports.PARTS.length - 1;
 const words = (p) => { var _a, _b; return [p.say, ...((_a = p.then) !== null && _a !== void 0 ? _a : []), ...((_b = p.beside) !== null && _b !== void 0 ? _b : [])].join(' ').split(/\s+/).length; };
 const stands = (p) => { var _a; return Math.max(p.build + 0.9, 1.3 + words(p) / 3.6, ...((_a = p.after) !== null && _a !== void 0 ? _a : []).map((a, i) => a + 1.3 + (p.then[i].split(/\s+/).length) / 3.6)); };

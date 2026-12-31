@@ -32,9 +32,9 @@
     function words(n) {
       var p = PARTS[n], b = el('div', 'position:absolute;inset:0', stage), t = el('div', 'position:absolute;left:24px;right:24px;top:' + (INSET + (tiny ? 63 : small ? 68 : 76)) + 'px', b), list = [];
       function lines(text, tag, css, after, pace) { var h = el(tag, 'margin:0;' + SHADE + css, t), k = 0; text.split('\n').forEach(function (line) { var l = el('span', 'display:block', h); line.split(' ').forEach(function (w, i) { if (i) l.appendChild(document.createTextNode(' ')); list.push([el('span', 'opacity:0', l, w), after + k++ * pace, .62]); }); }); return h; }
-      lines(p.say, 'h1', 'font-family:Outfit,system-ui,sans-serif;font-weight:400;letter-spacing:-.3px;color:#F1E3B6;line-height:1.17;font-size:' + (tiny ? 26 : small ? 28 : 30) + 'px', .15, .088);
+      lines(p.say, 'h1', 'font-family:Outfit,system-ui,sans-serif;font-weight:400;letter-spacing:-.3px;color:#F1E3B6;line-height:1.17;font-size:' + (tiny ? 26 : small ? 28 : 30) + 'px', .24, .088);
       (p.then || []).forEach(function (line, i) { lines(line, 'p', HAND + 'color:#E6D6BC;line-height:1.42;font-size:' + (tiny ? 16 : small ? 17 : 19) + 'px;' + (i ? '' : 'margin-top:' + (tiny ? 5 : small ? 7 : 10) + 'px'), p.after[i], .062); });
-      if (n === 1) stars.forEach(function (s, i) { list.push([el('span', HAND + 'position:absolute;top:' + (s.y - 11) + 'px;' + (s.left ? 'right:' + (W - s.x + 15) : 'left:' + (s.x + 15)) + 'px;font-size:15px;line-height:22px;color:#F1E3B6;text-shadow:0 0 8px rgba(12,8,24,.9);white-space:nowrap;opacity:0', b, s.name), (.2 + i * .09) * p.build, .7]); });
+      if (n === 1) stars.forEach(function (s, i) { list.push([el('span', HAND + 'position:absolute;top:' + (s.y - 11) + 'px;' + (s.left ? 'right:' + (W - s.x + 15) : 'left:' + (s.x + 15)) + 'px;font-size:15px;line-height:22px;color:#F1E3B6;text-shadow:0 0 8px rgba(12,8,24,.9);white-space:nowrap;opacity:0', b, s.name), S.namedAt(i), .7]); });
       ends[n] = t.offsetTop + t.offsetHeight; return { box: b, list: list };
     }
     function turn(n) {
