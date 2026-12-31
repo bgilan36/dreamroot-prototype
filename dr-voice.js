@@ -264,14 +264,14 @@
         if (h.stopped) return;
         notify(o.onLine, i);
         if (o.repeat) {
-          // Hear, then repeat: quiet long enough to say the phrase back at the same slow pace, with a moment to begin.
+          // Hear, then repeat: quiet long enough to say the phrase back at the same pace, with a moment to begin.
           var said = Math.max(0.3, bufs[i].duration - (recorded ? RING : 0));
           notify(o.onTurn, 'hear'); duck('hear', gain);
           playBuffer(bufs[i], gain, h, recorded);
           await wait(said * 1000, h);
           if (h.stopped) return;
           notify(o.onTurn, 'repeat'); duck('repeat', gain);
-          await wait(Math.max(2.05, said * 1.1 + 1) * 1000, h);
+          await wait(Math.max(2.05, said + 0.7) * 1000, h);
           continue;
         }
         await playBuffer(bufs[i], gain, h, recorded);
