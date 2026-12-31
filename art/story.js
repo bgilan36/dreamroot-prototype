@@ -535,26 +535,33 @@ function storyScene(gl, pictures, tall) {
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, copies ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR);
     });
     const pass = (f) => {
-        const p = (0, fern_1.compile)(gl, RECT_V, f), at = new Map(), where = (n) => { if (!at.has(n))
-            at.set(n, gl.getUniformLocation(p, n)); return at.get(n); }, a = gl.getAttribLocation(p, 'a');
+        const p = (0, fern_1.compile)(gl, RECT_V, f), a = gl.getAttribLocation(p, 'a'), known = new Map();
+        const tell = (n, v) => {
+            let at = known.get(n);
+            if (at === undefined)
+                known.set(n, at = gl.getUniformLocation(p, n));
+            if (!at)
+                return;
+            if (typeof v !== 'number') {
+                if (v.length === 2)
+                    gl.uniform2f(at, v[0], v[1]);
+                else if (v.length === 3)
+                    gl.uniform3f(at, v[0], v[1], v[2]);
+                else
+                    gl.uniform4f(at, v[0], v[1], v[2], v[3]);
+            }
+            else if (n === 'art' || ORDER.includes(n))
+                gl.uniform1i(at, v);
+            else
+                gl.uniform1f(at, v);
+        };
         return (view, rect, values, piece = [0, 0, 1, 1]) => {
             gl.useProgram(p);
-            gl.uniform4fv(where('view'), view);
-            gl.uniform4fv(where('rect'), rect);
-            gl.uniform4fv(where('piece'), piece);
-            for (const [n, v] of Object.entries(values)) {
-                const i = ORDER.indexOf(n);
-                if (n === 'art' || i >= 0)
-                    gl.uniform1i(where(n), v);
-                else if (typeof v === 'number')
-                    gl.uniform1f(where(n), v);
-                else if (v.length === 2)
-                    gl.uniform2fv(where(n), v);
-                else if (v.length === 3)
-                    gl.uniform3fv(where(n), v);
-                else
-                    gl.uniform4fv(where(n), v);
-            }
+            tell('view', view);
+            tell('rect', rect);
+            tell('piece', piece);
+            for (const n in values)
+                tell(n, values[n]);
             gl.bindBuffer(gl.ARRAY_BUFFER, corners);
             gl.enableVertexAttribArray(a);
             gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
@@ -586,7 +593,7 @@ function storyScene(gl, pictures, tall) {
         if (!count)
             return;
         gl.useProgram(lightP);
-        gl.uniform4fv(lightV, view);
+        gl.uniform4f(lightV, view[0], view[1], view[2], view[3]);
         gl.bindBuffer(gl.ARRAY_BUFFER, lightB);
         gl.bufferData(gl.ARRAY_BUFFER, heap.subarray(0, count * 6), gl.DYNAMIC_DRAW);
         gl.enableVertexAttribArray(lightA);

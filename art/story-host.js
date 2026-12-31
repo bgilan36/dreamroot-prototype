@@ -46,6 +46,7 @@
     function step(seconds, passing) {
       clock += seconds; tale.tick(seconds); if (tale.part !== shown) turn(tale.part);
       var since = quiet ? 99 : tale.since; block.list.forEach(function (w) { w[0].style.opacity = soft((since - w[1]) / w[2]); });
+      bar.style.opacity = box.dataset.grown === '1' || quiet ? 1 : soft((clock - .9) / .5);   // the opening's moon is still on its way past them
       if (gone) { var left = 1 - (clock - goneAt) / .24; if (left <= 0 || quiet) { gone.box.remove(); gone = null; } else gone.box.style.opacity = left; }
       moons.forEach(function (m, i) { m.style.transform = 'translateX(' + (-10 * clamp(tale.gone - i)) + 'px)'; });
       var n = Math.round(S.nightAt(tale.at)); night.textContent = n && tale.part < LAST ? 'Night ' + n : '';
