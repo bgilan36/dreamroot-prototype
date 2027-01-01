@@ -443,7 +443,7 @@ const RIVER = ((p) => {
     }
     out.push(p[p.length - 1]);
     return out;
-})([[82, 404], [70, 372], [76, 338], [66, 300], [58, 258], [84, 208], [136, 176], [194, 172], [242, 198], [272, 246], [286, 304], [280, 362], [266, 410], [266, 452], [266, 492], [266, 518]]);
+})([[62.5, 418], [63, 384], [70, 345], [66, 300], [58, 258], [84, 208], [136, 176], [194, 172], [242, 198], [272, 246], [286, 304], [280, 362], [266, 410], [266, 452], [266, 492], [266, 518]]);
 const RECT_V = `attribute vec2 a; uniform vec4 view, rect, piece; varying vec2 w, p; void main(){ w = piece.xy + a*piece.zw; p = rect.xy + a*rect.zw; vec2 q = (p - view.xy)/view.zw; gl_Position = vec4(q.x*2.-1., 1.-q.y*2., 0., 1.); }`;
 const NOISE = `float h(vec2 q){ q = fract(q*vec2(123.34, 345.45)); q += dot(q, q+34.345); return fract(q.x*q.y); }
 float n(vec2 q){ vec2 i = floor(q), f = fract(q); f = f*f*(3.-2.*f); return mix(mix(h(i), h(i+vec2(1,0)), f.x), mix(h(i+vec2(0,1)), h(i+vec2(1,1)), f.x), f.y); }`;
