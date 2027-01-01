@@ -166,7 +166,13 @@ input.dr-range-day::-moz-range-thumb{background:#FFF8F2}
 .dr-hm{position:absolute;left:18px;top:18px;width:72px;height:72px;filter:drop-shadow(0 0 14px rgba(235,215,158,0.35))}.dr-hm>svg,.dr-hm>div{position:absolute;left:0;top:0;width:72px;height:72px}.dr-hm-half{clip-path:inset(0 0 0 50%)}.dr-hm-dark{clip-path:ellipse(37% 50% at 50% 50%);transition:clip-path 250ms ease-out}.dr-hm-full{clip-path:ellipse(0% 51% at 50% 50%);transition:clip-path 250ms ease-out}.dr-hm.on .dr-hm-dark{clip-path:ellipse(0% 50% at 50% 50%);transition:clip-path 1500ms linear}.dr-hm.on .dr-hm-full{clip-path:ellipse(51% 51% at 50% 50%);transition:clip-path 1500ms linear 1500ms}
 @keyframes dr-twinkle{0%,100%{opacity:1}50%{opacity:0.3}}
 .dr-twinkle{animation:dr-twinkle 6s ease-in-out infinite}
-@keyframes dr-breathe{0%,100%{transform:scale(0.74);opacity:0.55}50%{transform:scale(1);opacity:1}}
+@keyframes dr-breathe{0%,100%{transform:scale(0.86);opacity:0.22}50%{transform:scale(1);opacity:1}}
+@keyframes dr-breathe-still{0%,100%{opacity:0.22}50%{opacity:1}}
+.dr-went{animation:dr-went 1.4s .7s ease-in-out backwards}
+@keyframes dr-went{from{left:var(--from)}}
+@media (prefers-reduced-motion: reduce){.dr-went{animation:none}}
+.dr-breath{animation:dr-breathe 10s ease-in-out 6 both}
+@media (prefers-reduced-motion: reduce){.dr-breath{animation-name:dr-breathe-still}}
 @keyframes dr-bar{0%,100%{transform:scaleY(0.3)}50%{transform:scaleY(1)}}
 @keyframes dr-pulse{0%,100%{box-shadow:0 0 0 0 rgba(208,138,120,0.45)}50%{box-shadow:0 0 0 6px rgba(208,138,120,0)}}
 .dr-pulse{animation:dr-pulse 2.6s ease-in-out infinite}
@@ -1603,7 +1609,7 @@ input.dr-range-day::-moz-range-thumb{background:#FFF8F2}
 </sc-for>
 </div>
 </sc-if>
-<sc-if value="{{ noDreams }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 17px; line-height: 1.55; color: #BBA791;">Nothing here yet. When you wake with an image, a feeling or a whole story, keep it here. <sc-if value="{{ dreamsOptional }}" hint-placeholder-val="{{ true }}">You don’t need to remember dreams for this practice to work.</sc-if><sc-if value="{{ lessonsNeedDreams }}" hint-placeholder-val="{{ false }}">Even a snippet counts.</sc-if></p></sc-if>
+<sc-if value="{{ noDreams }}" hint-placeholder-val="{{ false }}"><img src="{{ noDreamsArt }}" alt="" width="230" height="230" style="display: block; width: 230px; height: 230px; margin: 0 auto;"><p style="margin: 0; font-size: 17px; line-height: 1.55; color: #BBA791;">Nothing here yet. When you wake with an image, a feeling or a whole story, keep it here. <sc-if value="{{ dreamsOptional }}" hint-placeholder-val="{{ true }}">You don’t need to remember dreams for this practice to work.</sc-if><sc-if value="{{ lessonsNeedDreams }}" hint-placeholder-val="{{ false }}">Even a snippet counts.</sc-if></p></sc-if>
 <div style="display: flex; flex-direction: column;"><sc-for list="{{ dreamCards }}" as="d" hint-placeholder-count="3">
 <button type="button" onClick="{{ d.open }}" aria-label="{{ d.aria }}" style="min-height: 64px; padding: 12px 0; border: none; border-top: {{ d.line }}; background: transparent; display: flex; align-items: center; gap: 14px; text-align: left; cursor: pointer;"><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 18px; font-weight: 500; line-height: 1.34; color: #E6D6BC;">{{ d.text }}</span><span style="font-size: 15px; line-height: 1.4; color: #A08D7E;">{{ d.when }} · {{ d.tag }}</span></span><svg class="dr-icon" viewBox="0 0 24 24" width="18" height="18" fill="#A08D7E" stroke="none" style="flex: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;" aria-hidden="true"><path fill-rule="evenodd" d="M8.82 5.07Q8.75 5.11 8.67 5.19Q8.59 5.28 8.56 5.39Q8.52 5.50 8.53 5.62Q8.53 5.74 8.59 5.84Q8.64 5.95 9.59 7.09Q10.54 8.23 11.29 9.01Q12.04 9.79 12.80 10.52Q13.55 11.26 13.73 11.48Q13.91 11.69 13.94 11.75Q13.98 11.81 14.00 11.88Q14.02 11.95 13.97 12.07Q13.93 12.19 13.67 12.51Q13.42 12.83 12.93 13.32Q12.45 13.80 11.70 14.59Q10.96 15.37 10.58 15.76Q10.20 16.14 9.35 17.13Q8.50 18.12 8.46 18.18Q8.42 18.25 8.40 18.33Q8.38 18.41 8.38 18.49Q8.38 18.57 8.42 18.68Q8.46 18.79 8.51 18.86Q8.56 18.92 8.62 18.97Q8.68 19.02 8.76 19.05Q8.83 19.08 8.91 19.09Q8.99 19.10 9.07 19.09Q9.15 19.08 9.22 19.05Q9.30 19.02 10.37 18.28Q11.44 17.55 11.89 17.15Q12.34 16.75 13.53 15.65Q14.72 14.55 14.85 14.43Q14.98 14.30 15.26 13.98Q15.54 13.65 15.68 13.45Q15.82 13.25 15.85 13.19Q15.88 13.12 16.02 12.73Q16.16 12.33 16.18 12.19Q16.20 12.05 16.19 11.98Q16.19 11.92 16.14 11.68Q16.09 11.45 16.01 11.22Q15.93 10.99 15.77 10.72Q15.62 10.46 15.34 10.13Q15.06 9.81 14.27 9.08Q13.48 8.35 12.96 7.84Q12.45 7.34 12.13 7.06Q11.82 6.77 10.62 5.92Q9.42 5.06 9.31 5.02Q9.19 4.99 9.12 4.99Q9.04 4.99 8.96 5.01Q8.89 5.03 8.82 5.07Z"></path></svg></button>
 </sc-for></div>
@@ -1666,7 +1672,7 @@ input.dr-range-day::-moz-range-thumb{background:#FFF8F2}
 <div style="flex: none; display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 15px; color: #6B515C; white-space: nowrap;">Night 30</span><span style="font-family: Outfit, system-ui, sans-serif; font-size: 46px; line-height: 1; color: #2A1A22;">{{ r.after }}</span></div>
 <span style="margin-left: auto; margin-bottom: 6px; padding: 6px 12px; border-radius: 14px; background: {{ r.chipBg }}; font-size: 15px; font-weight: 600; color: {{ r.chipColor }}; white-space: nowrap;">{{ r.delta }}</span>
 </div>
-<div aria-hidden="true" style="position: relative; height: 10px; border-radius: 5px; background: #EFDCD6;"><span style="position: absolute; top: 0; height: 10px; left: {{ r.lo }}%; width: {{ r.span }}%; border-radius: 5px; background: linear-gradient(to right, #E6D6BC, #9A4740); opacity: 0.55;"></span><span style="position: absolute; top: -3px; left: calc({{ r.beforePct }}% - 8px); width: 16px; height: 16px; box-sizing: border-box; border-radius: 8px; background: #F7EAE4; border: 3px solid #C9AFAE;"></span><span style="position: absolute; top: -3px; left: calc({{ r.afterPct }}% - 8px); width: 16px; height: 16px; border-radius: 8px; background: #9A4740; box-shadow: 0 2px 6px rgba(154,71,64,0.45);"></span></div>
+<div aria-hidden="true" style="position: relative; height: 10px; border-radius: 5px; background: #EFDCD6;"><span style="position: absolute; top: 0; height: 10px; left: {{ r.lo }}%; width: {{ r.span }}%; border-radius: 5px; background: linear-gradient(to right, #E6D6BC, #9A4740); opacity: 0.55;"></span><span style="position: absolute; top: -3px; left: calc({{ r.beforePct }}% - 8px); width: 16px; height: 16px; box-sizing: border-box; border-radius: 8px; background: #F7EAE4; border: 3px solid #C9AFAE;"></span><span class="dr-went" style="--from: calc({{ r.beforePct }}% - 8px); position: absolute; top: -3px; left: calc({{ r.afterPct }}% - 8px); width: 16px; height: 16px; border-radius: 8px; background: #9A4740; box-shadow: 0 2px 6px rgba(154,71,64,0.45);"></span></div>
 <div style="display: flex; justify-content: space-between; font-size: 15px; color: #6B515C;"><span>{{ r.minLabel }}</span><span>{{ r.maxLabel }}</span></div>
 </div>
 </sc-for>
@@ -2024,7 +2030,7 @@ input.dr-range-day::-moz-range-thumb{background:#FFF8F2}
 <button type="button" onClick="{{ toggleBreath }}" aria-pressed="{{ breathing }}" style="padding: 16px 18px; display: flex; flex-direction: column; gap: 2px; text-align: left; border-radius: 23px 21px 24px 20px / 21px 24px 21px 24px; border: 1px solid rgba(241,227,182,0.18); background: rgba(241,227,182,0.07); color: #E6D6BC; cursor: pointer;"><span style="font-size: 17px; font-weight: 600; color: #F1E3B6;">Breathe for a minute</span><span style="font-size: 15px; color: #BBA791;">A slow, steady rhythm</span></button>
 <sc-if value="{{ breathing }}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 12px 0;">
-<div class="dr-anim" aria-hidden="true" style="width: 130px; height: 130px; border-radius: 50%; background: radial-gradient(circle, rgba(208,138,120,0.5) 0%, rgba(208,138,120,0.14) 55%, rgba(208,138,120,0) 72%); animation: dr-breathe 8s ease-in-out infinite;"></div>
+<div class="dr-breath" aria-hidden="true" style="position: relative; width: 176px; height: 176px; margin: -20px 0;"><span style="position: absolute; inset: 43px; border-radius: 50%; background: rgba(244,218,160,0.5); box-shadow: 0 0 40px 10px rgba(244,218,160,0.38);"></span><img src="opening/moon.webp" alt="" width="176" height="176" style="position: relative; display: block; width: 100%; height: 100%;"></div>
 <span style="font-size: 15px; color: #BBA791; text-align: center;">Breathe in as the light grows, out as it fades.</span>
 </div>
 </sc-if>
@@ -2330,7 +2336,7 @@ class Component extends DCLogic {
       island: 'compact', islandPhase: 'bed', lockPhase: 'bed',
       mPhase: 'ask', mAnswer: '', mCount: null, mVivid: 0, backfillDone: false,
       note: '', dream: '', showDream: false, speaking: '',
-      am: null, dreams: [], nextDream: 1, dreamTab: 'all', dEdit: null, lastNight: null, run: 0, nextRun: 1,
+      am: null, dreams: [], nextDream: 1, dreamTab: 'all', dEdit: null, dKept: {}, lastNight: null, run: 0, nextRun: 1,
       weekly: {}, notes: [],
       globalChange: -1, remarked: '', difficult: '', difficultText: '',
       tell: 'any', tellPick: '', tellWords: '', tellShare: false, tellDone: [], tellFrom: 'home',
@@ -3044,7 +3050,8 @@ class Component extends DCLogic {
       { day: 27, answer: null, text: 'Steadier. Thought of her and smiled.' }
     ];
     const st = this.state;
-    const base = { tell: 'any', tellPick: '', tellWords: '', tellShare: false, tellDone: [], tellFrom: 'home', rememberRead: [], opts: false, tweak: false, sown: false, adjust: false, kept: '', banner: '', unlocking: false, speaking: '', breathing: false, privacyMsg: '', sheet: '', alert: false, tts: false, ttsSpan: null, ttsWait: false, holding: false, island: 'compact', islandPhase: 'bed', lockPhase: 'bed', mPhase: 'ask', mAnswer: '', mCount: null, mVivid: 0, backfillDone: false, reads: 0, note: '', dream: '', showDream: false, noteDay: 0, noteNew: false, noteFrom: '', dawnGrow: false, reh: 0, aOn: false, aPaused: false, lockDim: false, selMoon: 0, laOpen: false, playedTonight: false, startedTonight: false, daytime: false, aSpan: null, aWait: false, aTurn: '', aTrouble: false, previewing: '', program: true, timesSet: true, draft: { k: '', ask: '', edit: null }, planted: null, seedDone: false, pendingSeed: false, lastSeed: null, seedLog: [], seedResult: '', am: null, dreams: [], nextDream: 50, dreamTab: 'all', dEdit: null, lastNight: null, run: 1, nextRun: 200, log: [], lessonsRead: [0, 1], saved: [], nextId: 1, today: 80, wrapUp: false, renew: '', renewFrom: 0, renewPick: '', endReason: '', after: {}, qMode: 'before' };
+    clearTimeout(this._breathT);
+    const base = { menu: false, times: false, tell: 'any', tellPick: '', tellWords: '', tellShare: false, tellDone: [], tellFrom: 'home', rememberRead: [], opts: false, tweak: false, sown: false, adjust: false, kept: '', banner: '', unlocking: false, speaking: '', breathing: false, privacyMsg: '', sheet: '', alert: false, tts: false, ttsSpan: null, ttsWait: false, holding: false, island: 'compact', islandPhase: 'bed', lockPhase: 'bed', mPhase: 'ask', mAnswer: '', mCount: null, mVivid: 0, backfillDone: false, reads: 0, note: '', dream: '', showDream: false, noteDay: 0, noteNew: false, noteFrom: '', dawnGrow: false, reh: 0, aOn: false, aPaused: false, lockDim: false, selMoon: 0, laOpen: false, playedTonight: false, startedTonight: false, daytime: false, aSpan: null, aWait: false, aTurn: '', aTrouble: false, previewing: '', program: true, timesSet: true, draft: { k: '', ask: '', edit: null }, planted: null, seedDone: false, pendingSeed: false, lastSeed: null, seedLog: [], seedResult: '', am: null, dreams: [], nextDream: 50, dreamTab: 'all', dEdit: null, dKept: {}, lastNight: null, run: 1, nextRun: 200, log: [], lessonsRead: [0, 1], saved: [], nextId: 1, today: 80, wrapUp: false, renew: '', renewFrom: 0, renewPick: '', endReason: '', after: {}, qMode: 'before' };
     if (!st.setupDone) {
       Object.assign(base, { setupDone: true, adult: true, notifAllowed: true, liveOn: true, door: 'know', before: { w1: 2, w2: 2, w3: 1, w4: 1, w5: 2, sleep: 5, recall: 1 }, rate1: 7, rate2: 3 });
     }
@@ -3608,7 +3615,8 @@ class Component extends DCLogic {
     const allDreams = s.dreams.slice().reverse();
     const bothKinds = s.dreams.some((d) => d.kind === 'program') && s.dreams.some((d) => d.kind === 'seed');
     const tab = bothKinds ? s.dreamTab : 'all';
-    const editDream = (d, back) => ({ screen: 'dreamEdit', dEdit: Object.assign({ id: 0, text: '', back: back }, d) });
+    const editDream = (d, back) => ({ screen: 'dreamEdit', dEdit: Object.assign({ id: 0, text: '', back: back }, d, (s.dKept || {})[d.id || 0]) });
+    const keptWith = (id, v) => Object.assign({}, s.dKept, { [id]: v });
     const ed = s.dEdit || { id: 0, text: '', tag: { kind: 'none' }, day: s.today, back: 'dreams' };
     const am = s.am || {};
     // After night 30 Home has a card of its own.
@@ -3805,10 +3813,10 @@ class Component extends DCLogic {
       items: LES.map((l, i) => ({ l: l, i: i })).filter((x) => x.l.week === w).map((x, n) => {
         const open = x.l.night <= reached, read = lessonRead(x.i);
         return {
-          art: 'art/lessons/' + pic(x.i) + '.webp', name: open ? moving(x.i) : '', artOp: open ? 1 : 0.42, title: x.l.title, num: String(x.i + 1), read: read, notRead: !read, locked: !open,
+          art: 'art/lessons/' + pic(x.i) + '.webp', name: open ? moving(x.i) : '', artOp: open ? 1 : 0.5, title: x.l.title, num: String(x.i + 1), read: read, notRead: !read, locked: !open,
           sub: !open ? 'Opens on night ' + x.l.night : read ? 'Read · 1 min' : (x.i === nextLesson ? 'Ready for you · 1 min' : '1 min'),
-          subInk: !open ? '#6B515C' : (!read && x.i === nextLesson ? '#EBD79E' : '#A08D7E'),
-          ink: open ? '#E6D6BC' : '#6B515C', badgeBg: read ? 'rgba(235,215,158,0.22)' : open ? 'rgba(241,227,182,0.08)' : 'transparent',
+          subInk: !open ? '#A08D7E' : (!read && x.i === nextLesson ? '#EBD79E' : '#A08D7E'),
+          ink: open ? '#E6D6BC' : '#A08D7E', badgeBg: read ? 'rgba(235,215,158,0.22)' : open ? 'rgba(241,227,182,0.08)' : 'transparent',
           badgeLine: open ? 'rgba(235,215,158,0.5)' : 'rgba(241,227,182,0.16)', badgeInk: read ? '#EBD79E' : open ? '#E6D6BC' : '#6B515C',
           rule: n ? '1px solid #3B2934' : 'none', open: open ? openLesson(x.i, 'course') : () => {}
         };
@@ -4374,7 +4382,7 @@ class Component extends DCLogic {
       dreamsBack: go('home'),
       dreamFilters: bothKinds,
       dreamTabs: [['all', 'All'], ['program', '30-day program'], ['seed', 'Single night']].map((x) => Object.assign({ label: x[1], on: tab === x[0], pick: set({ dreamTab: x[0] }) }, pick2(tab === x[0]))),
-      noDreams: !s.dreams.length,
+      noDreams: !s.dreams.length, noDreamsArt: artOf('r', 'recall', false),
       dreamCards: allDreams.filter((d) => tab === 'all' || d.kind === tab).map((d, i) => Object.assign({ when: dreamWhen(d.day), text: self.dreamTitle(d), line: i ? '1px solid #4F3C45' : 'none', aria: 'Open dream, ' + self.dreamTitle(d) + ', ' + dreamWhen(d.day), open: () => self.setState(editDream({ id: d.id, text: d.text, was: d.text, title: d.title, own: d.own, tag: d, day: d.day }, 'dreams')) }, tagLook(d))),
       addDreamHome: () => self.setState(editDream({ tag: self.lastTag(s), day: s.today }, 'home')),
       addDream: () => self.setState(editDream({ tag: self.lastTag(s), day: s.today }, 'dreams')),
@@ -4389,7 +4397,7 @@ class Component extends DCLogic {
       edEmpty: !ed.text.trim(),
       edOpacity: ed.text.trim() ? 1 : 0.45,
       edDeleteLabel: ed.sure ? 'Tap again to delete' : 'Delete this dream',
-      edDelete: () => { if (!ed.sure) { self.setState({ dEdit: Object.assign({}, ed, { sure: true }) }); return; } self.setState({ screen: 'dreams', dEdit: null, dreams: s.dreams.filter((d) => d.id !== ed.id) }); },
+      edDelete: () => { if (!ed.sure) { self.setState({ dEdit: Object.assign({}, ed, { sure: true }) }); return; } self.setState({ screen: 'dreams', dEdit: null, dKept: keptWith(ed.id, undefined), dreams: s.dreams.filter((d) => d.id !== ed.id) }); },
       edSave: () => {
         const t = ed.text.trim();
         if (!t) return;
@@ -4398,9 +4406,9 @@ class Component extends DCLogic {
         const wrote = ed.typed == null ? null : ed.typed.trim();
         const titled = wrote && wrote !== self.dreamTitle({ title: ed.title, text: ed.was }) ? { title: wrote, own: true } : wrote === '' || (!ed.own && t !== ed.was) ? { title: undefined, own: undefined } : {};
         const change = ed.id ? { dreams: s.dreams.map((d) => d.id === ed.id ? Object.assign({}, d, { text: t }, titled) : d) } : self.withDream(s, t, ed.tag, ed.day);
-        self.setState(Object.assign({ dEdit: null, speaking: '' }, change, ed.back === 'home' ? { screen: 'home' } : { screen: 'dreams', dreamTab: 'all' }));
+        self.setState(Object.assign({ dEdit: null, dKept: keptWith(ed.id, undefined), speaking: '' }, change, ed.back === 'home' ? { screen: 'home' } : { screen: 'dreams', dreamTab: 'all' }));
       },
-      dreamEditBack: () => self.setState({ screen: ed.back, dEdit: null }),
+      dreamEditBack: () => self.setState({ screen: ed.back, dEdit: null, dKept: keptWith(ed.id, ed.text.trim() && (ed.text !== (ed.was || '') || ed.typed !== undefined) ? { text: ed.text, typed: ed.typed, tag: ed.tag, day: ed.day } : undefined) }),
       selHasDream: !!selDreams,
       selDream: '“' + selDreams + '”',
 
@@ -4632,7 +4640,7 @@ class Component extends DCLogic {
 
       hardBack: go(s.returnTo === 'note' || s.returnTo === 'seedNote' || s.returnTo === 'tell' ? s.returnTo : 'home', { breathing: false }),
       breathing: s.breathing,
-      toggleBreath: set({ breathing: !s.breathing }),
+      toggleBreath: () => { clearTimeout(self._breathT); self.setState({ breathing: !s.breathing }); if (!s.breathing) self._breathT = setTimeout(() => self.setState({ breathing: false }), 60400); },
       changeFocus: () => self.leaveProgram('paused', self.newProgram()),
 
       reasonOpts: choices(['Too busy', 'Not helpful', 'It felt difficult', 'Something else'], s.endReason, 'endReason', N),
